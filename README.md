@@ -23,17 +23,17 @@ I build small, well-documented systems end to end — **data → model → API �
 Not a decorative score. These charts are rendered from my public GitHub data, refreshed daily, and versioned together so the numbers and pictures agree.
 
 <!-- DYNAMIC:VISUAL_PULSE:START -->
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/pulse.dark.svg?v=3d41f1f03f6e" /><img width="100%" alt="23 external PRs merged; 7 in review; 12 upstream projects landed; 45 stars on 12 original repositories; 10 followers. Snapshot 2026-11-22." src="./assets/generated/pulse.light.svg?v=98b724e01a80" /></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/pulse.dark.svg?v=bec8aa2b0bd7" /><img width="100%" alt="24 external PRs merged; 0 in review; 12 upstream projects landed; 45 stars on 12 original repositories; 11 followers. Snapshot 2026-11-30." src="./assets/generated/pulse.light.svg?v=7a7f065c7220" /></picture>
 <!-- DYNAMIC:VISUAL_PULSE:END -->
 
 <!-- DYNAMIC:CONTRIBUTION_GRAPH:START -->
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/contributions.dark.svg?v=34977fc2329d" /><img width="100%" alt="967 public contributions in the last 365 days; 32 active days; current streak 3 days; longest streak in this window 16 days." src="./assets/generated/contributions.light.svg?v=6e2ffc5f24c9" /></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/contributions.dark.svg?v=febb6c003a03" /><img width="100%" alt="1154 public contributions in the last 365 days; 40 active days; current streak 11 days; longest streak in this window 16 days." src="./assets/generated/contributions.light.svg?v=0b3bf6e53247" /></picture>
 <!-- DYNAMIC:CONTRIBUTION_GRAPH:END -->
 
 <!-- DYNAMIC:INSIGHT_CHARTS:START -->
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/upstream.dark.svg?v=1f27f7203ed5" /><img width="49%" alt="Upstream PR outcomes: 23 merged, 7 open, 64 closed unmerged." src="./assets/generated/upstream.light.svg?v=05585deb87b6" /></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/languages.dark.svg?v=e7795ff52297" /><img width="49%" alt="GitHub language bytes across original public repositories; forks and archived repositories excluded. Byte share is not skill proficiency." src="./assets/generated/languages.light.svg?v=2061688fb44c" /></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/upstream.dark.svg?v=def0e5c27f4d" /><img width="49%" alt="Upstream PR outcomes: 24 merged, 0 open, 69 closed unmerged." src="./assets/generated/upstream.light.svg?v=6142faa86e71" /></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/languages.dark.svg?v=dcdc41382774" /><img width="49%" alt="GitHub language bytes across original public repositories; forks and archived repositories excluded. Byte share is not skill proficiency." src="./assets/generated/languages.light.svg?v=485fb0611dc7" /></picture>
 </p>
 <!-- DYNAMIC:INSIGHT_CHARTS:END -->
 
@@ -60,7 +60,7 @@ Not a decorative score. These charts are rendered from my public GitHub data, re
 ## 🌍 Open source — work that landed, not just work I opened
 
 <!-- DYNAMIC:OSS_SUMMARY:START -->
-> **94 pull requests to 52 external projects** · [**23 merged upstream**](https://github.com/search?q=type%3Apr%20author%3ARANJITHROSAN17%20is%3Amerged%20-user%3ARANJITHROSAN17%20-org%3AQuasynvo%20-org%3Apinchfoundry&type=pullrequests) · [**7 in review right now**](https://github.com/search?q=type%3Apr%20author%3ARANJITHROSAN17%20is%3Aopen%20-user%3ARANJITHROSAN17%20-org%3AQuasynvo%20-org%3Apinchfoundry&type=pullrequests) · auto-updated 22 Nov 2026 - every number below links to a live search you can verify.
+> **93 pull requests to 51 external projects** · [**24 merged upstream**](https://github.com/search?q=type%3Apr%20author%3ARANJITHROSAN17%20is%3Amerged%20-user%3ARANJITHROSAN17%20-org%3AQuasynvo%20-org%3Apinchfoundry&type=pullrequests) · [**0 in review right now**](https://github.com/search?q=type%3Apr%20author%3ARANJITHROSAN17%20is%3Aopen%20-user%3ARANJITHROSAN17%20-org%3AQuasynvo%20-org%3Apinchfoundry&type=pullrequests) · auto-updated 30 Nov 2026 - every number below links to a live search you can verify.
 >
 > Status key: 🟣 **Merged** = merged upstream &nbsp;·&nbsp; 🟢 **In review** = open PR, not yet merged - I don't claim orgs I haven't landed in (yet).
 <!-- DYNAMIC:OSS_SUMMARY:END -->
@@ -68,14 +68,14 @@ Not a decorative score. These charts are rendered from my public GitHub data, re
 <!-- DYNAMIC:OSS_SNAPSHOT:START -->
 **🟣 Merged upstream in:** [CrossGL](https://github.com/CrossGL/crosstl) · [Kubeflow](https://github.com/kubeflow/mcp-server) · [Ultralytics](https://github.com/ultralytics/yolov3) · [Amazon Web Services](https://github.com/aws-samples/step-functions-workflows-collection) · [Opencollab MCP](https://github.com/prakhar1605/Opencollab-mcp) · [Golang Cafe](https://github.com/golang-cafe/job-board) · +6 merged PRs in other projects
 
-**🟢 Currently in review at:** [Kubeflow](https://github.com/kubeflow/mcp-server)
+**🟢 Currently in review at:** No featured open PRs right now
 <!-- DYNAMIC:OSS_SNAPSHOT:END -->
 
 <!-- DYNAMIC:OSS_TABLE:START -->
 | Organisation | Project | What my PRs touch | 🟣 Merged | 🟢 In review | Latest PR |
 |---|---|---|---:|---:|---|
-| <img src="https://github.com/CrossGL.png?size=40" width="18" height="18" alt="CrossGL logo" /> **CrossGL** | [CrossGL/crosstl](https://github.com/CrossGL/crosstl) (★2.2k) | Shader transpiler (GLSL/HLSL/Metal/SPIR-V/Slang/WGSL) - backend lowering, resource binding & provenance, conformance harness | 10 | · | 🟣 [#3050](https://github.com/CrossGL/crosstl/pull/3050) |
-| <img src="https://github.com/kubeflow.png?size=40" width="18" height="18" alt="kubeflow logo" /> **Kubeflow** | [kubeflow/mcp-server](https://github.com/kubeflow/mcp-server) (★61) | MCP server for Kubeflow Trainer - rate-limit/circuit-breaker & RED metrics, schedulable-GPU counting, training lifecycle fixes | 1 | 7 | 🟣 [#479](https://github.com/kubeflow/mcp-server/pull/479) |
+| <img src="https://github.com/CrossGL.png?size=40" width="18" height="18" alt="CrossGL logo" /> **CrossGL** | [CrossGL/crosstl](https://github.com/CrossGL/crosstl) (★2.7k) | Shader transpiler (GLSL/HLSL/Metal/SPIR-V/Slang/WGSL) - backend lowering, resource binding & provenance, conformance harness | 10 | · | 🟣 [#3050](https://github.com/CrossGL/crosstl/pull/3050) |
+| <img src="https://github.com/kubeflow.png?size=40" width="18" height="18" alt="kubeflow logo" /> **Kubeflow** | [kubeflow/mcp-server](https://github.com/kubeflow/mcp-server) (★63) | MCP server for Kubeflow Trainer - rate-limit/circuit-breaker & RED metrics, schedulable-GPU counting, training lifecycle fixes | 2 | · | 🟣 [#440](https://github.com/kubeflow/mcp-server/pull/440) |
 | <img src="https://github.com/ultralytics.png?size=40" width="18" height="18" alt="ultralytics logo" /> **Ultralytics** | [ultralytics/yolov3](https://github.com/ultralytics/yolov3) (★11k) | YOLOv3 object detection - requirements fix | 1 | · | 🟣 [#2333](https://github.com/ultralytics/yolov3/pull/2333) |
 | <img src="https://github.com/aws-samples.png?size=40" width="18" height="18" alt="aws-samples logo" /> **Amazon Web Services** | [aws-samples/step-functions-workflows-collection](https://github.com/aws-samples/step-functions-workflows-collection) (★281) | AWS Step Functions workflow collection - template update | 1 | · | 🟣 [#283](https://github.com/aws-samples/step-functions-workflows-collection/pull/283) |
 | <img src="https://github.com/prakhar1605.png?size=40" width="18" height="18" alt="prakhar1605 logo" /> **Opencollab MCP** | [prakhar1605/Opencollab-mcp](https://github.com/prakhar1605/Opencollab-mcp) (★47) | Contribution-matchmaking MCP - shared GitHub paginator, closing-PR vs. plain-mention detection | 2 | · | 🟣 [#216](https://github.com/prakhar1605/Opencollab-mcp/pull/216) |
@@ -101,16 +101,10 @@ Not a decorative score. These charts are rendered from my public GitHub data, re
 - 🟣 Merged · 2026-10-25 · [Declare CrossGL storage buffers as structured buffers in Slang](https://github.com/CrossGL/crosstl/pull/2943)
 - 🟣 Merged · 2026-10-21 · [Fix parser hang on unterminated shader declarations](https://github.com/CrossGL/crosstl/pull/2443)
 
-#### <img src="https://github.com/kubeflow.png?size=40" width="18" height="18" alt="kubeflow logo" /> Kubeflow — [kubeflow/mcp-server](https://github.com/kubeflow/mcp-server) · 1 merged · 7 in review
+#### <img src="https://github.com/kubeflow.png?size=40" width="18" height="18" alt="kubeflow logo" /> Kubeflow — [kubeflow/mcp-server](https://github.com/kubeflow/mcp-server) · 2 merged · 0 in review
 
+- 🟣 Merged · 2026-11-23 · [fix(ci): harden E2E dependency cache isolation](https://github.com/kubeflow/mcp-server/pull/440)
 - 🟣 Merged · 2026-11-10 · [fix(trainer): stop wait_for_training early when the job is already Complete](https://github.com/kubeflow/mcp-server/pull/479)
-- 🟢 In review · 2026-11-02 · [fix(trainer): report a missing step instead of an empty log in get_training_logs](https://github.com/kubeflow/mcp-server/pull/471)
-- 🟢 In review · 2026-11-02 · [fix(trainer): round GPU memory estimates up before picking a tier](https://github.com/kubeflow/mcp-server/pull/476)
-- 🟢 In review · 2026-11-02 · [fix(trainer): count only schedulable GPUs, from any vendor, in get_cluster_resources](https://github.com/kubeflow/mcp-server/pull/477)
-- 🟢 In review · 2026-11-01 · [feat(core): add HTTP RED metrics and a readiness gauge](https://github.com/kubeflow/mcp-server/pull/473)
-- 🟢 In review · 2026-11-01 · [feat(core): add rate-limit and circuit-breaker metrics](https://github.com/kubeflow/mcp-server/pull/472)
-- 🟢 In review · 2026-10-28 · [fix(core): validate logging format values across configuration sources](https://github.com/kubeflow/mcp-server/pull/487)
-- 🟢 In review · 2026-10-23 · [fix(ci): harden E2E dependency cache isolation](https://github.com/kubeflow/mcp-server/pull/440)
 
 #### <img src="https://github.com/ultralytics.png?size=40" width="18" height="18" alt="ultralytics logo" /> Ultralytics — [ultralytics/yolov3](https://github.com/ultralytics/yolov3) · 1 merged · 0 in review
 
@@ -137,9 +131,8 @@ Not a decorative score. These charts are rendered from my public GitHub data, re
 <summary><strong>⚡ Latest merged & in-review pull requests</strong></summary>
 
 <!-- DYNAMIC:RECENT_PRS:START -->
+- 🟣 Merged · 2026-11-23 · [fix(ci): harden E2E dependency cache isolation](https://github.com/kubeflow/mcp-server/pull/440) in [kubeflow/mcp-server](https://github.com/kubeflow/mcp-server)
 - 🟣 Merged · 2026-11-10 · [fix(trainer): stop wait_for_training early when the job is already Complete](https://github.com/kubeflow/mcp-server/pull/479) in [kubeflow/mcp-server](https://github.com/kubeflow/mcp-server)
-- 🟢 In review · 2026-11-02 · [fix(trainer): report a missing step instead of an empty log in get_training_logs](https://github.com/kubeflow/mcp-server/pull/471) in [kubeflow/mcp-server](https://github.com/kubeflow/mcp-server)
-- 🟢 In review · 2026-11-02 · [fix(trainer): round GPU memory estimates up before picking a tier](https://github.com/kubeflow/mcp-server/pull/476) in [kubeflow/mcp-server](https://github.com/kubeflow/mcp-server)
 - 🟣 Merged · 2026-10-26 · [Refuse HLSL dx::MaybeReorderThread for targets other than Direct3D](https://github.com/CrossGL/crosstl/pull/3050) in [CrossGL/crosstl](https://github.com/CrossGL/crosstl)
 - 🟣 Merged · 2026-10-25 · [Keep integer min and max integer in CUDA and HIP output](https://github.com/CrossGL/crosstl/pull/3067) in [CrossGL/crosstl](https://github.com/CrossGL/crosstl)
 - 🟣 Merged · 2026-10-25 · [Wrap 8- and 16-bit scalar integer arithmetic in GLSL](https://github.com/CrossGL/crosstl/pull/3041) in [CrossGL/crosstl](https://github.com/CrossGL/crosstl)
@@ -149,6 +142,7 @@ Not a decorative score. These charts are rendered from my public GitHub data, re
 - 🟣 Merged · 2023-09-05 · [update on icpp.toml](https://github.com/icppWorld/icpp-pro/pull/10) in [icppWorld/icpp-pro](https://github.com/icppWorld/icpp-pro)
 - 🟣 Merged · 2023-09-04 · [Update template.yaml](https://github.com/aws-samples/step-functions-workflows-collection/pull/283) in [aws-samples/step-functions-workflows-collection](https://github.com/aws-samples/step-functions-workflows-collection)
 - 🟣 Merged · 2023-05-23 · [Update little_anyhow.rs](https://github.com/EricCrosson/git-disjoint/pull/304) in [EricCrosson/git-disjoint](https://github.com/EricCrosson/git-disjoint)
+- 🟣 Merged · 2023-05-17 · [Update Gemfile.lock](https://github.com/mariosknl/Music_Opinions-Ruby-on-Rails/pull/113) in [mariosknl/Music_Opinions-Ruby-on-Rails](https://github.com/mariosknl/Music_Opinions-Ruby-on-Rails)
 <!-- DYNAMIC:RECENT_PRS:END -->
 
 </details>
@@ -179,10 +173,10 @@ For research and notebook projects, read their data and evaluation limitations b
 <p align="center">
 <a href="https://github.com/RANJITHROSAN17/Vexar-MCP"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/project-ranjithrosan17-vexar-mcp.dark.svg?v=3950ba2c2170" /><img width="49%" alt="Vexar-MCP: 3 stars, 1 forks, Python, pushed 2026-11-14." src="./assets/generated/project-ranjithrosan17-vexar-mcp.light.svg?v=58faccf8df16" /></picture></a>
 <a href="https://github.com/RANJITHROSAN17/vexar-autofix"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/project-ranjithrosan17-vexar-autofix.dark.svg?v=e81ea4551adc" /><img width="49%" alt="vexar-autofix: 3 stars, 0 forks, Python, pushed 2026-11-02." src="./assets/generated/project-ranjithrosan17-vexar-autofix.light.svg?v=223bc8ec943f" /></picture></a>
-<a href="https://github.com/Quasynvo/Quasnooze"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/project-quasynvo-quasnooze.dark.svg?v=fc3fc3044cb8" /><img width="49%" alt="Quasnooze: 14 stars, 5 forks, JavaScript, pushed 2026-11-21." src="./assets/generated/project-quasynvo-quasnooze.light.svg?v=4fe222aa4654" /></picture></a>
-<a href="https://github.com/RANJITHROSAN17/Wrytrove"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/project-ranjithrosan17-wrytrove.dark.svg?v=f177e4068526" /><img width="49%" alt="Wrytrove: 3 stars, 2 forks, TypeScript, pushed 2026-11-19." src="./assets/generated/project-ranjithrosan17-wrytrove.light.svg?v=96174618915b" /></picture></a>
+<a href="https://github.com/Quasynvo/Quasnooze"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/project-quasynvo-quasnooze.dark.svg?v=822c39c030b9" /><img width="49%" alt="Quasnooze: 14 stars, 6 forks, JavaScript, pushed 2026-11-30." src="./assets/generated/project-quasynvo-quasnooze.light.svg?v=a94ae1e5f9d3" /></picture></a>
+<a href="https://github.com/RANJITHROSAN17/Wrytrove"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/project-ranjithrosan17-wrytrove.dark.svg?v=27f63b268a51" /><img width="49%" alt="Wrytrove: 3 stars, 2 forks, TypeScript, pushed 2026-11-30." src="./assets/generated/project-ranjithrosan17-wrytrove.light.svg?v=e2121dea50c3" /></picture></a>
 <a href="https://github.com/RANJITHROSAN17/dsa-mastery-plan-2026"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/project-ranjithrosan17-dsa-mastery-plan-2026.dark.svg?v=879cc611f2aa" /><img width="49%" alt="DSA Mastery Plan 2026: 4 stars, 0 forks, JavaScript, pushed 2026-11-13." src="./assets/generated/project-ranjithrosan17-dsa-mastery-plan-2026.light.svg?v=ff34bca4169e" /></picture></a>
-<a href="https://github.com/RANJITHROSAN17/cardiolens-3d-risk"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/project-ranjithrosan17-cardiolens-3d-risk.dark.svg?v=d69e6e4e4ac4" /><img width="49%" alt="CardioLens 3D: 3 stars, 0 forks, JavaScript, pushed 2026-11-19." src="./assets/generated/project-ranjithrosan17-cardiolens-3d-risk.light.svg?v=9abd6a3976cb" /></picture></a>
+<a href="https://github.com/RANJITHROSAN17/cardiolens-3d-risk"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/project-ranjithrosan17-cardiolens-3d-risk.dark.svg?v=e85450beb1b6" /><img width="49%" alt="CardioLens 3D: 3 stars, 0 forks, JavaScript, pushed 2026-11-30." src="./assets/generated/project-ranjithrosan17-cardiolens-3d-risk.light.svg?v=51e0e840a35f" /></picture></a>
 </p>
 <!-- DYNAMIC:PROJECT_CARDS:END -->
 
@@ -192,11 +186,11 @@ For research and notebook projects, read their data and evaluation limitations b
 <!-- DYNAMIC:PROJECTS:START -->
 | Project | What it is | Stack | ★ | Language | Last push |
 |---|---|---|---:|---|---|
-| **[CardioLens 3D](https://github.com/RANJITHROSAN17/cardiolens-3d-risk)** · [live demo](https://ranjithrosan17.github.io/cardiolens-3d-risk/) | Research-only coronary-artery visualisation - interactive three.js schematic + scikit-learn baseline served from FastAPI, with a model card and documented limits (not for clinical use) | React - three.js - FastAPI - scikit-learn | 3 | JavaScript | 2026-11-19 |
-| **[Quasnooze](https://github.com/Quasynvo/Quasnooze)** | A private, local-first personal AI assistant for Telegram, Discord, Slack, WhatsApp and the phone browser - permission-gated tools, reminders and token streaming | Node.js - Ollama - MCP - PWA - zero runtime deps | 14 | JavaScript | 2026-11-21 |
+| **[CardioLens 3D](https://github.com/RANJITHROSAN17/cardiolens-3d-risk)** · [live demo](https://ranjithrosan17.github.io/cardiolens-3d-risk/) | Research-only coronary-artery visualisation - interactive three.js schematic + scikit-learn baseline served from FastAPI, with a model card and documented limits (not for clinical use) | React - three.js - FastAPI - scikit-learn | 3 | JavaScript | 2026-11-30 |
+| **[Quasnooze](https://github.com/Quasynvo/Quasnooze)** | A private, local-first personal AI assistant for Telegram, Discord, Slack, WhatsApp and the phone browser - permission-gated tools, reminders and token streaming | Node.js - Ollama - MCP - PWA - zero runtime deps | 14 | JavaScript | 2026-11-30 |
 | **[Vexar-MCP](https://github.com/RANJITHROSAN17/Vexar-MCP)** · [live demo](https://ranjithrosan17.github.io/Vexar-MCP/) | Security, schema and token-cost scanner for MCP servers - static analysis that never runs your code, CI policy gates, SARIF output, and an explicit 'n/a' when a scan could not read a file | Python - MCP - SARIF - GitHub Actions | 3 | Python | 2026-11-14 |
 | **[vexar-autofix](https://github.com/RANJITHROSAN17/vexar-autofix)** · [live demo](https://ranjithrosan17.github.io/vexar-autofix/) | An MCP security agent that has to prove its own patches: the finding must drop, nothing else may break, the target's pytest suite must still pass (Nebius x NVIDIA hackathon build) | Python - NVIDIA Nemotron - Nebius Token Factory - MCP | 3 | Python | 2026-11-02 |
-| **[Wrytrove](https://github.com/RANJITHROSAN17/Wrytrove)** · [live demo](https://ranjithrosan17.github.io/Wrytrove/) | A calm, open-source Windows text and code editor with optional local AI suggestions; unsigned early preview | TypeScript - Rust - local AI | 3 | TypeScript | 2026-11-19 |
+| **[Wrytrove](https://github.com/RANJITHROSAN17/Wrytrove)** · [live demo](https://ranjithrosan17.github.io/Wrytrove/) | A calm, open-source Windows text and code editor with optional local AI suggestions; unsigned early preview | TypeScript - Rust - local AI | 3 | TypeScript | 2026-11-30 |
 | **[DSA Mastery Plan 2026](https://github.com/RANJITHROSAN17/dsa-mastery-plan-2026)** · [live demo](https://ranjithrosan17.github.io/dsa-mastery-plan-2026/) | Pattern-first DSA roadmap - verified free LeetCode problems, pattern playbooks and a browser-only progress tracker | vanilla JS - GitHub Pages | 4 | JavaScript | 2026-11-13 |
 | **[Grounding DINO Auto-Labelling](https://github.com/RANJITHROSAN17/GroundingDino)** | Zero-shot labelling for object-detection datasets - describe classes in English, review detections, export Pascal VOC | PyTorch - Grounding DINO - supervision | 4 | Python | 2026-11-01 |
 | **[YOLOv3 Custom Training](https://github.com/RANJITHROSAN17/yolov3)** | Step-by-step guide + notebook for training YOLOv3 on your own dataset with Darknet in Google Colab | Darknet - YOLOv3 - Colab | 6 | Jupyter Notebook | 2026-11-02 |
@@ -221,7 +215,7 @@ For research and notebook projects, read their data and evaluation limitations b
 | **Open-source contributor** | Independent | Bug fixes, metrics/observability, shader backend lowering, testing and docs — receipts in [Open Source](#open-source) |
 
 <!-- DYNAMIC:EXPERIENCE_OSS:START -->
-<sub>🟣 **Merged upstream:** [CrossGL](https://github.com/CrossGL/crosstl) · [Kubeflow](https://github.com/kubeflow/mcp-server) · [Ultralytics](https://github.com/ultralytics/yolov3) · [Amazon Web Services](https://github.com/aws-samples/step-functions-workflows-collection) · [Opencollab MCP](https://github.com/prakhar1605/Opencollab-mcp) · [Golang Cafe](https://github.com/golang-cafe/job-board) · +6 earlier in smaller projects &nbsp;·&nbsp; 🟢 **In review:** [Kubeflow](https://github.com/kubeflow/mcp-server) &nbsp;→&nbsp; <a href="#open-source">full breakdown</a></sub>
+<sub>🟣 **Merged upstream:** [CrossGL](https://github.com/CrossGL/crosstl) · [Kubeflow](https://github.com/kubeflow/mcp-server) · [Ultralytics](https://github.com/ultralytics/yolov3) · [Amazon Web Services](https://github.com/aws-samples/step-functions-workflows-collection) · [Opencollab MCP](https://github.com/prakhar1605/Opencollab-mcp) · [Golang Cafe](https://github.com/golang-cafe/job-board) · +6 earlier in smaller projects &nbsp;·&nbsp; 🟢 **In review:** nothing open at the moment &nbsp;→&nbsp; <a href="#open-source">full breakdown</a></sub>
 <!-- DYNAMIC:EXPERIENCE_OSS:END -->
 
 ---
@@ -251,5 +245,5 @@ For research and notebook projects, read their data and evaluation limitations b
 **[Ranjith Rosan](https://github.com/RANJITHROSAN17)** maintains the original projects linked on this profile and contributes to other open-source projects. Each repository documents its purpose, setup and limitations; upstream contribution status is separate from project ownership.
 
 <!-- DYNAMIC:UPDATED:START -->
-<sub>Scheduled to refresh **daily at 00:17 UTC** by [GitHub Actions](https://github.com/RANJITHROSAN17/RANJITHROSAN17/actions/workflows/update-profile.yml). Last successful data snapshot: **22 Nov 2026, 05:59 UTC**. On GitHub since 2021 · 15 public repositories (including forks and this profile). Charts use GitHub REST + GraphQL; no third-party chart service.</sub>
+<sub>Scheduled to refresh **daily at 00:17 UTC** by [GitHub Actions](https://github.com/RANJITHROSAN17/RANJITHROSAN17/actions/workflows/update-profile.yml). Last successful data snapshot: **30 Nov 2026, 16:57 UTC**. On GitHub since 2021 · 14 public repositories (including forks and this profile). Charts use GitHub REST + GraphQL; no third-party chart service.</sub>
 <!-- DYNAMIC:UPDATED:END -->
