@@ -2,25 +2,60 @@
 
 <p align="center">
   <a href="https://www.linkedin.com/in/ranjithrosan17"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-ranjithrosan17-0A66C2?style=flat&logo=linkedin&logoColor=white" /></a>
-  <a href="https://github.com/RANJITHROSAN17"><img alt="GitHub followers" src="https://img.shields.io/github/followers/RANJITHROSAN17?label=GitHub&style=flat&logo=github" /></a>
+  <a href="https://github.com/RANJITHROSAN17?tab=followers"><img alt="GitHub followers" src="https://img.shields.io/github/followers/RANJITHROSAN17?label=GitHub&style=flat&logo=github" /></a>
   <img alt="Location Chennai, India" src="https://img.shields.io/badge/Chennai-India-0f766e?style=flat" />
 </p>
 
 <p align="center">
+  <a href="https://github.com/RANJITHROSAN17/Vexar-MCP"><img alt="Vexar-MCP — MCP security scanner" src="https://img.shields.io/badge/Vexar--MCP-MCP_security_scanner-1f6feb?style=for-the-badge&logo=python&logoColor=white" /></a>
+  <a href="https://github.com/Quasynvo/Quasnooze"><img alt="Quasnooze — local-first AI assistant" src="https://img.shields.io/badge/Quasnooze-local--first_AI-6e40c9?style=for-the-badge&logo=nodedotjs&logoColor=white" /></a>
+  <a href="https://github.com/RANJITHROSAN17/Wrytrove"><img alt="Wrytrove — Windows code editor" src="https://img.shields.io/badge/Wrytrove-Windows_editor-0f766e?style=for-the-badge&logo=typescript&logoColor=white" /></a>
+  <a href="https://github.com/RANJITHROSAN17/cardiolens-3d-risk"><img alt="CardioLens 3D — research-only visualisation" src="https://img.shields.io/badge/CardioLens_3D-computer_vision-b31d28?style=for-the-badge&logo=javascript&logoColor=white" /></a>
+</p>
+
+<p align="center">
+  <a href="#start-here">⚡ Start here</a> &nbsp;·&nbsp;
   <a href="#stats">📊 Live dashboard</a> &nbsp;·&nbsp;
-  <a href="#open-source">🌍 Open source</a> &nbsp;·&nbsp;
   <a href="#projects">🚀 Projects</a> &nbsp;·&nbsp;
+  <a href="#open-source">🌍 Open source</a> &nbsp;·&nbsp;
   <a href="#experience">💼 Experience</a> &nbsp;·&nbsp;
+  <a href="#stack">🛠️ Stack</a> &nbsp;·&nbsp;
   <a href="#contact">📫 Contact</a>
 </p>
 
-I build small, well-documented systems end to end — **data → model → API → UI → deployment** — and contribute fixes to the open-source tools I use. **Analyst at Accenture**; previously a **computer vision intern**. I care about honest evaluation, reproducible fixes and maintainable tooling.
+I build small, well-documented systems end to end — **data → model → API → UI → deployment** — and then fix the open-source tools I used to get there. **Analyst at Accenture**, previously a **computer vision intern**, with **upstream PRs merged into CrossGL, Kubeflow and Ultralytics**.
+
+Three things I care about: **honest evaluation**, **reproducible fixes**, and **tooling other people can maintain after me**. Everything measurable on this page links to the live query or dated snapshot behind it — no decorative score.
+
+### 🔭 Right now
+
+- **MCP security & AI infrastructure** — [Vexar-MCP](https://github.com/RANJITHROSAN17/Vexar-MCP) (static analysis, CI policy gates, SARIF) and [vexar-autofix](https://github.com/RANJITHROSAN17/vexar-autofix) (an agent that has to prove its own patches)
+- **Local-first AI & developer tools** — [Quasnooze](https://github.com/Quasynvo/Quasnooze) and [Wrytrove](https://github.com/RANJITHROSAN17/Wrytrove)
+- **Machine learning & computer vision** — object detection, auto-labelling, model cards, evaluation that states its limits
+- **Systems code** — maintenance fixes in large, unfamiliar codebases: ML infrastructure, shader transpilers, MCP servers
+- **Building in public** — documented setup, tests or a live demo on every project, limitations included
+
+---
+
+<a id="start-here"></a>
+
+## ⚡ Start here
+
+If you only open three things, open these.
+
+| Project | What it does | Try it |
+|---|---|---|
+| **[Vexar-MCP](https://github.com/RANJITHROSAN17/Vexar-MCP)** | Security, schema and token-cost scanner for MCP servers — static analysis that never runs your code, plus CI policy gates and SARIF output | [Quick start](https://github.com/RANJITHROSAN17/Vexar-MCP#quick-start) · [Live demo](https://ranjithrosan17.github.io/Vexar-MCP/) |
+| **[Quasnooze](https://github.com/Quasynvo/Quasnooze)** | A private, local-first personal AI assistant for Telegram, Discord, Slack, WhatsApp and your phone browser — permission-gated tools, zero runtime dependencies | [Repository](https://github.com/Quasynvo/Quasnooze) |
+| **[CardioLens 3D](https://github.com/RANJITHROSAN17/cardiolens-3d-risk)** | Research-only coronary-artery visualisation: an interactive three.js schematic with a scikit-learn baseline served from FastAPI, model card included | [Live demo](https://ranjithrosan17.github.io/cardiolens-3d-risk/) · [Model card](https://github.com/RANJITHROSAN17/cardiolens-3d-risk) |
+
+<sub>Each of these states what it does **not** do. CardioLens is not a clinical tool, Wrytrove is an unsigned early preview, and a Vexar scan is coverage — not a security certification.</sub>
 
 <a id="stats"></a>
 
 ## 📊 GitHub, in living color
 
-Not a decorative score. These charts are rendered from my public GitHub data, refreshed daily, and versioned together so the numbers and pictures agree.
+Not a decorative score. These charts are rendered from my public GitHub data, refreshed daily, and versioned together so the numbers and the pictures agree.
 
 <!-- DYNAMIC:VISUAL_PULSE:START -->
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/pulse.dark.svg?v=bec8aa2b0bd7" /><img width="100%" alt="24 external PRs merged; 0 in review; 12 upstream projects landed; 45 stars on 12 original repositories; 11 followers. Snapshot 2026-11-30." src="./assets/generated/pulse.light.svg?v=7a7f065c7220" /></picture>
@@ -45,13 +80,56 @@ Not a decorative score. These charts are rendered from my public GitHub data, re
   <a href="./docs/AUTOMATION.md">⚙️ How it stays live</a>
 </p>
 
-### 🔭 What I'm focused on now
+---
 
-- **MCP security & AI infrastructure** — [Vexar-MCP](https://github.com/RANJITHROSAN17/Vexar-MCP) and [vexar-autofix](https://github.com/RANJITHROSAN17/vexar-autofix): static analysis, CI policy gates and reviewable patches
-- **Local-first AI & developer tools** — [Quasnooze](https://github.com/Quasynvo/Quasnooze) and [Wrytrove](https://github.com/RANJITHROSAN17/Wrytrove)
-- **Machine learning & computer vision** — object detection, auto-labelling, model cards and honest evaluation
-- **Research & systems code** — maintenance fixes in large, unfamiliar codebases, from ML infrastructure to shader transpilers
-- **Building in public** — documented setup, tests or live demos, and limitations stated clearly
+<a id="projects"></a>
+
+## 🚀 Projects — pick by what you want to do
+
+| Your goal | Start here | Evaluation boundary |
+|---|---|---|
+| Check an MCP server before shipping | [Vexar-MCP](https://github.com/RANJITHROSAN17/Vexar-MCP#quick-start) | Static findings and coverage, not a security certification |
+| See reviewable model-generated fixes | [vexar-autofix](https://github.com/RANJITHROSAN17/vexar-autofix#quickstart) | Start with mock mode and a disposable clone |
+| Run an assistant on your own device | [Quasnooze](https://github.com/Quasynvo/Quasnooze) | Local model by default; powerful tools need careful review |
+| Try a lightweight Windows editor | [Wrytrove](https://github.com/RANJITHROSAN17/Wrytrove#get-started) | Unsigned early preview — check signing notes, use non-critical files |
+| Practise interview problem-solving | [DSA Mastery Plan 2026](https://ranjithrosan17.github.io/dsa-mastery-plan-2026/) | Browser-only progress; export a backup |
+
+### Selected builds · live repository cards
+
+<!-- DYNAMIC:PROJECT_CARDS:START -->
+<p align="center">
+<a href="https://github.com/RANJITHROSAN17/Vexar-MCP"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/project-ranjithrosan17-vexar-mcp.dark.svg?v=3950ba2c2170" /><img width="49%" alt="Vexar-MCP: 3 stars, 1 forks, Python, pushed 2026-11-14." src="./assets/generated/project-ranjithrosan17-vexar-mcp.light.svg?v=58faccf8df16" /></picture></a>
+<a href="https://github.com/RANJITHROSAN17/vexar-autofix"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/project-ranjithrosan17-vexar-autofix.dark.svg?v=e81ea4551adc" /><img width="49%" alt="vexar-autofix: 3 stars, 0 forks, Python, pushed 2026-11-02." src="./assets/generated/project-ranjithrosan17-vexar-autofix.light.svg?v=223bc8ec943f" /></picture></a>
+<a href="https://github.com/Quasynvo/Quasnooze"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/project-quasynvo-quasnooze.dark.svg?v=822c39c030b9" /><img width="49%" alt="Quasnooze: 14 stars, 6 forks, JavaScript, pushed 2026-11-30." src="./assets/generated/project-quasynvo-quasnooze.light.svg?v=a94ae1e5f9d3" /></picture></a>
+<a href="https://github.com/RANJITHROSAN17/Wrytrove"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/project-ranjithrosan17-wrytrove.dark.svg?v=27f63b268a51" /><img width="49%" alt="Wrytrove: 3 stars, 2 forks, TypeScript, pushed 2026-11-30." src="./assets/generated/project-ranjithrosan17-wrytrove.light.svg?v=e2121dea50c3" /></picture></a>
+<a href="https://github.com/RANJITHROSAN17/dsa-mastery-plan-2026"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/project-ranjithrosan17-dsa-mastery-plan-2026.dark.svg?v=879cc611f2aa" /><img width="49%" alt="DSA Mastery Plan 2026: 4 stars, 0 forks, JavaScript, pushed 2026-11-13." src="./assets/generated/project-ranjithrosan17-dsa-mastery-plan-2026.light.svg?v=ff34bca4169e" /></picture></a>
+<a href="https://github.com/RANJITHROSAN17/cardiolens-3d-risk"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/project-ranjithrosan17-cardiolens-3d-risk.dark.svg?v=e85450beb1b6" /><img width="49%" alt="CardioLens 3D: 3 stars, 0 forks, JavaScript, pushed 2026-11-30." src="./assets/generated/project-ranjithrosan17-cardiolens-3d-risk.light.svg?v=51e0e840a35f" /></picture></a>
+</p>
+<!-- DYNAMIC:PROJECT_CARDS:END -->
+
+<details>
+<summary><strong>📋 Compare all featured projects — descriptions, stack, stars and last push</strong></summary>
+
+<!-- DYNAMIC:PROJECTS:START -->
+| Project | What it is | Stack | ★ | Language | Last push |
+|---|---|---|---:|---|---|
+| **[CardioLens 3D](https://github.com/RANJITHROSAN17/cardiolens-3d-risk)** · [live demo](https://ranjithrosan17.github.io/cardiolens-3d-risk/) | Research-only coronary-artery visualisation - interactive three.js schematic + scikit-learn baseline served from FastAPI, with a model card and documented limits (not for clinical use) | React - three.js - FastAPI - scikit-learn | 3 | JavaScript | 2026-11-30 |
+| **[Quasnooze](https://github.com/Quasynvo/Quasnooze)** | A private, local-first personal AI assistant for Telegram, Discord, Slack, WhatsApp and the phone browser - permission-gated tools, reminders and token streaming | Node.js - Ollama - MCP - PWA - zero runtime deps | 14 | JavaScript | 2026-11-30 |
+| **[Vexar-MCP](https://github.com/RANJITHROSAN17/Vexar-MCP)** · [live demo](https://ranjithrosan17.github.io/Vexar-MCP/) | Security, schema and token-cost scanner for MCP servers - static analysis that never runs your code, CI policy gates, SARIF output, and an explicit 'n/a' when a scan could not read a file | Python - MCP - SARIF - GitHub Actions | 3 | Python | 2026-11-14 |
+| **[vexar-autofix](https://github.com/RANJITHROSAN17/vexar-autofix)** · [live demo](https://ranjithrosan17.github.io/vexar-autofix/) | An MCP security agent that has to prove its own patches: the finding must drop, nothing else may break, the target's pytest suite must still pass (Nebius x NVIDIA hackathon build) | Python - NVIDIA Nemotron - Nebius Token Factory - MCP | 3 | Python | 2026-11-02 |
+| **[Wrytrove](https://github.com/RANJITHROSAN17/Wrytrove)** · [live demo](https://ranjithrosan17.github.io/Wrytrove/) | A calm, open-source Windows text and code editor with optional local AI suggestions; unsigned early preview | TypeScript - Rust - local AI | 3 | TypeScript | 2026-11-30 |
+| **[DSA Mastery Plan 2026](https://github.com/RANJITHROSAN17/dsa-mastery-plan-2026)** · [live demo](https://ranjithrosan17.github.io/dsa-mastery-plan-2026/) | Pattern-first DSA roadmap - verified free LeetCode problems, pattern playbooks and a browser-only progress tracker | vanilla JS - GitHub Pages | 4 | JavaScript | 2026-11-13 |
+| **[Grounding DINO Auto-Labelling](https://github.com/RANJITHROSAN17/GroundingDino)** | Zero-shot labelling for object-detection datasets - describe classes in English, review detections, export Pascal VOC | PyTorch - Grounding DINO - supervision | 4 | Python | 2026-11-01 |
+| **[YOLOv3 Custom Training](https://github.com/RANJITHROSAN17/yolov3)** | Step-by-step guide + notebook for training YOLOv3 on your own dataset with Darknet in Google Colab | Darknet - YOLOv3 - Colab | 6 | Jupyter Notebook | 2026-11-02 |
+<!-- DYNAMIC:PROJECTS:END -->
+
+</details>
+
+<!-- DYNAMIC:MORE_REPOS:START -->
+<sub>**Also public on this profile, just not featured above:** [linear-regression-machine-learning](https://github.com/RANJITHROSAN17/linear-regression-machine-learning) (Jupyter Notebook · ★5) · [rock-paper-scissors](https://github.com/RANJITHROSAN17/rock-paper-scissors) (HTML · ★5) · [musicgenre](https://github.com/RANJITHROSAN17/musicgenre) (Jupyter Notebook · ★4) · [career-forge](https://github.com/RANJITHROSAN17/career-forge) (Python · ★3) · [LiveBridge](https://github.com/RANJITHROSAN17/LiveBridge) (JavaScript · ★2)</sub>
+<!-- DYNAMIC:MORE_REPOS:END -->
+
+For research and notebook projects, read their data and evaluation limitations before interpreting metrics. An open PR is not an endorsement by its upstream organisation.
 
 ---
 
@@ -128,7 +206,7 @@ Not a decorative score. These charts are rendered from my public GitHub data, re
 <!-- DYNAMIC:OSS_DETAILS:END -->
 
 <details>
-<summary><strong>⚡ Latest merged & in-review pull requests</strong></summary>
+<summary><strong>⚡ Latest merged &amp; in-review pull requests</strong></summary>
 
 <!-- DYNAMIC:RECENT_PRS:START -->
 - 🟣 Merged · 2026-11-23 · [fix(ci): harden E2E dependency cache isolation](https://github.com/kubeflow/mcp-server/pull/440) in [kubeflow/mcp-server](https://github.com/kubeflow/mcp-server)
@@ -149,58 +227,7 @@ Not a decorative score. These charts are rendered from my public GitHub data, re
 
 ### 🤝 How I contribute
 
-**Reproduce first, patch second.** Start with the failing case, make the smallest defensible change, add tests where the project has a harness, and stay on the PR thread through review.
-
----
-
-<a id="projects"></a>
-
-## 🚀 Find a project by what you want to do
-
-| Your goal | Start here | Evaluation boundary |
-|---|---|---|
-| Check an MCP server before shipping | [Vexar-MCP](https://github.com/RANJITHROSAN17/Vexar-MCP#quick-start) | Static findings and coverage, not a security certification |
-| Explore reviewable model-generated fixes | [vexar-autofix](https://github.com/RANJITHROSAN17/vexar-autofix#quickstart) | Start with mock mode and a disposable clone |
-| Run an assistant on your own device | [Quasnooze](https://github.com/Quasynvo/Quasnooze) | Local model default; powerful tools need careful review |
-| Try a lightweight Windows editor | [Wrytrove](https://github.com/RANJITHROSAN17/Wrytrove#get-started) | Early preview; check release signing notes and use non-critical files |
-| Practice interview problem-solving | [DSA Mastery Plan](https://ranjithrosan17.github.io/dsa-mastery-plan-2026/) | Browser progress; export a backup |
-
-For research and notebook projects, read their data and evaluation limitations before interpreting metrics. An open PR is not an endorsement by its upstream organisation.
-
-### Selected builds · live repository cards
-
-<!-- DYNAMIC:PROJECT_CARDS:START -->
-<p align="center">
-<a href="https://github.com/RANJITHROSAN17/Vexar-MCP"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/project-ranjithrosan17-vexar-mcp.dark.svg?v=3950ba2c2170" /><img width="49%" alt="Vexar-MCP: 3 stars, 1 forks, Python, pushed 2026-11-14." src="./assets/generated/project-ranjithrosan17-vexar-mcp.light.svg?v=58faccf8df16" /></picture></a>
-<a href="https://github.com/RANJITHROSAN17/vexar-autofix"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/project-ranjithrosan17-vexar-autofix.dark.svg?v=e81ea4551adc" /><img width="49%" alt="vexar-autofix: 3 stars, 0 forks, Python, pushed 2026-11-02." src="./assets/generated/project-ranjithrosan17-vexar-autofix.light.svg?v=223bc8ec943f" /></picture></a>
-<a href="https://github.com/Quasynvo/Quasnooze"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/project-quasynvo-quasnooze.dark.svg?v=822c39c030b9" /><img width="49%" alt="Quasnooze: 14 stars, 6 forks, JavaScript, pushed 2026-11-30." src="./assets/generated/project-quasynvo-quasnooze.light.svg?v=a94ae1e5f9d3" /></picture></a>
-<a href="https://github.com/RANJITHROSAN17/Wrytrove"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/project-ranjithrosan17-wrytrove.dark.svg?v=27f63b268a51" /><img width="49%" alt="Wrytrove: 3 stars, 2 forks, TypeScript, pushed 2026-11-30." src="./assets/generated/project-ranjithrosan17-wrytrove.light.svg?v=e2121dea50c3" /></picture></a>
-<a href="https://github.com/RANJITHROSAN17/dsa-mastery-plan-2026"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/project-ranjithrosan17-dsa-mastery-plan-2026.dark.svg?v=879cc611f2aa" /><img width="49%" alt="DSA Mastery Plan 2026: 4 stars, 0 forks, JavaScript, pushed 2026-11-13." src="./assets/generated/project-ranjithrosan17-dsa-mastery-plan-2026.light.svg?v=ff34bca4169e" /></picture></a>
-<a href="https://github.com/RANJITHROSAN17/cardiolens-3d-risk"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/project-ranjithrosan17-cardiolens-3d-risk.dark.svg?v=e85450beb1b6" /><img width="49%" alt="CardioLens 3D: 3 stars, 0 forks, JavaScript, pushed 2026-11-30." src="./assets/generated/project-ranjithrosan17-cardiolens-3d-risk.light.svg?v=51e0e840a35f" /></picture></a>
-</p>
-<!-- DYNAMIC:PROJECT_CARDS:END -->
-
-<details>
-<summary><strong>📋 Compare all featured projects — descriptions, stack, stars and last push</strong></summary>
-
-<!-- DYNAMIC:PROJECTS:START -->
-| Project | What it is | Stack | ★ | Language | Last push |
-|---|---|---|---:|---|---|
-| **[CardioLens 3D](https://github.com/RANJITHROSAN17/cardiolens-3d-risk)** · [live demo](https://ranjithrosan17.github.io/cardiolens-3d-risk/) | Research-only coronary-artery visualisation - interactive three.js schematic + scikit-learn baseline served from FastAPI, with a model card and documented limits (not for clinical use) | React - three.js - FastAPI - scikit-learn | 3 | JavaScript | 2026-11-30 |
-| **[Quasnooze](https://github.com/Quasynvo/Quasnooze)** | A private, local-first personal AI assistant for Telegram, Discord, Slack, WhatsApp and the phone browser - permission-gated tools, reminders and token streaming | Node.js - Ollama - MCP - PWA - zero runtime deps | 14 | JavaScript | 2026-11-30 |
-| **[Vexar-MCP](https://github.com/RANJITHROSAN17/Vexar-MCP)** · [live demo](https://ranjithrosan17.github.io/Vexar-MCP/) | Security, schema and token-cost scanner for MCP servers - static analysis that never runs your code, CI policy gates, SARIF output, and an explicit 'n/a' when a scan could not read a file | Python - MCP - SARIF - GitHub Actions | 3 | Python | 2026-11-14 |
-| **[vexar-autofix](https://github.com/RANJITHROSAN17/vexar-autofix)** · [live demo](https://ranjithrosan17.github.io/vexar-autofix/) | An MCP security agent that has to prove its own patches: the finding must drop, nothing else may break, the target's pytest suite must still pass (Nebius x NVIDIA hackathon build) | Python - NVIDIA Nemotron - Nebius Token Factory - MCP | 3 | Python | 2026-11-02 |
-| **[Wrytrove](https://github.com/RANJITHROSAN17/Wrytrove)** · [live demo](https://ranjithrosan17.github.io/Wrytrove/) | A calm, open-source Windows text and code editor with optional local AI suggestions; unsigned early preview | TypeScript - Rust - local AI | 3 | TypeScript | 2026-11-30 |
-| **[DSA Mastery Plan 2026](https://github.com/RANJITHROSAN17/dsa-mastery-plan-2026)** · [live demo](https://ranjithrosan17.github.io/dsa-mastery-plan-2026/) | Pattern-first DSA roadmap - verified free LeetCode problems, pattern playbooks and a browser-only progress tracker | vanilla JS - GitHub Pages | 4 | JavaScript | 2026-11-13 |
-| **[Grounding DINO Auto-Labelling](https://github.com/RANJITHROSAN17/GroundingDino)** | Zero-shot labelling for object-detection datasets - describe classes in English, review detections, export Pascal VOC | PyTorch - Grounding DINO - supervision | 4 | Python | 2026-11-01 |
-| **[YOLOv3 Custom Training](https://github.com/RANJITHROSAN17/yolov3)** | Step-by-step guide + notebook for training YOLOv3 on your own dataset with Darknet in Google Colab | Darknet - YOLOv3 - Colab | 6 | Jupyter Notebook | 2026-11-02 |
-<!-- DYNAMIC:PROJECTS:END -->
-
-</details>
-
-<!-- DYNAMIC:MORE_REPOS:START -->
-<sub>**Also public on this profile, just not featured above:** [linear-regression-machine-learning](https://github.com/RANJITHROSAN17/linear-regression-machine-learning) (Jupyter Notebook · ★5) · [rock-paper-scissors](https://github.com/RANJITHROSAN17/rock-paper-scissors) (HTML · ★5) · [musicgenre](https://github.com/RANJITHROSAN17/musicgenre) (Jupyter Notebook · ★4) · [career-forge](https://github.com/RANJITHROSAN17/career-forge) (Python · ★3) · [LiveBridge](https://github.com/RANJITHROSAN17/LiveBridge) (JavaScript · ★2)</sub>
-<!-- DYNAMIC:MORE_REPOS:END -->
+**Reproduce first, patch second.** Start from the failing case, make the smallest defensible change, add tests where the project has a harness, and stay on the PR thread through review. Shader lowering in a transpiler, a training-lifecycle fix in an MCP server, a lint workflow in a Go job board — the method is the same.
 
 ---
 
@@ -220,6 +247,8 @@ For research and notebook projects, read their data and evaluation limitations b
 
 ---
 
+<a id="stack"></a>
+
 ## 🛠️ Tools I work with
 
 **Core:** Python (pandas, NumPy, scikit-learn, PyTorch, TensorFlow/Keras, OpenCV, FastAPI) · JavaScript/TypeScript (React, three.js, Vite) · C++ · SQL
@@ -234,13 +263,21 @@ For research and notebook projects, read their data and evaluation limitations b
   <img src="https://skillicons.dev/icons?i=py,pytorch,tensorflow,sklearn,opencv,fastapi,react,ts,js,threejs,vite,cpp,docker,linux,git,github&perline=8" alt="Python, PyTorch, TensorFlow, scikit-learn, OpenCV, FastAPI, React, TypeScript, JavaScript, Three.js, Vite, C++, Docker, Linux, Git, GitHub" />
 </p>
 
+### 🧭 How I work
+
+- **Reproduce before reasoning.** A bug report is a hypothesis; a failing test is evidence.
+- **State the limitation up front.** Model cards, "not for clinical use", "unsigned preview" — honesty is part of the deliverable.
+- **Make claims checkable.** Every number here resolves to a live GitHub search or a dated JSON snapshot in [`data/`](./data/).
+
 ---
 
 <a id="contact"></a>
 
 ## 📫 Let's build something useful
 
-**[LinkedIn](https://www.linkedin.com/in/ranjithrosan17)** · open an issue on any repository above. If you're maintainer-reviewing one of my PRs, the fastest way to reach me is right there on the PR thread.
+**[LinkedIn](https://www.linkedin.com/in/ranjithrosan17)** · open an issue on any repository above. If you're reviewing one of my PRs, the fastest way to reach me is right there on the PR thread.
+
+Open to conversations about **MCP security tooling, applied computer vision, and developer tooling** — especially where the work needs honest benchmarks rather than a demo reel.
 
 **[Ranjith Rosan](https://github.com/RANJITHROSAN17)** maintains the original projects linked on this profile and contributes to other open-source projects. Each repository documents its purpose, setup and limitations; upstream contribution status is separate from project ownership.
 
