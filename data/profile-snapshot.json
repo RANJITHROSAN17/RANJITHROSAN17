@@ -1,133 +1,28 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-30T16:57:02+00:00",
-  "as_of": "2026-11-30",
+  "generated_at": "2026-12-21T18:15:42+00:00",
+  "as_of": "2026-12-21",
   "username": "RANJITHROSAN17",
   "metrics": {
-    "external_prs": 93,
-    "external_projects": 51,
+    "external_prs": 95,
+    "external_projects": 52,
     "merged_prs": 24,
-    "open_prs": 0,
+    "open_prs": 2,
     "closed_unmerged_prs": 69,
     "merged_projects": 12,
-    "original_repos": 12,
-    "original_stars": 45,
+    "original_repos": 18,
+    "original_stars": 48,
     "followers": 11,
-    "contributions": 1154,
-    "active_days": 40,
-    "current_streak": 11,
-    "longest_streak": 16
+    "contributions": 1538,
+    "active_days": 58,
+    "current_streak": 2,
+    "longest_streak": 27
   },
   "contributions": {
-    "from": "2025-12-01",
-    "to": "2026-11-30",
-    "total": 1154,
+    "from": "2025-12-22",
+    "to": "2026-12-21",
+    "total": 1538,
     "days": [
-      {
-        "date": "2025-12-01",
-        "count": 0,
-        "level": "NONE"
-      },
-      {
-        "date": "2025-12-02",
-        "count": 0,
-        "level": "NONE"
-      },
-      {
-        "date": "2025-12-03",
-        "count": 0,
-        "level": "NONE"
-      },
-      {
-        "date": "2025-12-04",
-        "count": 0,
-        "level": "NONE"
-      },
-      {
-        "date": "2025-12-05",
-        "count": 0,
-        "level": "NONE"
-      },
-      {
-        "date": "2025-12-06",
-        "count": 0,
-        "level": "NONE"
-      },
-      {
-        "date": "2025-12-07",
-        "count": 0,
-        "level": "NONE"
-      },
-      {
-        "date": "2025-12-08",
-        "count": 0,
-        "level": "NONE"
-      },
-      {
-        "date": "2025-12-09",
-        "count": 0,
-        "level": "NONE"
-      },
-      {
-        "date": "2025-12-10",
-        "count": 0,
-        "level": "NONE"
-      },
-      {
-        "date": "2025-12-11",
-        "count": 0,
-        "level": "NONE"
-      },
-      {
-        "date": "2025-12-12",
-        "count": 0,
-        "level": "NONE"
-      },
-      {
-        "date": "2025-12-13",
-        "count": 0,
-        "level": "NONE"
-      },
-      {
-        "date": "2025-12-14",
-        "count": 0,
-        "level": "NONE"
-      },
-      {
-        "date": "2025-12-15",
-        "count": 0,
-        "level": "NONE"
-      },
-      {
-        "date": "2025-12-16",
-        "count": 0,
-        "level": "NONE"
-      },
-      {
-        "date": "2025-12-17",
-        "count": 0,
-        "level": "NONE"
-      },
-      {
-        "date": "2025-12-18",
-        "count": 0,
-        "level": "NONE"
-      },
-      {
-        "date": "2025-12-19",
-        "count": 0,
-        "level": "NONE"
-      },
-      {
-        "date": "2025-12-20",
-        "count": 0,
-        "level": "NONE"
-      },
-      {
-        "date": "2025-12-21",
-        "count": 0,
-        "level": "NONE"
-      },
       {
         "date": "2025-12-22",
         "count": 0,
@@ -1676,12 +1571,12 @@
       {
         "date": "2026-10-27",
         "count": 22,
-        "level": "SECOND_QUARTILE"
+        "level": "FIRST_QUARTILE"
       },
       {
         "date": "2026-10-28",
         "count": 66,
-        "level": "FOURTH_QUARTILE"
+        "level": "THIRD_QUARTILE"
       },
       {
         "date": "2026-10-29",
@@ -1711,7 +1606,7 @@
       {
         "date": "2026-11-03",
         "count": 44,
-        "level": "THIRD_QUARTILE"
+        "level": "SECOND_QUARTILE"
       },
       {
         "date": "2026-11-04",
@@ -1761,7 +1656,7 @@
       {
         "date": "2026-11-13",
         "count": 20,
-        "level": "SECOND_QUARTILE"
+        "level": "FIRST_QUARTILE"
       },
       {
         "date": "2026-11-14",
@@ -1771,7 +1666,7 @@
       {
         "date": "2026-11-15",
         "count": 40,
-        "level": "THIRD_QUARTILE"
+        "level": "SECOND_QUARTILE"
       },
       {
         "date": "2026-11-16",
@@ -1836,7 +1731,7 @@
       {
         "date": "2026-11-28",
         "count": 48,
-        "level": "THIRD_QUARTILE"
+        "level": "SECOND_QUARTILE"
       },
       {
         "date": "2026-11-29",
@@ -1845,62 +1740,171 @@
       },
       {
         "date": "2026-11-30",
+        "count": 11,
+        "level": "FIRST_QUARTILE"
+      },
+      {
+        "date": "2026-12-01",
+        "count": 1,
+        "level": "FIRST_QUARTILE"
+      },
+      {
+        "date": "2026-12-02",
+        "count": 6,
+        "level": "FIRST_QUARTILE"
+      },
+      {
+        "date": "2026-12-03",
+        "count": 4,
+        "level": "FIRST_QUARTILE"
+      },
+      {
+        "date": "2026-12-04",
+        "count": 9,
+        "level": "FIRST_QUARTILE"
+      },
+      {
+        "date": "2026-12-05",
+        "count": 6,
+        "level": "FIRST_QUARTILE"
+      },
+      {
+        "date": "2026-12-06",
+        "count": 33,
+        "level": "SECOND_QUARTILE"
+      },
+      {
+        "date": "2026-12-07",
+        "count": 2,
+        "level": "FIRST_QUARTILE"
+      },
+      {
+        "date": "2026-12-08",
+        "count": 32,
+        "level": "SECOND_QUARTILE"
+      },
+      {
+        "date": "2026-12-09",
+        "count": 69,
+        "level": "THIRD_QUARTILE"
+      },
+      {
+        "date": "2026-12-10",
+        "count": 97,
+        "level": "FOURTH_QUARTILE"
+      },
+      {
+        "date": "2026-12-11",
+        "count": 1,
+        "level": "FIRST_QUARTILE"
+      },
+      {
+        "date": "2026-12-12",
+        "count": 35,
+        "level": "SECOND_QUARTILE"
+      },
+      {
+        "date": "2026-12-13",
+        "count": 6,
+        "level": "FIRST_QUARTILE"
+      },
+      {
+        "date": "2026-12-14",
+        "count": 18,
+        "level": "FIRST_QUARTILE"
+      },
+      {
+        "date": "2026-12-15",
+        "count": 3,
+        "level": "FIRST_QUARTILE"
+      },
+      {
+        "date": "2026-12-16",
         "count": 0,
         "level": "NONE"
+      },
+      {
+        "date": "2026-12-17",
+        "count": 0,
+        "level": "NONE"
+      },
+      {
+        "date": "2026-12-18",
+        "count": 0,
+        "level": "NONE"
+      },
+      {
+        "date": "2026-12-19",
+        "count": 0,
+        "level": "NONE"
+      },
+      {
+        "date": "2026-12-20",
+        "count": 31,
+        "level": "SECOND_QUARTILE"
+      },
+      {
+        "date": "2026-12-21",
+        "count": 20,
+        "level": "FIRST_QUARTILE"
       }
     ]
   },
   "languages": {
-    "repositories": 12,
-    "total_bytes": 7225449,
+    "repositories": 18,
+    "total_bytes": 9533694,
     "items": [
       {
         "name": "Jupyter Notebook",
         "bytes": 3724110
       },
       {
-        "name": "TypeScript",
-        "bytes": 1266870
+        "name": "Python",
+        "bytes": 1908795
       },
       {
-        "name": "Python",
-        "bytes": 1147481
+        "name": "TypeScript",
+        "bytes": 1859053
       },
       {
         "name": "JavaScript",
-        "bytes": 694306
-      },
-      {
-        "name": "CSS",
-        "bytes": 149885
+        "bytes": 1078896
       },
       {
         "name": "HTML",
-        "bytes": 139565
+        "bytes": 489149
+      },
+      {
+        "name": "CSS",
+        "bytes": 295410
       },
       {
         "name": "Rust",
-        "bytes": 95906
-      },
-      {
-        "name": "PowerShell",
-        "bytes": 4056
+        "bytes": 133520
       },
       {
         "name": "Shell",
-        "bytes": 2726
+        "bytes": 23530
+      },
+      {
+        "name": "Batchfile",
+        "bytes": 10357
+      },
+      {
+        "name": "PowerShell",
+        "bytes": 7114
+      },
+      {
+        "name": "Mermaid",
+        "bytes": 1909
       },
       {
         "name": "Dockerfile",
-        "bytes": 544
+        "bytes": 1851
       }
     ]
   },
   "merge_months": [
-    {
-      "month": "2025-12",
-      "count": 0
-    },
     {
       "month": "2026-01",
       "count": 0
@@ -1944,6 +1948,10 @@
     {
       "month": "2026-11",
       "count": 2
+    },
+    {
+      "month": "2026-12",
+      "count": 0
     }
   ],
   "upstream_repos": [
@@ -1966,6 +1974,11 @@
       "repo": "prakhar1605/Opencollab-mcp",
       "merged": 2,
       "open": 0
+    },
+    {
+      "repo": "MemoriLabs/Memori",
+      "merged": 0,
+      "open": 2
     },
     {
       "repo": "alyoshenka/neopolitan",
@@ -2040,13 +2053,13 @@
       "name": "Quasnooze",
       "repo": "Quasynvo/Quasnooze",
       "url": "https://github.com/Quasynvo/Quasnooze",
-      "demo": "",
+      "demo": "https://quasynvo.github.io/Quasnooze/demo/",
       "tagline": "A local-first AI assistant across web, desktop and the chat apps you already use.",
       "accent": "blue",
-      "stars": 14,
+      "stars": 12,
       "forks": 6,
       "language": "JavaScript",
-      "pushed_at": "2026-11-30T16:50:52Z"
+      "pushed_at": "2026-12-21T12:54:57Z"
     },
     {
       "slug": "ranjithrosan17-wrytrove",
@@ -2059,7 +2072,7 @@
       "stars": 3,
       "forks": 2,
       "language": "TypeScript",
-      "pushed_at": "2026-11-30T07:11:51Z"
+      "pushed_at": "2026-12-21T07:11:58Z"
     },
     {
       "slug": "ranjithrosan17-dsa-mastery-plan-2026",
@@ -2085,7 +2098,7 @@
       "stars": 3,
       "forks": 0,
       "language": "JavaScript",
-      "pushed_at": "2026-11-30T10:09:13Z"
+      "pushed_at": "2026-12-07T10:09:38Z"
     }
   ],
   "sources": {

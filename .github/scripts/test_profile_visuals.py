@@ -2,6 +2,7 @@
 """Offline regression tests for real-data aggregation and SVG publication."""
 import copy
 import json
+import re
 import tempfile
 import unittest
 import urllib.error
@@ -133,6 +134,18 @@ class TestPublicationSafety(unittest.TestCase):
         for bad in ["", text + "\n" + text]:
             with self.assertRaises(ValueError):
                 up.replace_blocks(bad, {"X": "new"})
+
+    def test_orphaned_marker_fails_instead_of_going_stale(self):
+        text = ("<!-- DYNAMIC:X:START -->\nold\n<!-- DYNAMIC:X:END -->\n"
+                "<!-- DYNAMIC:GONE:START -->\nstale claim\n<!-- DYNAMIC:GONE:END -->")
+        with self.assertRaises(ValueError):
+            up.replace_blocks(text, {"X": "new"})
+
+    def test_readme_markers_match_generated_sections(self):
+        readme = (Path(__file__).resolve().parents[2] / "README.md").read_text(encoding="utf-8")
+        for edge in ("START", "END"):
+            found = re.findall(rf"<!-- DYNAMIC:(\w+):{edge} -->", readme)
+            self.assertEqual(sorted(found), sorted(up.README_BLOCKS))
 
     def test_failed_refresh_touches_no_published_file(self):
         with tempfile.TemporaryDirectory() as directory:

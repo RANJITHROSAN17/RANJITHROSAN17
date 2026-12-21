@@ -120,7 +120,7 @@ def pulse(snapshot: dict, theme: str) -> str:
     )
     body = text(32, 32, "GITHUB / LIVE PROFILE SIGNAL", c, 11, "teal", 700, mono=True, spacing=1.4)
     body += text(1168, 32, f'AS OF {snapshot["as_of"]} · UTC', c, 11, "muted", anchor="end", mono=True)
-    body += text(32, 65, "Proof of work, not placeholder numbers.", c, 25, weight=700)
+    body += text(32, 65, "GitHub at a glance", c, 25, weight=700)
     tiles = [
         ("MERGED UPSTREAM", m["merged_prs"], "Confirmed by merged_at", "violet"),
         ("IN REVIEW", m["open_prs"], "Open, not yet merged", "teal"),
@@ -157,7 +157,7 @@ def pulse(snapshot: dict, theme: str) -> str:
 def upstream(snapshot: dict, theme: str) -> str:
     c, m = THEMES[theme], snapshot["metrics"]
     repos = snapshot["upstream_repos"][:5]
-    body = header(c, "01 / OPEN SOURCE", "Upstream outcomes",
+    body = header(c, "OPEN SOURCE", "Upstream outcomes",
                   f'{m["external_prs"]} PRs · {m["external_projects"]} external projects')
     total = m["external_prs"]
     x = 24.0
@@ -203,7 +203,7 @@ def languages(snapshot: dict, theme: str) -> str:
     rows = items[:5]
     if len(items) > 5:
         rows = rows + [{"name": "Other", "bytes": sum(i["bytes"] for i in items[5:])}]
-    body = header(c, "02 / CODE FOOTPRINT", "Repository language mix",
+    body = header(c, "CODE FOOTPRINT", "Repository language mix",
                   f'{data["repositories"]} original repos · {human_bytes(total)} detected')
     for i, item in enumerate(rows):
         y = 116 + i * 32
@@ -232,8 +232,8 @@ def contribution_calendar(snapshot: dict, theme: str) -> str:
     weeks = ((last - first).days + first.weekday() + 1 + 6) // 7
     # Monday-first display; GitHub supplies Sunday-first weeks.
     offset = (first.weekday() + 1) % 7
-    body = text(32, 32, "03 / CONSISTENCY", c, 10, "teal", 700, mono=True, spacing=1.5)
-    body += text(32, 64, "A year of building, one day at a time.", c, 24, weight=700)
+    body = text(32, 32, "CONTRIBUTIONS / LAST 365 DAYS", c, 10, "teal", 700, mono=True, spacing=1.5)
+    body += text(32, 64, "Public contribution calendar", c, 24, weight=700)
     body += text(32, 86, f'{data["from"]} → {data["to"]} · public GitHub contribution calendar', c, 11.5, "muted")
     month_seen = set()
     for day in data["days"]:

@@ -11,16 +11,12 @@ from the live GitHub REST + GraphQL APIs:
   * DYNAMIC:CONTRIBUTION_GRAPH - real public contribution calendar and streaks
   * DYNAMIC:INSIGHT_CHARTS - upstream outcomes and repository language bytes
   * DYNAMIC:OSS_SUMMARY    - total / merged / in-review PR counters
-  * DYNAMIC:OSS_SNAPSHOT   - one-line "merged in / in review at" org lists
   * DYNAMIC:OSS_TABLE      - contributions grouped by company / organisation
   * DYNAMIC:OSS_DETAILS    - every featured PR, grouped by organisation
   * DYNAMIC:RECENT_PRS     - latest merged & in-review pull requests
   * DYNAMIC:PROJECTS       - featured own projects with live stars/language
   * DYNAMIC:MORE_REPOS     - every public repo not featured above, so no
                              project can fall off the profile unnoticed
-  * DYNAMIC:EXPERIENCE_OSS - the Experience section's merged/in-review line
-                             (generated, so a stale hand-typed claim cannot
-                             survive here again)
   * assets/generated/*.svg - coordinated light/dark charts, no widget host
   * data/profile-snapshot.json - the exact public data behind the charts
   * data/profile-history.json - one real aggregate observation per UTC day
@@ -86,38 +82,50 @@ CURATED = [
     {
         "repo": "CrossGL/crosstl",
         "org": "CrossGL",
-        "focus": "Shader transpiler (GLSL/HLSL/Metal/SPIR-V/Slang/WGSL) - "
+        "focus": "Shader transpiler (GLSL/HLSL/Metal/SPIR-V/Slang/WGSL) — "
                  "backend lowering, resource binding & provenance, conformance harness",
     },
     {
         "repo": "kubeflow/mcp-server",
         "org": "Kubeflow",
-        "focus": "MCP server for Kubeflow Trainer - rate-limit/circuit-breaker & "
-                 "RED metrics, schedulable-GPU counting, training lifecycle fixes",
+        # Merged work only: #479 (wait_for_training) and #440 (E2E cache).
+        # The metrics and GPU-counting PRs were closed unmerged, so they are
+        # not described here.
+        "focus": "MCP server for Kubeflow Trainer — training-lifecycle fix "
+                 "(wait_for_training), E2E CI cache isolation",
     },
     {
         "repo": "ultralytics/yolov3",
         "org": "Ultralytics",
-        "focus": "YOLOv3 object detection - requirements fix",
+        "focus": "YOLOv3 object detection — requirements fix",
     },
     {
         "repo": "aws-samples/step-functions-workflows-collection",
         "org": "Amazon Web Services",
-        "focus": "AWS Step Functions workflow collection - template update",
+        "focus": "AWS Step Functions workflow collection — template update",
     },
     {
         "repo": "prakhar1605/Opencollab-mcp",
         "org": "Opencollab MCP",
-        "focus": "Contribution-matchmaking MCP - shared GitHub paginator, "
+        "focus": "Contribution-matchmaking MCP — shared GitHub paginator, "
                  "closing-PR vs. plain-mention detection",
     },
     {
         "repo": "golang-cafe/job-board",
         "org": "Golang Cafe",
-        "focus": "Go job board - golangci-lint workflow updates",
+        "focus": "Go job board — golangci-lint workflow updates",
     },
 ]
 CURATED_REPOS = {c["repo"].lower(): c for c in CURATED}
+
+# Every generated README section. README.md must contain exactly these
+# markers: a marker the updater no longer fills would otherwise keep its last
+# content forever, which is how a stale claim survives unnoticed.
+README_BLOCKS = (
+    "VISUAL_PULSE", "CONTRIBUTION_GRAPH", "INSIGHT_CHARTS", "PROJECT_CARDS",
+    "PROJECTS", "MORE_REPOS", "OSS_SUMMARY", "OSS_TABLE", "OSS_DETAILS",
+    "RECENT_PRS", "UPDATED",
+)
 
 # Early (2023) one-file dependency bumps etc. They still count in the totals
 # at the top (nothing is hidden from the numbers) but featuring them next to
@@ -132,31 +140,13 @@ EXCLUDE_FROM_TABLE = {
 # cards, so an unlisted project is never an invisible one.
 FEATURED_PROJECTS = [
     {
-        "repo": "cardiolens-3d-risk",
-        "name": "CardioLens 3D",
-        "demo": "https://ranjithrosan17.github.io/cardiolens-3d-risk/",
-        "highlight": "Research-only coronary-artery visualisation - interactive "
-                     "three.js schematic + scikit-learn baseline served from FastAPI, "
-                     "with a model card and documented limits (not for clinical use)",
-        "stack": "React - three.js - FastAPI - scikit-learn",
-    },
-    {
-        "repo": "Quasynvo/Quasnooze",
-        "name": "Quasnooze",
-        "demo": "",
-        "highlight": "A private, local-first personal AI assistant for Telegram, "
-                     "Discord, Slack, WhatsApp and the phone browser - permission-gated "
-                     "tools, reminders and token streaming",
-        "stack": "Node.js - Ollama - MCP - PWA - zero runtime deps",
-    },
-    {
         "repo": "Vexar-MCP",
         "name": "Vexar-MCP",
         "demo": "https://ranjithrosan17.github.io/Vexar-MCP/",
-        "highlight": "Security, schema and token-cost scanner for MCP servers - static "
+        "highlight": "Security, schema and token-cost scanner for MCP servers — static "
                      "analysis that never runs your code, CI policy gates, SARIF output, "
                      "and an explicit 'n/a' when a scan could not read a file",
-        "stack": "Python - MCP - SARIF - GitHub Actions",
+        "stack": "Python · MCP · SARIF · GitHub Actions",
     },
     {
         "repo": "vexar-autofix",
@@ -165,7 +155,16 @@ FEATURED_PROJECTS = [
         "highlight": "An MCP security agent that has to prove its own patches: the finding "
                      "must drop, nothing else may break, the target's pytest suite must "
                      "still pass (Nebius x NVIDIA hackathon build)",
-        "stack": "Python - NVIDIA Nemotron - Nebius Token Factory - MCP",
+        "stack": "Python · NVIDIA Nemotron · Nebius Token Factory · MCP",
+    },
+    {
+        "repo": "Quasynvo/Quasnooze",
+        "name": "Quasnooze",
+        "demo": "https://quasynvo.github.io/Quasnooze/demo/",
+        "highlight": "A private, local-first personal AI assistant for Telegram, "
+                     "Discord, Slack, WhatsApp and the phone browser — permission-gated "
+                     "tools, reminders and token streaming",
+        "stack": "Node.js · Ollama · MCP · PWA · no mandatory runtime deps",
     },
     {
         "repo": "Wrytrove",
@@ -173,23 +172,70 @@ FEATURED_PROJECTS = [
         "demo": "https://ranjithrosan17.github.io/Wrytrove/",
         "highlight": "A calm, open-source Windows text and code editor with "
                      "optional local AI suggestions; unsigned early preview",
-        "stack": "TypeScript - Rust - local AI",
+        "stack": "TypeScript · Rust · local AI",
     },
     {
         "repo": "dsa-mastery-plan-2026",
         "name": "DSA Mastery Plan 2026",
         "demo": "https://ranjithrosan17.github.io/dsa-mastery-plan-2026/",
-        "highlight": "Pattern-first DSA roadmap - verified free LeetCode problems, "
+        "highlight": "Pattern-first DSA roadmap — verified free LeetCode problems, "
                      "pattern playbooks and a browser-only progress tracker",
-        "stack": "vanilla JS - GitHub Pages",
+        "stack": "vanilla JS · GitHub Pages",
+    },
+    {
+        "repo": "cardiolens-3d-risk",
+        "name": "CardioLens 3D",
+        "demo": "https://ranjithrosan17.github.io/cardiolens-3d-risk/",
+        "highlight": "Research-only coronary-artery visualisation — interactive "
+                     "three.js schematic + scikit-learn baseline served from FastAPI, "
+                     "with a model card and documented limits (not for clinical use)",
+        "stack": "React · three.js · FastAPI · scikit-learn",
+    },
+    # Hackathon builds and research prototypes. Each "highlight" states the
+    # scope the project's own README states; none claims a result or placing.
+    {
+        "repo": "PixelProof",
+        "name": "PixelProof",
+        "demo": "https://ranjithrosan17.github.io/PixelProof/",
+        "highlight": "A pull-request reviewer that installs, tests and screenshots the "
+                     "change, measures the pixel difference, then posts a review citing "
+                     "that evidence (Nebius AI Builder Hackathon build)",
+        "stack": "Python · NVIDIA Nemotron VL · Nebius Token Factory · GitHub Actions",
+    },
+    {
+        "repo": "ClinicLoop",
+        "name": "ClinicLoop",
+        "demo": "https://ranjithrosan17.github.io/ClinicLoop/",
+        "highlight": "Voice scheduling and SMS waitlist recovery for small clinics — a "
+                     "cancelled slot is offered by text to the next eligible caller; "
+                     "demonstration on a fictional timetable (Twilio Voice AI Hackathon build)",
+        "stack": "TypeScript · Twilio ConversationRelay · Gemini · SQLite",
+    },
+    {
+        "repo": "FleetMedic",
+        "name": "FleetMedic",
+        "demo": "https://ranjithrosan17.github.io/FleetMedic/simulation.html",
+        "highlight": "Incident response for managed service providers — a model diagnoses, "
+                     "a deterministic control plane decides what is allowed and who approves; "
+                     "recovery is simulated (AWS MSP AI Hackathon build)",
+        "stack": "Python · Amazon Bedrock",
+    },
+    {
+        "repo": "ayaskant-kalpa-2026",
+        "name": "AYASKANT / PARAKH",
+        "demo": "https://ranjithrosan17.github.io/ayaskant-kalpa-2026/",
+        "highlight": "Integrity monitoring between GNSS and magnetic-anomaly navigation — "
+                     "when the two disagree it names the channel it distrusts; synthetic "
+                     "and exploratory results, not flight-validated",
+        "stack": "Python",
     },
     {
         "repo": "GroundingDino",
         "name": "Grounding DINO Auto-Labelling",
         "demo": "",
-        "highlight": "Zero-shot labelling for object-detection datasets - describe "
+        "highlight": "Zero-shot labelling for object-detection datasets — describe "
                      "classes in English, review detections, export Pascal VOC",
-        "stack": "PyTorch - Grounding DINO - supervision",
+        "stack": "PyTorch · Grounding DINO · supervision",
     },
     {
         "repo": "yolov3",
@@ -197,7 +243,7 @@ FEATURED_PROJECTS = [
         "demo": "",
         "highlight": "Step-by-step guide + notebook for training YOLOv3 on your own "
                      "dataset with Darknet in Google Colab",
-        "stack": "Darknet - YOLOv3 - Colab",
+        "stack": "Darknet · YOLOv3 · Colab",
     },
 ]
 
@@ -501,23 +547,20 @@ def build_profile() -> tuple[dict[str, str], dict[str, bytes], dict]:
     summary = (
         f"> **{len(external)} pull requests to {len(external_repos)} external projects** · "
         f"[**{len(ext_merged)} merged upstream**]({search_url('is:merged', external_only=True)}) · "
-        f"[**{len(ext_open)} in review right now**]({search_url('is:open', external_only=True)}) · "
-        f"auto-updated {now_ist} - every number below links to a live search you can verify.\n"
+        f"[**{len(ext_open)} in review**]({search_url('is:open', external_only=True)})\n"
         f">\n"
-        f"> Status key: 🟣 **Merged** = merged upstream &nbsp;·&nbsp; "
-        f"🟢 **In review** = open PR, not yet merged - I don't claim orgs I haven't landed in (yet)."
+        f"> <sub>Counted on {now_ist}; the linked numbers open the live GitHub search behind them. "
+        f"🟣 merged upstream &nbsp;·&nbsp; 🟢 open and in review, not counted as landed.</sub>"
     )
 
     # Charts are rendered only after every required API response is complete.
 
     # --- OSS table ---
     rows = [
-        "| Organisation | Project | What my PRs touch | 🟣 Merged | 🟢 In review | Latest PR |",
-        "|---|---|---|---:|---:|---|",
+        "| Project | What my PRs touch | 🟣 Merged | 🟢 In review | Latest |",
+        "|---|---|---:|---:|---|",
     ]
     featured_keys = set()
-    snapshot_merged: list[str] = []
-    snapshot_review: list[str] = []
     detail_sections: list[str] = []
     def add_row(repo: str, org: str, focus: str):
         stats = by_repo.get(repo) or next(
@@ -526,17 +569,13 @@ def build_profile() -> tuple[dict[str, str], dict[str, bytes], dict]:
         if not stats or (stats["merged"] == 0 and stats["open"] == 0):
             return
         featured_keys.add(repo.lower())
-        star_txt = f" (★{fmt_stars(stars[repo.lower()])})" if repo.lower() in stars else ""
+        star_txt = f" · ★{fmt_stars(stars[repo.lower()])}" if repo.lower() in stars else ""
         latest = sorted(stats["prs"], key=pr_date, reverse=True)[0]
         latest_no = latest["html_url"].rstrip("/").split("/")[-1]
         state_icon = "🟣" if is_merged(latest) else "🟢"
         owner = repo.split("/")[0]
         avatar = (f'<img src="https://github.com/{owner}.png?size=40" '
                   f'width="18" height="18" alt="{owner} logo" /> ')
-        if stats["merged"]:
-            snapshot_merged.append(f"[{esc(org)}](https://github.com/{repo})")
-        if stats["open"]:
-            snapshot_review.append(f"[{esc(org)}](https://github.com/{repo})")
         prs_sorted = sorted(stats["prs"], key=pr_date, reverse=True)
         prs_sorted = sorted(prs_sorted, key=is_merged, reverse=True)  # merged first
         bullets = [
@@ -549,9 +588,9 @@ def build_profile() -> tuple[dict[str, str], dict[str, bytes], dict]:
             f"{stats['merged']} merged · {stats['open']} in review\n\n" + "\n".join(bullets)
         )
         rows.append(
-            f"| {avatar}**{esc(org)}** | [{repo}](https://github.com/{repo}){star_txt} "
+            f"| {avatar}**{esc(org)}**<br /><sub>[{repo}](https://github.com/{repo}){star_txt}</sub> "
             f"| {esc(focus)} | {stats['merged'] or '·'} | {stats['open'] or '·'} "
-            f"| {state_icon} [#{latest_no}]({latest['html_url']}) |"
+            f"| {state_icon}&nbsp;[#{latest_no}]({latest['html_url']}) |"
         )
 
     for c in CURATED:
@@ -571,41 +610,15 @@ def build_profile() -> tuple[dict[str, str], dict[str, bytes], dict]:
     oss_table = "\n".join(rows)
     if other_merged > 0:
         oss_table += (
-            f"\n\n<sub>Plus {other_merged} earlier merged PRs in smaller projects - "
+            f"\n\n<sub>Plus {other_merged} earlier merged PRs in smaller projects — "
             f"[see every upstream-merged PR]({search_url('is:merged', external_only=True)}).</sub>"
         )
 
-    merged_line = " · ".join(snapshot_merged) or "No featured merged PRs right now"
-    if other_merged > 0:
-        merged_line += f" · +{other_merged} merged PRs in other projects"
-    oss_snapshot = (
-        f"**🟣 Merged upstream in:** {merged_line}\n\n"
-        f"**🟢 Currently in review at:** {' · '.join(snapshot_review) or 'No featured open PRs right now'}"
-    )
     oss_details = (
-        "<details>\n<summary><strong>📂 Expand — every featured PR, "
-        "grouped by organisation (auto-updated)</strong></summary>\n\n"
+        "<details>\n<summary><strong>📂 Every featured PR, "
+        "grouped by project</strong></summary>\n\n"
         + "\n\n".join(detail_sections)
         + "\n\n</details>"
-    )
-
-    # --- Experience section line (generated, never hand-typed) ---
-    # A hand-written "Merged: X · In review: Y" cell drifted out of date
-    # silently in the past; generating it means the Experience table can only
-    # ever state what the API currently says.
-    exp_bits = []
-    if snapshot_merged:
-        merged_text = " · ".join(snapshot_merged)
-        if other_merged > 0:
-            merged_text += f" · +{other_merged} earlier in smaller projects"
-        exp_bits.append("🟣 **Merged upstream:** " + merged_text)
-    if snapshot_review:
-        exp_bits.append("🟢 **In review:** " + " · ".join(snapshot_review))
-    else:
-        exp_bits.append("🟢 **In review:** nothing open at the moment")
-    experience_oss = (
-        "<sub>" + " &nbsp;·&nbsp; ".join(exp_bits)
-        + ' &nbsp;→&nbsp; <a href="#open-source">full breakdown</a></sub>'
     )
 
     # --- recent PRs ---
@@ -729,7 +742,6 @@ def build_profile() -> tuple[dict[str, str], dict[str, bytes], dict]:
         "VISUAL_PULSE": visual_pulse,
         "CONTRIBUTION_GRAPH": contribution_graph,
         "INSIGHT_CHARTS": insight_charts,
-        "OSS_SNAPSHOT": oss_snapshot,
         "OSS_DETAILS": oss_details,
         "PROJECT_CARDS": project_cards,
         "OSS_SUMMARY": summary,
@@ -737,14 +749,18 @@ def build_profile() -> tuple[dict[str, str], dict[str, bytes], dict]:
         "RECENT_PRS": recent,
         "PROJECTS": projects,
         "MORE_REPOS": more_repos,
-        "EXPERIENCE_OSS": experience_oss,
         "UPDATED": updated,
     }
+    if set(blocks) != set(README_BLOCKS):
+        raise RuntimeError("Generated sections do not match README_BLOCKS")
     return blocks, assets, snapshot
 
 
 def replace_blocks(readme: str, blocks: dict[str, str]) -> str:
     """Require every marker exactly once; never silently skip a broken chart."""
+    orphaned = set(re.findall(r"<!-- DYNAMIC:(\w+):(?:START|END) -->", readme)) - set(blocks)
+    if orphaned:
+        raise ValueError(f"README has markers nothing generates: {', '.join(sorted(orphaned))}")
     new = readme
     for name, content in blocks.items():
         pattern = re.compile(

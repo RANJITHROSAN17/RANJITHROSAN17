@@ -35,12 +35,21 @@ All charts have separate light/dark SVGs, descriptive alternative text, visible 
 
 - `VISUAL_PULSE`, `CONTRIBUTION_GRAPH`, `INSIGHT_CHARTS` — the self-hosted dashboard.
 - `PROJECT_CARDS` — six linked, live repository cards.
-- `OSS_SUMMARY`, `OSS_SNAPSHOT`, `OSS_TABLE`, `OSS_DETAILS`, `RECENT_PRS` — verifiable upstream contribution receipts.
+- `OSS_SUMMARY`, `OSS_TABLE`, `OSS_DETAILS`, `RECENT_PRS` — verifiable upstream contribution receipts.
 - `PROJECTS`, `MORE_REPOS` — the complete featured comparison and other original public repositories.
-- `EXPERIENCE_OSS` — generated merged/in-review organisation line.
 - `UPDATED` — the actual successful refresh timestamp and data scope.
 
-Every expected marker must occur exactly once. A missing or duplicated marker fails the refresh instead of silently skipping a chart.
+The list lives in `README_BLOCKS` in `update_profile.py`. Every marker in it must occur exactly once, and the README may not contain a `DYNAMIC` marker that is not in it. A missing, duplicated or orphaned marker fails the refresh: a section nothing regenerates would otherwise keep its last text indefinitely.
+
+`OSS_SNAPSHOT` and `EXPERIENCE_OSS` were removed in December 2026. Both repeated the organisation list that `OSS_TABLE` already shows, so the README now names upstream organisations in one generated place. The Experience table links to that section instead of restating it.
+
+### Hand-written text that makes claims
+
+The sections outside the markers are not regenerated, so they are the ones that can drift:
+
+- The `focus` text of each `CURATED` entry describes **merged** work only. A PR that closed unmerged is not named there, even if it was the more interesting patch.
+- The "Pick by what you want to do" and "Hackathon builds" tables link to anchors and files in other repositories (`#quick-start`, `docs/model-card.md`, `simulation.html`). Check them when a project's README is restructured.
+- Every project in those tables is also in `FEATURED_PROJECTS`, so a renamed or private repository fails the refresh instead of leaving a dead link.
 
 ## Metric definitions and honesty rules
 

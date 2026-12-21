@@ -34,7 +34,7 @@
     <path d="M845 88V58h30M1085 58h30v30M1115 212v30h-30M875 242H845v-30" fill="none" stroke="#7ee0ff" stroke-width="4" stroke-linecap="square"/>
     <!-- label tag -->
     <rect x="845" y="30" width="196" height="28" fill="#7ee0ff"/>
-    <text x="857" y="49" font-family="Consolas, Menlo, monospace" font-size="15" font-weight="bold" fill="#07111f">machine_learning · CV</text>
+    <text x="857" y="49" font-family="Consolas, Menlo, monospace" font-size="15" font-weight="bold" fill="#07111f" textLength="172" lengthAdjust="spacingAndGlyphs">machine_learning · CV</text>
     <!-- connections -->
     <g stroke="#58a6ff" stroke-opacity="0.55" stroke-width="1.6">
       <path d="M895 95 955 80M895 95 960 118M895 95 955 150M895 140 955 80M895 140 960 118M895 140 955 150M895 140 950 185M895 188 960 118M895 188 955 150M895 188 950 185"/>
