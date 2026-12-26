@@ -6,10 +6,13 @@ on:
   schedule:
     # Daily at 00:17 UTC (05:47 IST). GitHub may delay scheduled starts.
     - cron: "17 0 * * *"
+    # Second chance if the first scheduled job was missed or failed.
+    - cron: "43 6 * * *"
   workflow_dispatch: {}
   push:
     branches: [main]
     paths:
+      - "README.md"
       - ".github/scripts/update_profile.py"
       - ".github/scripts/profile_visuals.py"
       - ".github/scripts/test_*.py"
@@ -38,7 +41,25 @@ jobs:
       - name: Test data integrity and SVG rendering
         run: python -m unittest discover -s .github/scripts -p "test_*.py" -v
 
+      - name: Check whether the backup run is needed
+        id: freshness
+        if: github.event.schedule == '43 6 * * *'
+        run: |
+          python - <<'PYTHON'
+          import json, os
+          from datetime import datetime, timezone
+          from pathlib import Path
+          try:
+              snapshot = json.loads(Path("data/profile-snapshot.json").read_text())
+              fresh = isinstance(snapshot, dict) and snapshot.get("as_of") == datetime.now(timezone.utc).date().isoformat()
+          except (ValueError, OSError):
+              fresh = False
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              print(f"fresh={str(fresh).lower()}", file=output)
+          PYTHON
+
       - name: Fetch GitHub data and render the complete snapshot
+        if: steps.freshness.outputs.fresh != 'true'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_USERNAME: ${{ github.repository_owner }}
@@ -47,7 +68,7 @@ jobs:
       - name: Commit README, charts and real metric history together
         # Publish only from main. Branch runs still test and render, but do not
         # fight branch protection or update a non-profile branch automatically.
-        if: github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main' && steps.freshness.outputs.fresh != 'true'
         run: |
           git add README.md assets/generated data/profile-snapshot.json data/profile-history.json
           if git diff --cached --quiet; then
@@ -58,3 +79,4 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "chore(profile): refresh live GitHub visuals [skip ci]"
           git push origin "HEAD:${GITHUB_REF_NAME}"
+
