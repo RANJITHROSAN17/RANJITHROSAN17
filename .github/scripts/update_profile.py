@@ -438,6 +438,23 @@ def search_url(extra: str, external_only: bool = False) -> str:
 
 
 # ---------------------------------------------------------------- blocks
+def milestones(prs):
+    """Most recent accepted change in each of three different upstream projects."""
+    rows = []
+    seen = set()
+    for pr in sorted(prs, key=pr_date, reverse=True):
+        repo = repo_of(pr)
+        if not is_merged(pr) or repo.lower() in seen:
+            continue
+        seen.add(repo.lower())
+        title = re.sub(r"[^\w .,():+/-]", " ", pr["title"])
+        label = " ".join(title.split())[:100] or "View merge"
+        rows.append(f'- **{pr_date(pr)[:10]}** · {repo} · [{label}](https://github.com/{repo}/pull/{int(pr["number"])})')
+        if len(rows) == 3:
+            break
+    return "\n\n### Recent upstream milestones\n\n" + "\n".join(rows) if rows else ""
+
+
 def community_links(get):
     """Show one unassigned starter issue and one stable release per project."""
     rows = ["| Project | First issue | Stable release | Community |", "|---|---|---|---|"]
@@ -777,7 +794,7 @@ def build_profile() -> tuple[dict[str, str], dict[str, bytes], dict]:
         "INSIGHT_CHARTS": insight_charts,
         "OSS_DETAILS": oss_details,
         "PROJECT_CARDS": community_links(api_get) + "\n\n### Project gallery\n\n" + project_cards,
-        "OSS_SUMMARY": summary,
+        "OSS_SUMMARY": summary + milestones(ext_merged),
         "OSS_TABLE": oss_table,
         "RECENT_PRS": recent,
         "PROJECTS": projects,
@@ -884,3 +901,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
