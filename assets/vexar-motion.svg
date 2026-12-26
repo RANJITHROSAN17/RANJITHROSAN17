@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="184" viewBox="0 0 380 184" role="img" aria-label="Vexar-MCP">
+<style>
+@media (prefers-reduced-motion:no-preference){.move{animation:action 1.6s ease-in-out 2 alternate;transform-origin:center;transform-box:fill-box}}
+@keyframes action{from{transform:translateY(-26px)}to{transform:translateY(26px)}}
+</style>
+<rect width="380" height="184" rx="20" fill="#0d1930"/>
+<g stroke="#66f1d4" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path d="M190 22l38 13v24q0 30-38 46-38-16-38-46V35Z" opacity=".65"/><path d="M174 60l12 12 21-25"/><path class="move" d="M124 61h132" stroke-width="3"/>
+</g>
+<text x="190" y="154" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="38" font-weight="bold" fill="#f5faff">Vexar-MCP</text>
+</svg>
