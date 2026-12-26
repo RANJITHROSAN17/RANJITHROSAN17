@@ -77,9 +77,9 @@ To get release notifications, select **Watch → Custom → Releases** on the re
 <!-- DYNAMIC:PROJECT_CARDS:START -->
 | Project | First issue | Stable release | Community |
 |---|---|---|---|
-| Vexar-MCP | [Browse issues](https://github.com/RANJITHROSAN17/Vexar-MCP/issues) | [Releases](https://github.com/RANJITHROSAN17/Vexar-MCP/releases) | [Merged PRs](https://github.com/RANJITHROSAN17/Vexar-MCP/pulls?q=is%3Apr+is%3Amerged+sort%3Aupdated-desc) |
+| Vexar-MCP | [#88 Test mixed configuration lists](https://github.com/RANJITHROSAN17/Vexar-MCP/issues/88) | [Releases](https://github.com/RANJITHROSAN17/Vexar-MCP/releases) | [Merged PRs](https://github.com/RANJITHROSAN17/Vexar-MCP/pulls?q=is%3Apr+is%3Amerged+sort%3Aupdated-desc) |
 | Quasnooze | [Browse issues](https://github.com/Quasynvo/Quasnooze/issues) | [Releases](https://github.com/Quasynvo/Quasnooze/releases) | [Merged PRs](https://github.com/Quasynvo/Quasnooze/pulls?q=is%3Apr+is%3Amerged+sort%3Aupdated-desc) |
-| Wrytrove | [Browse issues](https://github.com/RANJITHROSAN17/Wrytrove/issues) | [Releases](https://github.com/RANJITHROSAN17/Wrytrove/releases) | [Merged PRs](https://github.com/RANJITHROSAN17/Wrytrove/pulls?q=is%3Apr+is%3Amerged+sort%3Aupdated-desc) |
+| Wrytrove | [#154 Handle missing tabs in Close Others](https://github.com/RANJITHROSAN17/Wrytrove/issues/154) | [Releases](https://github.com/RANJITHROSAN17/Wrytrove/releases) | [Merged PRs](https://github.com/RANJITHROSAN17/Wrytrove/pulls?q=is%3Apr+is%3Amerged+sort%3Aupdated-desc) |
 
 ### Project gallery
 
