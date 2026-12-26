@@ -228,13 +228,17 @@ def languages(snapshot: dict, theme: str) -> str:
 def contribution_calendar(snapshot: dict, theme: str) -> str:
     c, m, data = THEMES[theme], snapshot["metrics"], snapshot["contributions"]
     first = date.fromisoformat(data["from"])
-    last = date.fromisoformat(data["to"])
-    weeks = ((last - first).days + first.weekday() + 1 + 6) // 7
-    # Monday-first display; GitHub supplies Sunday-first weeks.
-    offset = (first.weekday() + 1) % 7
+    # Python weekday() matches the Monday-first row labels.
+    offset = first.weekday()
     body = text(32, 32, "CONTRIBUTIONS / LAST 365 DAYS", c, 10, "teal", 700, mono=True, spacing=1.5)
     body += text(32, 64, "Public contribution calendar", c, 24, weight=700)
     body += text(32, 86, f'{data["from"]} → {data["to"]} · public GitHub contribution calendar', c, 11.5, "muted")
+    body += """<style>
+@media (prefers-reduced-motion: no-preference) {
+  .active { animation: ripple 640ms ease-out 1; transform-box: fill-box; transform-origin: center; }
+}
+@keyframes ripple { 50% { transform: scale(1.22); } }
+</style>"""
     month_seen = set()
     for day in data["days"]:
         d = date.fromisoformat(day["date"])
@@ -251,7 +255,8 @@ def contribution_calendar(snapshot: dict, theme: str) -> str:
         col, row = index // 7, index % 7
         level = LEVELS.index(day["level"])
         x, y = 64 + col * 17, 114 + row * 17
-        body += (f'<g><title>{xml(day["date"])}: {day["count"]} contributions</title>'
+        motion = f' class="active" style="animation-delay:{col * 65}ms"' if day["count"] else ""
+        body += (f'<g{motion}><title>{xml(day["date"])}: {day["count"]} contributions</title>'
                  + rect(x, y, 13, 13, c["heat"][level], 2.5) + '</g>')
     body += text(64, 254, "Less", c, 10, "muted")
     for i, color in enumerate(c["heat"]):
