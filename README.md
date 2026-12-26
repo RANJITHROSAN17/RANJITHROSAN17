@@ -10,11 +10,15 @@ I also contribute to **CrossGL, Kubeflow and Ultralytics**. In [CrossGL #3050](h
 
 ## Try a project
 
-| Project | What to try | Feedback I’d love |
-|---|---|---|
-| **[Vexar-MCP](https://github.com/RANJITHROSAN17/Vexar-MCP)** | Check an MCP server before a release. | [Which finding was hardest to act on?](https://github.com/RANJITHROSAN17/Vexar-MCP/issues) |
-| **[Quasnooze](https://github.com/Quasynvo/Quasnooze)** | Run a local voice assistant with Ollama. | [Where did setup slow you down?](https://github.com/Quasynvo/Quasnooze/issues) |
-| **[Wrytrove](https://github.com/RANJITHROSAN17/Wrytrove)** | Edit a sample Markdown file on Windows. | [Which editing task took too many steps?](https://github.com/RANJITHROSAN17/Wrytrove/issues) |
+<p align="center">
+  <a href="https://github.com/RANJITHROSAN17/Vexar-MCP"><img src="./assets/vexar-motion.svg" width="32%" alt="Vexar-MCP" /></a>
+  <a href="https://github.com/Quasynvo/Quasnooze"><img src="./assets/voice-motion.svg" width="32%" alt="Quasnooze" /></a>
+  <a href="https://github.com/RANJITHROSAN17/Wrytrove"><img src="./assets/editor-motion.svg" width="32%" alt="Wrytrove" /></a>
+</p>
+
+- **[Vexar-MCP](https://github.com/RANJITHROSAN17/Vexar-MCP)** — Check an MCP server before a release. [Which finding was hardest to act on?](https://github.com/RANJITHROSAN17/Vexar-MCP/issues)
+- **[Quasnooze](https://github.com/Quasynvo/Quasnooze)** — Run a local voice assistant with Ollama. [Where did setup slow you down?](https://github.com/Quasynvo/Quasnooze/issues)
+- **[Wrytrove](https://github.com/RANJITHROSAN17/Wrytrove)** — Edit a sample Markdown file on Windows. [Which editing task took too many steps?](https://github.com/RANJITHROSAN17/Wrytrove/issues)
 
 **Want to contribute?** Pick a question above and check the existing issues. A short report with what you tried, what you expected and what happened is a useful first contribution. For a code change, a small pull request with a test that reproduces the problem is ideal.
 
