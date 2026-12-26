@@ -1,37 +1,26 @@
-<img src="./assets/banner.svg" width="100%" alt="Ranjith Rosan — Analyst at Accenture, Machine Learning and Computer Vision, open-source contributor, Chennai, India" />
+# Hi, I’m Ranjith Rosan
 
-<p align="center">
-  <a href="https://www.linkedin.com/in/ranjithrosan17"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-ranjithrosan17-0A66C2?style=flat&logo=linkedin&logoColor=white" /></a>
-  <a href="https://github.com/RANJITHROSAN17?tab=followers"><img alt="GitHub followers" src="https://img.shields.io/github/followers/RANJITHROSAN17?label=GitHub&style=flat&logo=github" /></a>
-  <img alt="Location Chennai, India" src="https://img.shields.io/badge/Chennai-India-0f766e?style=flat" />
-</p>
+**Python developer · Analyst at Accenture · Chennai, India**
 
-<p align="center">
-  <a href="#projects">🚀 Projects</a> &nbsp;·&nbsp;
-  <a href="#open-source">🌍 Open source</a> &nbsp;·&nbsp;
-  <a href="#stats">📊 GitHub activity</a> &nbsp;·&nbsp;
-  <a href="#experience">💼 Background</a> &nbsp;·&nbsp;
-  <a href="#contact">📫 Contact</a>
-</p>
+I build tools that help developers check what their software is doing. My projects range from a Python scanner for MCP servers to a Windows editor that lets you inspect AI suggestions before applying them.
 
-I build small, well-documented systems end to end — **data → model → API → UI → deployment** — and then fix the open-source tools I used to get there. **Analyst at Accenture**, previously a **computer vision intern**, with **upstream PRs merged into CrossGL, Kubeflow and Ultralytics**.
+I also contribute to **CrossGL, Kubeflow and Ultralytics**. In [CrossGL #3050](https://github.com/CrossGL/crosstl/pull/3050), I changed the shader compiler to reject a Direct3D-only operation when targeting other platforms.
 
-What I care about: **honest evaluation**, **reproducible fixes**, and **tooling other people can maintain after me**.
+[LinkedIn](https://www.linkedin.com/in/ranjithrosan17) · [All projects](#projects) · [Upstream contributions](#open-source) · [Experience](#experience) · [Activity](#stats)
 
-### 🔭 What I'm working on
+## Try a project
 
-- **AI security & code review** — [Vexar-MCP](https://github.com/RANJITHROSAN17/Vexar-MCP) (static checks and CI gates for MCP servers), [vexar-autofix](https://github.com/RANJITHROSAN17/vexar-autofix) (an agent that has to prove its own patches) and [PixelProof](https://github.com/RANJITHROSAN17/PixelProof) (pull-request reviews backed by screenshots and measured pixel diffs)
-- **Local-first AI & developer tools** — [Quasnooze](https://github.com/Quasynvo/Quasnooze) and [Wrytrove](https://github.com/RANJITHROSAN17/Wrytrove)
-- **Machine learning & computer vision** — object detection, auto-labelling, and model cards that state their limits
-- **Upstream maintenance** — fixes in large, unfamiliar codebases: shader transpilers, ML infrastructure, MCP servers → [what landed](#open-source)
+| Project | What to try | Feedback I’d love |
+|---|---|---|
+| **[Vexar-MCP](https://github.com/RANJITHROSAN17/Vexar-MCP)** | Check an MCP server before a release. | [Which finding was hardest to act on?](https://github.com/RANJITHROSAN17/Vexar-MCP/issues) |
+| **[Quasnooze](https://github.com/Quasynvo/Quasnooze)** | Run a local voice assistant with Ollama. | [Where did setup slow you down?](https://github.com/Quasynvo/Quasnooze/issues) |
+| **[Wrytrove](https://github.com/RANJITHROSAN17/Wrytrove)** | Edit a sample Markdown file on Windows. | [Which editing task took too many steps?](https://github.com/RANJITHROSAN17/Wrytrove/issues) |
 
----
+**Want to contribute?** Pick a question above and check the existing issues. A short report with what you tried, what you expected and what happened is a useful first contribution. For a code change, a small pull request with a test that reproduces the problem is ideal.
 
 <a id="projects"></a><a id="start-here"></a>
 
-## 🚀 Projects
-
-Six I maintain. Each card shows live stars, forks and last push, and opens the repository.
+## Project gallery
 
 <!-- DYNAMIC:PROJECT_CARDS:START -->
 <p align="center">
@@ -44,7 +33,9 @@ Six I maintain. Each card shows live stars, forks and last push, and opens the r
 </p>
 <!-- DYNAMIC:PROJECT_CARDS:END -->
 
-### Pick by what you want to do
+<details>
+<summary><strong>Setup guides, demos and project limitations</strong></summary>
+
 
 | If you want to… | Start here | Know first |
 |---|---|---|
@@ -63,6 +54,8 @@ Six I maintain. Each card shows live stars, forks and last push, and opens the r
 | **[ClinicLoop](https://github.com/RANJITHROSAN17/ClinicLoop)**<br />[Browser demo](https://ranjithrosan17.github.io/ClinicLoop/) | Phone scheduling for small clinics — a cancelled slot is offered by SMS to the next person on the waitlist | Twilio Voice AI Hackathon · simulated calls on a fictional timetable |
 | **[FleetMedic](https://github.com/RANJITHROSAN17/FleetMedic)**<br />[Workflow simulation](https://ranjithrosan17.github.io/FleetMedic/simulation.html) | Incident response for managed service providers — a model diagnoses, deterministic rules decide what may run and who approves | AWS MSP AI Hackathon · simulated recovery, synthetic telemetry |
 | **[AYASKANT / PARAKH](https://github.com/RANJITHROSAN17/ayaskant-kalpa-2026)**<br />[Project page](https://ranjithrosan17.github.io/ayaskant-kalpa-2026/) | Cross-checks GNSS against magnetic-anomaly navigation and names the channel it distrusts | Prototype · synthetic and exploratory results, not flight-validated |
+
+</details>
 
 <details>
 <summary><strong>📋 Compare every featured project — stack, stars and last push</strong></summary>
@@ -225,29 +218,17 @@ Drawn from the GitHub API by [a script in this repository](./docs/AUTOMATION.md)
 
 <a id="stack"></a>
 
-### 🛠️ Tools I work with
+### Tools I use
 
-**Core:** Python (pandas, NumPy, scikit-learn, PyTorch, TensorFlow/Keras, OpenCV, FastAPI) · JavaScript/TypeScript (React, three.js, Vite) · C++ · SQL
-
-**MLOps & infra:** Docker · Git & GitHub Actions · MCP (Model Context Protocol) · Kubeflow · Jupyter / Google Colab · Linux
-
-**AI security & agents:** AST-based scanners · SARIF · policy-as-code CI gates · reviewable LLM-generated patches
-
-**Via open source:** I also read and patch Go, Java, Rust and shader languages (GLSL / HLSL / Slang / WGSL) when the project calls for it.
-
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=py,pytorch,tensorflow,sklearn,opencv,fastapi,react,ts,js,threejs,vite,cpp,docker,linux,git,github&perline=8" alt="Python, PyTorch, TensorFlow, scikit-learn, OpenCV, FastAPI, React, TypeScript, JavaScript, Three.js, Vite, C++, Docker, Linux, Git, GitHub" />
-</p>
-
----
+- **Python and machine learning** — FastAPI, NumPy, pandas, PyTorch, OpenCV
+- **Applications** — TypeScript, React, Vite, C++, SQL
+- **Testing and delivery** — GitHub Actions, Docker, Linux, Kubeflow
 
 <a id="contact"></a>
 
-## 📫 Let's build something useful
+## Get in touch
 
-Open to conversations about **MCP security tooling, applied computer vision and developer tooling** — especially where the work needs honest benchmarks rather than a demo reel.
-
-**[LinkedIn](https://www.linkedin.com/in/ranjithrosan17)** is the best way to reach me. For a question about one project, open an issue on its repository; if you're reviewing one of my PRs, the PR thread is fastest.
+[Message me on LinkedIn](https://www.linkedin.com/in/ranjithrosan17) about Python development, developer tools or applied computer vision.
 
 <!-- DYNAMIC:UPDATED:START -->
 <sub>Scheduled to refresh **daily at 00:17 UTC** by [GitHub Actions](https://github.com/RANJITHROSAN17/RANJITHROSAN17/actions/workflows/update-profile.yml). Last successful data snapshot: **21 Dec 2026, 18:15 UTC**. On GitHub since 2021 · 22 public repositories (including forks and this profile). Charts use GitHub REST + GraphQL; no third-party chart service.</sub>
