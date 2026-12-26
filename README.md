@@ -1,3 +1,5 @@
+<a id="profile-top"></a>
+
 <img src="./assets/banner.svg" width="100%" alt="Ranjith Rosan — Python developer working on developer tools, local AI and open source" />
 
 **Python developer · Analyst at Accenture · Chennai, India**
@@ -25,20 +27,31 @@ I also contribute to **CrossGL, Kubeflow and Ultralytics**. In [CrossGL #3050](h
 <a id="projects"></a><a id="start-here"></a>
 
 <details>
-<summary><strong>Watch Vexar-MCP scan a server</strong></summary>
+<summary><strong>Vexar-MCP · Inspect a scan</strong></summary>
+
+Pick a finding in the [interactive demo](https://ranjithrosan17.github.io/Vexar-MCP/). Can you tell which file needs a change and why?
 
 ![Vexar-MCP terminal walkthrough](https://raw.githubusercontent.com/RANJITHROSAN17/Vexar-MCP/main/assets/demo.svg)
 
 </details>
 
 <details>
-<summary><strong>Preview the Quasnooze voice interface</strong></summary>
+<summary><strong>Quasnooze · Follow a voice command</strong></summary>
+
+Watch how the interface reacts when speech is interrupted. [Open the voice preview](https://quasynvo.github.io/Quasnooze/demo/) to explore the states.
 
 ![Scripted animation of listening, processing and speaking states](https://raw.githubusercontent.com/Quasynvo/Quasnooze/main/assets/quasnooze-showcase.gif)
 
 </details>
 
-[Explore the Wrytrove editor demo](https://ranjithrosan17.github.io/Wrytrove/)
+<details>
+<summary><strong>Wrytrove · Try a Markdown edit</strong></summary>
+
+[Open the editor demo](https://ranjithrosan17.github.io/Wrytrove/). Try turning three lines of sample text into a checklist. Which step would you change?
+
+[Share feedback](https://github.com/RANJITHROSAN17/Wrytrove/issues) · [Windows setup](https://github.com/RANJITHROSAN17/Wrytrove#quick-start)
+
+</details>
 
 ## Contribute and follow releases
 
@@ -123,6 +136,12 @@ The daily refresh looks for an unassigned **good first issue** in each project. 
 > **95 pull requests to 52 external projects** · [**24 merged upstream**](https://github.com/search?q=type%3Apr%20author%3ARANJITHROSAN17%20is%3Amerged%20-user%3ARANJITHROSAN17%20-org%3AQuasynvo%20-org%3Apinchfoundry&type=pullrequests) · [**2 in review**](https://github.com/search?q=type%3Apr%20author%3ARANJITHROSAN17%20is%3Aopen%20-user%3ARANJITHROSAN17%20-org%3AQuasynvo%20-org%3Apinchfoundry&type=pullrequests)
 >
 > <sub>Counted on 21 Dec 2026; the linked numbers open the live GitHub search behind them. 🟣 merged upstream &nbsp;·&nbsp; 🟢 open and in review, not counted as landed.</sub>
+
+### Recent upstream milestones
+
+- **2026-11-23** · kubeflow/mcp-server · [fix(ci): harden E2E dependency cache isolation](https://github.com/kubeflow/mcp-server/pull/440)
+- **2026-10-26** · CrossGL/crosstl · [Refuse HLSL dx::MaybeReorderThread for targets other than Direct3D](https://github.com/CrossGL/crosstl/pull/3050)
+- **2026-10-21** · prakhar1605/Opencollab-mcp · [fix(client): add shared github_get_all paginator and paginate issue timelines](https://github.com/prakhar1605/Opencollab-mcp/pull/216)
 <!-- DYNAMIC:OSS_SUMMARY:END -->
 
 <!-- DYNAMIC:OSS_TABLE:START -->
@@ -222,7 +241,7 @@ Drawn from the GitHub API by [a script in this repository](./docs/AUTOMATION.md)
 <!-- DYNAMIC:INSIGHT_CHARTS:START -->
 <p align="center">
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/upstream.dark.svg?v=8186c7fbb5eb" /><img width="49%" alt="Upstream PR outcomes: 24 merged, 2 open, 69 closed unmerged." src="./assets/generated/upstream.light.svg?v=414134ff9e46" /></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/languages.dark.svg?v=cb874fd9948d" /><img width="49%" alt="GitHub language bytes across original public repositories; forks and archived repositories excluded. Byte share is not skill proficiency." src="./assets/generated/languages.light.svg?v=fa2f4ce668ca" /></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/languages.dark.svg?v=a5043c6e0928" /><img width="49%" alt="GitHub language bytes across original public repositories; forks and archived repositories excluded. Byte share is not skill proficiency." src="./assets/generated/languages.light.svg?v=8715adef5316" /></picture>
 </p>
 <!-- DYNAMIC:INSIGHT_CHARTS:END -->
 
@@ -263,3 +282,6 @@ Drawn from the GitHub API by [a script in this repository](./docs/AUTOMATION.md)
 <!-- DYNAMIC:UPDATED:START -->
 <sub>Scheduled to refresh **daily at 00:17 UTC** by [GitHub Actions](https://github.com/RANJITHROSAN17/RANJITHROSAN17/actions/workflows/update-profile.yml). Last successful data snapshot: **21 Dec 2026, 18:15 UTC**. On GitHub since 2021 · 22 public repositories (including forks and this profile). Charts use GitHub REST + GraphQL; no third-party chart service.</sub>
 <!-- DYNAMIC:UPDATED:END -->
+
+[![Back to top](./assets/footer.svg)](#profile-top)
+
