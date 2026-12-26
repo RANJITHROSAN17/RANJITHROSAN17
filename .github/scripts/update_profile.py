@@ -438,6 +438,39 @@ def search_url(extra: str, external_only: bool = False) -> str:
 
 
 # ---------------------------------------------------------------- blocks
+def community_links(get):
+    """Show one unassigned starter issue and one stable release per project."""
+    rows = ["| Project | First issue | Stable release | Community |", "|---|---|---|---|"]
+    for repo in ("RANJITHROSAN17/Vexar-MCP", "Quasynvo/Quasnooze", "RANJITHROSAN17/Wrytrove"):
+        web = f"https://github.com/{repo}"
+        api = f"https://api.github.com/repos/{repo}"
+        issue = f"[Browse issues]({web}/issues)"
+        release = f"[Releases]({web}/releases)"
+        try:
+            items = get(api + "/issues?state=open&labels=good%20first%20issue&assignee=none&per_page=30")
+            for item in items:
+                if "pull_request" in item or item.get("locked") or item.get("assignees"):
+                    continue
+                number = int(item["number"])
+                title = re.sub(r"[^\w .,!?:-]", " ", item["title"])
+                title = " ".join(title.split())[:60]
+                issue = f"[#{number} {title}]({web}/issues/{number})"
+                break
+        except (RuntimeError, OSError, ValueError, KeyError, TypeError):
+            pass  # Optional data. Keep the direct link if unavailable.
+        try:
+            for entry in get(api + "/releases?per_page=20"):
+                if not entry["draft"] and not entry["prerelease"] and entry.get("published_at"):
+                    date_text = date.fromisoformat(entry["published_at"][:10])
+                    tag = re.sub(r"[^a-zA-Z0-9._+-]", "", entry["tag_name"])[:24]
+                    release = f"[{tag} · {date_text}]({web}/releases/latest)"
+                    break
+        except (RuntimeError, OSError, ValueError, KeyError, TypeError):
+            pass
+        rows.append(f"| {repo.split('/')[-1]} | {issue} | {release} | [Merged PRs]({web}/pulls?q=is%3Apr+is%3Amerged+sort%3Aupdated-desc) |")
+    return "\n".join(rows)
+
+
 def build_profile() -> tuple[dict[str, str], dict[str, bytes], dict]:
     now = datetime.now(timezone.utc)
     today = now.date()
@@ -743,7 +776,7 @@ def build_profile() -> tuple[dict[str, str], dict[str, bytes], dict]:
         "CONTRIBUTION_GRAPH": contribution_graph,
         "INSIGHT_CHARTS": insight_charts,
         "OSS_DETAILS": oss_details,
-        "PROJECT_CARDS": project_cards,
+        "PROJECT_CARDS": community_links(api_get) + "\n\n### Project gallery\n\n" + project_cards,
         "OSS_SUMMARY": summary,
         "OSS_TABLE": oss_table,
         "RECENT_PRS": recent,
