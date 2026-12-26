@@ -4,11 +4,18 @@
 
 **Python developer · Analyst at Accenture · Chennai, India**
 
-I build tools that help developers check what their software is doing. My projects range from a Python scanner for MCP servers to a Windows editor that lets you inspect AI suggestions before applying them.
+I build Python tools for reviewing code, testing AI assistants and catching errors before release. My background is in computer vision, including workplace safety detection at SeeWise.AI.
 
-I also contribute to **CrossGL, Kubeflow and Ultralytics**. In [CrossGL #3050](https://github.com/CrossGL/crosstl/pull/3050), I changed the shader compiler to reject a Direct3D-only operation when targeting other platforms.
+[LinkedIn](https://www.linkedin.com/in/ranjithrosan17) · [Experience & skills](#experience) · [Projects](#projects) · [Contribute](#contribute) · [GitHub activity](#stats)
 
-[LinkedIn](https://www.linkedin.com/in/ranjithrosan17) · [All projects](#projects) · [Upstream contributions](#open-source) · [Experience](#experience) · [Activity](#stats)
+### Two fixes I shipped upstream
+
+- **[Kubeflow #479](https://github.com/kubeflow/mcp-server/pull/479)** — A training job could finish before the caller saw it running. I changed the wait loop to recognize completion immediately, avoiding a timeout and a misleading scheduling error.
+- **[CrossGL #3050](https://github.com/CrossGL/crosstl/pull/3050)** — A shader compiler copied a Direct3D-only operation into code for other platforms. I added a check that rejects the unsupported operation during translation.
+
+[More merged contributions](#open-source)
+
+<a id="projects"></a><a id="start-here"></a>
 
 ## Try a project
 
@@ -21,10 +28,6 @@ I also contribute to **CrossGL, Kubeflow and Ultralytics**. In [CrossGL #3050](h
 - **[Vexar-MCP](https://github.com/RANJITHROSAN17/Vexar-MCP)** — Check an MCP server before a release. [Which finding was hardest to act on?](https://github.com/RANJITHROSAN17/Vexar-MCP/issues)
 - **[Quasnooze](https://github.com/Quasynvo/Quasnooze)** — Run a local voice assistant with Ollama. [Where did setup slow you down?](https://github.com/Quasynvo/Quasnooze/issues)
 - **[Wrytrove](https://github.com/RANJITHROSAN17/Wrytrove)** — Edit a sample Markdown file on Windows. [Which editing task took too many steps?](https://github.com/RANJITHROSAN17/Wrytrove/issues)
-
-**Want to contribute?** Pick a question above and check the existing issues. A short report with what you tried, what you expected and what happened is a useful first contribution. For a code change, a small pull request with a test that reproduces the problem is ideal.
-
-<a id="projects"></a><a id="start-here"></a>
 
 <details>
 <summary><strong>Vexar-MCP · Inspect a scan</strong></summary>
@@ -53,9 +56,17 @@ Watch how the interface reacts when speech is interrupted. [Open the voice previ
 
 </details>
 
+<a id="contribute"></a>
+
 ## Contribute and follow releases
 
-The daily refresh looks for an unassigned **good first issue** in each project. Check the thread before starting. To follow a project, choose **Watch → Custom → Releases** on its repository.
+[Find unassigned good first issues across all three projects](https://github.com/issues?q=is%3Aissue+is%3Aopen+no%3Aassignee+label%3A%22good+first+issue%22+repo%3ARANJITHROSAN17%2FVexar-MCP+repo%3AQuasynvo%2FQuasnooze+repo%3ARANJITHROSAN17%2FWrytrove)
+
+**First contribution?** Try a demo above and check the project’s issues for a matching report. If you find something new, include the steps, expected result and actual result. Remove private code, credentials and personal details from examples.
+
+**Ready to send a patch?** Read the guide for [Vexar-MCP](https://github.com/RANJITHROSAN17/Vexar-MCP/blob/main/CONTRIBUTING.md), [Quasnooze](https://github.com/Quasynvo/Quasnooze/blob/main/CONTRIBUTING.md) or [Wrytrove](https://github.com/RANJITHROSAN17/Wrytrove/blob/main/CONTRIBUTING.md). Vexar-MCP asks for a **Quantifiable Impact** section in every pull request.
+
+To get release notifications, select **Watch → Custom → Releases** on the repository.
 
 <!-- DYNAMIC:PROJECT_CARDS:START -->
 | Project | First issue | Stable release | Community |
@@ -262,7 +273,7 @@ Drawn from the GitHub API by [a script in this repository](./docs/AUTOMATION.md)
 | Role | Organisation | Focus |
 |---|---|---|
 | **Analyst** | **Accenture** | Machine learning & computer vision |
-| **Computer Vision Intern** | **SeeWise.AI** | Industrial-safety detection — PPE, people and machinery detection for workplace safety |
+| **Computer Vision Intern** | **SeeWise.AI** | Computer vision for detecting protective equipment, people and machinery |
 | **Open-source contributor** | Independent | Bug fixes in shader backend lowering, MCP servers and CI pipelines, plus conformance-harness work — [what landed](#open-source) |
 
 <a id="stack"></a>
