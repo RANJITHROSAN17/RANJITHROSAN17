@@ -205,6 +205,12 @@ def languages(snapshot: dict, theme: str) -> str:
         rows = rows + [{"name": "Other", "bytes": sum(i["bytes"] for i in items[5:])}]
     body = header(c, "CODE FOOTPRINT", "Repository language mix",
                   f'{data["repositories"]} original repos · {human_bytes(total)} detected')
+    body += """<style>
+@media (prefers-reduced-motion: no-preference) {
+  .share { transform-box: fill-box; transform-origin: left center; animation: fillBar .85s ease-out backwards; }
+}
+@keyframes fillBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+</style>"""
     for i, item in enumerate(rows):
         y = 116 + i * 32
         percent = 100 * item["bytes"] / total if total else 0
@@ -215,7 +221,8 @@ def languages(snapshot: dict, theme: str) -> str:
         body += text(556, y, f"{percent:.1f}%", c, 12, weight=700, anchor="end", mono=True)
         body += rect(24, y + 7, 532, 5, c["track"], 2.5)
         if percent:
-            body += rect(24, y + 7, 532 * percent / 100, 5, color, 2.5)
+            body += f'<g class="share" style="animation-delay:{i * 110}ms">'
+            body += rect(24, y + 7, 532 * percent / 100, 5, color, 2.5) + "</g>"
     if not total:
         body += text(24, 180, "GitHub has not detected language bytes in these repositories.", c, 13, "muted")
     body += text(24, 326, "GitHub byte share, not proficiency. Notebooks included.", c, 10.5, "faint")
@@ -431,3 +438,4 @@ def update_history(history: dict | None, snapshot: dict, limit: int = 366) -> di
     days.append(point)
     days.sort(key=lambda d: d["date"])
     return {"schema_version": 1, "days": days[-limit:]}
+
