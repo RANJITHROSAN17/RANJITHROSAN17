@@ -1,25 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 250" width="1200" height="250" role="img" aria-labelledby="title desc">
-<title id="title">Ranjith Rosan · Python developer</title>
-<desc id="desc">Developer tools and local AI. Two feature branches merge into a shared Git history.</desc>
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="t d">
+<title id="t">Ranjith Rosan · Python developer</title>
+<desc id="d">Mint and violet paths converge around a pair of code brackets.</desc>
 <defs>
- <linearGradient id="bg"><stop stop-color="#091526"/><stop offset="1" stop-color="#102c43"/></linearGradient>
- <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1.3" fill="#508298" opacity=".44"/></pattern>
+ <radialGradient id="sky" cx="79%" cy="50%" r="65%"><stop stop-color="#233971"/><stop offset=".46" stop-color="#111e40"/><stop offset="1" stop-color="#080f20"/></radialGradient>
+ <linearGradient id="flow"><stop stop-color="#6894ff" stop-opacity="0"/><stop offset=".42" stop-color="#b393ff"/><stop offset=".73" stop-color="#4fffe0"/><stop offset="1" stop-color="#72bcff"/></linearGradient>
+ <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="13" cy="13" r="1" fill="#92bfff" opacity=".26"/></pattern>
+ <clipPath id="frame"><rect width="1200" height="320" rx="24"/></clipPath>
+ <path id="route" pathLength="100" d="M690 160C760 160 741 12 871 76S1038 313 1230 146"/>
+ <g id="ribbon" fill="none">
+ <path d="M690 160C760 160 741 12 871 76S1038 313 1230 146"/>
+ <path d="M690 164C760 165 741 6 871 82S1038 303 1230 149"/>
+ <path d="M690 168C760 170 741 0 871 88S1038 293 1230 152"/>
+ <path d="M690 172C760 175 741 -6 871 94S1038 283 1230 155"/>
+ <path d="M690 176C760 180 741 -12 871 100S1038 273 1230 158"/>
+ <path d="M690 180C760 185 741 -18 871 106S1038 263 1230 161"/>
+ <path d="M690 184C760 190 741 -24 871 112S1038 253 1230 164"/>
+ <path d="M690 188C760 195 741 -30 871 118S1038 243 1230 167"/>
+ <path d="M690 192C760 200 741 -36 871 124S1038 233 1230 170"/>
+ <path d="M690 196C760 205 741 -42 871 130S1038 223 1230 173"/>
+ <path d="M690 200C760 210 741 -48 871 136S1038 213 1230 176"/>
+ <path d="M690 204C760 215 741 -54 871 142S1038 203 1230 179"/>
+ <path d="M690 208C760 220 741 -60 871 148S1038 193 1230 182"/>
+ <path d="M690 212C760 225 741 -66 871 154S1038 183 1230 185"/>
+ <path d="M690 216C760 230 741 -72 871 160S1038 173 1230 188"/>
+ </g>
 </defs>
-<rect width="1200" height="250" rx="22" fill="url(#bg)"/>
-<rect x="656" width="530" height="250" fill="url(#grid)"/>
-<g font-family="DejaVu Sans, sans-serif">
- <text x="52" y="57" font-family="monospace" font-size="18" letter-spacing="3" fill="#68efcf">PYTHON DEVELOPER</text>
- <text x="48" y="140" font-size="72" font-weight="bold" letter-spacing="-3" fill="#f6fafb">Ranjith Rosan</text>
- <text x="52" y="199" font-size="29" fill="#bed4e6">Developer tools · Local AI · Open source</text>
-</g>
-<g fill="none" stroke-width="6" stroke-linecap="round">
- <path stroke="#a89aff" d="M728 124 C792 124 760 52 828 52 H928 C996 52 964 124 1028 124"/>
- <path stroke="#65baff" d="M828 124 C892 124 860 196 928 196 H1028 C1096 196 1064 124 1128 124"/>
- <path stroke="#65f4cd" d="M692 124 H1150"/>
- <g fill="#102337">
- <g stroke="#a89aff"><circle cx="828" cy="52" r="11"/><circle cx="928" cy="52" r="11"/></g>
- <g stroke="#65f4cd"><circle cx="728" cy="124" r="11"/><circle cx="828" cy="124" r="11"/><circle cx="1028" cy="124" r="11"/><circle cx="1128" cy="124" r="11"/></g>
- <g stroke="#65baff"><circle cx="928" cy="196" r="11"/><circle cx="1028" cy="196" r="11"/></g>
+<style>
+@media (prefers-reduced-motion:no-preference){
+ .signal{animation:trace 4.8s ease-in-out both}
+ .echo{animation:expand 2.2s ease-out 2;transform-origin:950px 160px}
+}
+@keyframes trace{from{stroke-dashoffset:16}to{stroke-dashoffset:-100}}
+@keyframes expand{from{transform:scale(.8);opacity:.8}to{transform:scale(1.35);opacity:0}}
+</style>
+<g clip-path="url(#frame)">
+ <rect width="1200" height="320" fill="url(#sky)"/>
+ <rect x="690" width="510" height="320" fill="url(#dots)"/>
+ <g stroke="url(#flow)" opacity=".56"><use xlink:href="#ribbon"/><use xlink:href="#ribbon" transform="translate(0 320) scale(1 -1)"/></g>
+ <g fill="none" stroke="#bcfff7" stroke-width="3" stroke-linecap="round" stroke-dasharray="12 108" stroke-dashoffset="16" class="signal">
+ <use xlink:href="#route"/><use xlink:href="#route" transform="translate(0 320) scale(1 -1)"/>
+ </g>
+ <circle class="echo" cx="950" cy="160" r="105" stroke="#70ffe4" fill="none" opacity=".26"/>
+ <circle cx="950" cy="160" r="81" fill="#09162b" stroke="#82e9ef" stroke-width="2"/>
+ <path d="M923 139l-23 21 23 21M977 139l23 21-23 21" fill="none" stroke="#f1ffff" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+ <path d="M960 128l-20 64" stroke="#63f4d7" stroke-width="8" stroke-linecap="round"/>
+ <g font-family="DejaVu Sans,sans-serif">
+ <text x="56" y="80" font-family="monospace" font-size="24" letter-spacing="4" fill="#65f6d5">PYTHON DEVELOPER</text>
+ <text x="50" y="181" font-size="86" font-weight="bold" letter-spacing="-4" fill="#f5faff">Ranjith Rosan</text>
+ <text x="55" y="247" font-size="32" fill="#c3d6ef">Developer tools · Local AI · Open source</text>
  </g>
 </g>
 </svg>
