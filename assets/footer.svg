@@ -1,0 +1,18 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="1200" height="120" viewBox="0 0 1200 120" role="img" aria-labelledby="title">
+<title id="title">Back to the top</title>
+<defs>
+ <linearGradient id="flow"><stop stop-color="#ad9aff"/><stop offset="1" stop-color="#62f5d8"/></linearGradient>
+ <path id="wave" pathLength="100" d="M-10 64 Q90 -5 198 60 T410 60 T622 60 T834 60 T1046 60 T1258 60"/>
+</defs>
+<style>
+@media (prefers-reduced-motion: no-preference){.trace{animation:run 3s ease-in-out}}
+@keyframes run{from{stroke-dashoffset:12}to{stroke-dashoffset:-100}}
+</style>
+<rect width="1200" height="120" rx="20" fill="#080f20"/>
+<g fill="none" stroke="url(#flow)" stroke-width="3">
+<use xlink:href="#wave"/><use xlink:href="#wave" transform="translate(0 120) scale(1 -1)" opacity=".44"/>
+<use xlink:href="#wave" class="trace" stroke="white" stroke-width="5" stroke-dasharray="10 110" stroke-dashoffset="12"/>
+</g>
+<rect x="443" y="22" width="314" height="76" rx="38" fill="#101e36" stroke="#62f5d8"/>
+<text x="600" y="71" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="31" fill="#e1fff9">Back to top ↑</text>
+</svg>
