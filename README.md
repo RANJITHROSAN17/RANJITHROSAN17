@@ -216,7 +216,7 @@ Drawn from the GitHub API by [a script in this repository](./docs/AUTOMATION.md)
 <!-- DYNAMIC:VISUAL_PULSE:END -->
 
 <!-- DYNAMIC:CONTRIBUTION_GRAPH:START -->
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/contributions.dark.svg?v=17e2d0a7795f" /><img width="100%" alt="1538 public contributions in the last 365 days; 58 active days; current streak 2 days; longest streak in this window 27 days." src="./assets/generated/contributions.light.svg?v=f64de22ee7d5" /></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/contributions.dark.svg?v=35cc20d5cf55" /><img width="100%" alt="1538 public contributions in the last 365 days; 58 active days; current streak 2 days; longest streak in this window 27 days." src="./assets/generated/contributions.light.svg?v=d05465d87e70" /></picture>
 <!-- DYNAMIC:CONTRIBUTION_GRAPH:END -->
 
 <!-- DYNAMIC:INSIGHT_CHARTS:START -->
