@@ -461,12 +461,13 @@ def community_links(get):
     for repo in ("RANJITHROSAN17/Vexar-MCP", "Quasynvo/Quasnooze", "RANJITHROSAN17/Wrytrove"):
         web = f"https://github.com/{repo}"
         api = f"https://api.github.com/repos/{repo}"
-        issue = f"[Browse issues]({web}/issues)"
+        issue = f"[Browse unassigned issues]({web}/issues?q=is%3Aissue+is%3Aopen+no%3Aassignee)"
         release = f"[Releases]({web}/releases)"
         try:
             items = get(api + "/issues?state=open&labels=good%20first%20issue&assignee=none&per_page=30")
             for item in items:
-                if "pull_request" in item or item.get("locked") or item.get("assignees"):
+                if ("pull_request" in item or item.get("locked") or item.get("assignees")
+                        or item.get("state") != "open" or item.get("assignee")):
                     continue
                 number = int(item["number"])
                 title = re.sub(r"[^\w .,!?:-]", " ", item["title"])
@@ -474,7 +475,7 @@ def community_links(get):
                 issue = f"[#{number} {title}]({web}/issues/{number})"
                 break
         except (RuntimeError, OSError, ValueError, KeyError, TypeError):
-            pass  # Optional data. Keep the direct link if unavailable.
+            print(f"Starter issue lookup unavailable for {repo}", file=sys.stderr)
         try:
             for entry in get(api + "/releases?per_page=20"):
                 if not entry["draft"] and not entry["prerelease"] and entry.get("published_at"):
@@ -483,7 +484,7 @@ def community_links(get):
                     release = f"[{tag} · {date_text}]({web}/releases/latest)"
                     break
         except (RuntimeError, OSError, ValueError, KeyError, TypeError):
-            pass
+            print(f"Release lookup unavailable for {repo}", file=sys.stderr)
         rows.append(f"| {repo.split('/')[-1]} | {issue} | {release} | [Merged PRs]({web}/pulls?q=is%3Apr+is%3Amerged+sort%3Aupdated-desc) |")
     return "\n".join(rows)
 

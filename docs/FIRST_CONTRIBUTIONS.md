@@ -4,6 +4,8 @@ These are small investigations based on the source reviewed on 26 December 2026.
 
 ## Wrytrove · TypeScript
 
+[#154 Handle missing tabs in Close Others](https://github.com/RANJITHROSAN17/Wrytrove/issues/154) · Check the current status and comments before starting.
+
 **What should happen when a tab disappears before Close Others runs?**
 
 In [tab-ops.ts](https://github.com/RANJITHROSAN17/Wrytrove/blob/main/src/tab-ops.ts), call `tabsToCloseOthers([{id: "a"}, {id: "b"}], "missing")`. Both tabs are returned as close targets. The neighboring `tabsToCloseRight` returns an empty list for a missing pivot.
@@ -27,6 +29,8 @@ In [verify.js](https://github.com/Quasynvo/Quasnooze/blob/main/src/verify.js), `
 [Contribution guide](https://github.com/Quasynvo/Quasnooze/blob/main/CONTRIBUTING.md)
 
 ## Vexar-MCP · Python
+
+[#88 Test mixed configuration lists](https://github.com/RANJITHROSAN17/Vexar-MCP/issues/88) · Check the current status and comments before starting.
 
 **Should configuration lists accept numeric entries?**
 
