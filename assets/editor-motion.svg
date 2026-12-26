@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="184" viewBox="0 0 380 184" role="img" aria-label="Wrytrove">
+<style>
+@media (prefers-reduced-motion:no-preference){.move{animation:action 1.6s ease-in-out 2 alternate;transform-origin:center;transform-box:fill-box}}
+@keyframes action{from{stroke-dashoffset:240}to{stroke-dashoffset:0}}
+</style>
+<rect width="380" height="184" rx="20" fill="#0d1930"/>
+<g stroke="#79caff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path d="M144 25h92v80h-92Z" opacity=".55"/><path class="move" stroke-dasharray="240" d="M160 46h60M160 65h42M160 84h53"/>
+</g>
+<text x="190" y="154" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="38" font-weight="bold" fill="#f5faff">Wrytrove</text>
+</svg>
