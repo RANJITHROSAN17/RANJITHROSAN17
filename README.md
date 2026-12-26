@@ -60,6 +60,8 @@ Watch how the interface reacts when speech is interrupted. [Open the voice previ
 
 ## Contribute and follow releases
 
+[Try a small coding task in TypeScript, JavaScript or Python](./docs/FIRST_CONTRIBUTIONS.md) · Each example includes a test command and a link to related work.
+
 **Meet the contributors** · [Vexar-MCP](https://github.com/RANJITHROSAN17/Vexar-MCP/graphs/contributors) · [Quasnooze](https://github.com/Quasynvo/Quasnooze/graphs/contributors) · [Wrytrove](https://github.com/RANJITHROSAN17/Wrytrove/graphs/contributors)
 
 The links above credit code contributors. For reviews, testing and feedback, open a merged PR in the community column below to see the conversation behind a change.
@@ -243,7 +245,9 @@ To get release notifications, select **Watch → Custom → Releases** on the re
 
 ## 📊 GitHub activity
 
-Drawn from the GitHub API by [a script in this repository](./docs/AUTOMATION.md) — no third-party chart service. The first card carries the date of the snapshot.
+[![Profile refresh workflow](https://github.com/RANJITHROSAN17/RANJITHROSAN17/actions/workflows/update-profile.yml/badge.svg?branch=main)](https://github.com/RANJITHROSAN17/RANJITHROSAN17/actions/workflows/update-profile.yml) · [Last published snapshot](#last-refresh) · [How the charts work](./docs/AUTOMATION.md)
+
+The badge shows workflow status. The date on the first chart shows when the data was collected.
 
 <!-- DYNAMIC:VISUAL_PULSE:START -->
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/pulse.dark.svg?v=b3fc7aef2b9d" /><img width="100%" alt="24 external PRs merged; 2 in review; 12 upstream projects landed; 48 stars on 18 original repositories; 11 followers. Snapshot 2026-12-21." src="./assets/generated/pulse.light.svg?v=0bcee3bda2a7" /></picture>
@@ -293,6 +297,8 @@ Drawn from the GitHub API by [a script in this repository](./docs/AUTOMATION.md)
 ## Get in touch
 
 [Message me on LinkedIn](https://www.linkedin.com/in/ranjithrosan17) about Python development, developer tools or applied computer vision.
+
+<a id="last-refresh"></a>
 
 <!-- DYNAMIC:UPDATED:START -->
 <sub>Scheduled to refresh **daily at 00:17 UTC** by [GitHub Actions](https://github.com/RANJITHROSAN17/RANJITHROSAN17/actions/workflows/update-profile.yml). Last successful data snapshot: **21 Dec 2026, 18:15 UTC**. On GitHub since 2021 · 22 public repositories (including forks and this profile). Charts use GitHub REST + GraphQL; no third-party chart service.</sub>
