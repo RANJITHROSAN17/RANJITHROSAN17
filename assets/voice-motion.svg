@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="184" viewBox="0 0 380 184" role="img" aria-label="Quasnooze">
+<style>
+@media (prefers-reduced-motion:no-preference){.move{animation:action 1.6s ease-in-out 2 alternate;transform-origin:center;transform-box:fill-box}}
+@keyframes action{to{transform:scaleY(.22)}}
+</style>
+<rect width="380" height="184" rx="20" fill="#0d1930"/>
+<g stroke="#baabff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path class="move" style="animation-delay:0s" d="M94 58V70"/>
+<path class="move" style="animation-delay:0.065s" d="M106 52V76"/>
+<path class="move" style="animation-delay:0.13s" d="M118 43V85"/>
+<path class="move" style="animation-delay:0.195s" d="M130 54V74"/>
+<path class="move" style="animation-delay:0.26s" d="M142 41V87"/>
+<path class="move" style="animation-delay:0.325s" d="M154 27V101"/>
+<path class="move" style="animation-delay:0.39s" d="M166 36V92"/>
+<path class="move" style="animation-delay:0.455s" d="M178 50V78"/>
+<path class="move" style="animation-delay:0.52s" d="M190 33V95"/>
+<path class="move" style="animation-delay:0.585s" d="M202 22V106"/>
+<path class="move" style="animation-delay:0.65s" d="M214 42V86"/>
+<path class="move" style="animation-delay:0.7150000000000001s" d="M226 50V78"/>
+<path class="move" style="animation-delay:0.78s" d="M238 34V94"/>
+<path class="move" style="animation-delay:0.845s" d="M250 45V83"/>
+<path class="move" style="animation-delay:0.91s" d="M262 55V73"/>
+<path class="move" style="animation-delay:0.9750000000000001s" d="M274 50V78"/>
+<path class="move" style="animation-delay:1.04s" d="M286 59V69"/>
+</g>
+<text x="190" y="154" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="38" font-weight="bold" fill="#f5faff">Quasnooze</text>
+</svg>
