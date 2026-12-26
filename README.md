@@ -60,7 +60,11 @@ Watch how the interface reacts when speech is interrupted. [Open the voice previ
 
 ## Contribute and follow releases
 
-[Find unassigned good first issues across all three projects](https://github.com/issues?q=is%3Aissue+is%3Aopen+no%3Aassignee+label%3A%22good+first+issue%22+repo%3ARANJITHROSAN17%2FVexar-MCP+repo%3AQuasynvo%2FQuasnooze+repo%3ARANJITHROSAN17%2FWrytrove)
+**Meet the contributors** · [Vexar-MCP](https://github.com/RANJITHROSAN17/Vexar-MCP/graphs/contributors) · [Quasnooze](https://github.com/Quasynvo/Quasnooze/graphs/contributors) · [Wrytrove](https://github.com/RANJITHROSAN17/Wrytrove/graphs/contributors)
+
+The links above credit code contributors. For reviews, testing and feedback, open a merged PR in the community column below to see the conversation behind a change.
+
+[Find unassigned good first issues across all three projects](https://github.com/search?type=issues&q=is%3Aissue+is%3Aopen+no%3Aassignee+label%3A%22good+first+issue%22+repo%3ARANJITHROSAN17%2FVexar-MCP+repo%3AQuasynvo%2FQuasnooze+repo%3ARANJITHROSAN17%2FWrytrove)
 
 **First contribution?** Try a demo above and check the project’s issues for a matching report. If you find something new, include the steps, expected result and actual result. Remove private code, credentials and personal details from examples.
 
