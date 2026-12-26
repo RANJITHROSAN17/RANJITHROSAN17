@@ -39,6 +39,19 @@ def snapshot_fixture():
 
 
 class TestVisualData(unittest.TestCase):
+    def test_calendar_aligns_weekdays_and_animates_only_active_days(self):
+        for theme in pv.THEMES:
+            svg = pv.contribution_calendar(snapshot_fixture(), theme)
+            self.assertIn("prefers-reduced-motion: no-preference", svg)
+            cells = ET.fromstring(svg).findall("{*}g")
+            self.assertEqual(len(cells), 14)
+            for i, cell in enumerate(cells):
+                day = date(2026, 1, 1) + timedelta(days=i)
+                box = cell.find("{*}rect")
+                self.assertEqual(float(box.get("y")), 114 + 17 * day.weekday())
+                self.assertEqual(float(box.get("x")), 64 + 17 * ((3 + i) // 7))
+                self.assertEqual(cell.get("class") == "active", i >= 11)
+
     def test_streak_allows_today_to_be_empty(self):
         days = [{"date": f"2026-01-{i:02d}", "count": count} for i, count in enumerate([0, 1, 1, 0, 1, 1, 0], 1)]
         self.assertEqual(pv.streak_metrics(days, date(2026, 1, 7)),
