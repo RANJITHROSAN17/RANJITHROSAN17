@@ -1,4 +1,4 @@
-# Hi, I’m Ranjith Rosan
+<img src="./assets/banner.svg" width="100%" alt="Ranjith Rosan — Python developer working on developer tools, local AI and open source" />
 
 **Python developer · Analyst at Accenture · Chennai, India**
 
@@ -20,9 +20,35 @@ I also contribute to **CrossGL, Kubeflow and Ultralytics**. In [CrossGL #3050](h
 
 <a id="projects"></a><a id="start-here"></a>
 
-## Project gallery
+<details>
+<summary><strong>Watch Vexar-MCP scan a server</strong></summary>
+
+![Vexar-MCP terminal walkthrough](https://raw.githubusercontent.com/RANJITHROSAN17/Vexar-MCP/main/assets/demo.svg)
+
+</details>
+
+<details>
+<summary><strong>Preview the Quasnooze voice interface</strong></summary>
+
+![Scripted animation of listening, processing and speaking states](https://raw.githubusercontent.com/Quasynvo/Quasnooze/main/assets/quasnooze-showcase.gif)
+
+</details>
+
+[Explore the Wrytrove editor demo](https://ranjithrosan17.github.io/Wrytrove/)
+
+## Contribute and follow releases
+
+The daily refresh looks for an unassigned **good first issue** in each project. Check the thread before starting. To follow a project, choose **Watch → Custom → Releases** on its repository.
 
 <!-- DYNAMIC:PROJECT_CARDS:START -->
+| Project | First issue | Stable release | Community |
+|---|---|---|---|
+| Vexar-MCP | [Browse issues](https://github.com/RANJITHROSAN17/Vexar-MCP/issues) | [Releases](https://github.com/RANJITHROSAN17/Vexar-MCP/releases) | [Merged PRs](https://github.com/RANJITHROSAN17/Vexar-MCP/pulls?q=is%3Apr+is%3Amerged+sort%3Aupdated-desc) |
+| Quasnooze | [Browse issues](https://github.com/Quasynvo/Quasnooze/issues) | [Releases](https://github.com/Quasynvo/Quasnooze/releases) | [Merged PRs](https://github.com/Quasynvo/Quasnooze/pulls?q=is%3Apr+is%3Amerged+sort%3Aupdated-desc) |
+| Wrytrove | [Browse issues](https://github.com/RANJITHROSAN17/Wrytrove/issues) | [Releases](https://github.com/RANJITHROSAN17/Wrytrove/releases) | [Merged PRs](https://github.com/RANJITHROSAN17/Wrytrove/pulls?q=is%3Apr+is%3Amerged+sort%3Aupdated-desc) |
+
+### Project gallery
+
 <p align="center">
 <a href="https://github.com/RANJITHROSAN17/Vexar-MCP"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/project-ranjithrosan17-vexar-mcp.dark.svg?v=3950ba2c2170" /><img width="49%" alt="Vexar-MCP: 3 stars, 1 forks, Python, pushed 2026-11-14." src="./assets/generated/project-ranjithrosan17-vexar-mcp.light.svg?v=58faccf8df16" /></picture></a>
 <a href="https://github.com/RANJITHROSAN17/vexar-autofix"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/project-ranjithrosan17-vexar-autofix.dark.svg?v=e81ea4551adc" /><img width="49%" alt="vexar-autofix: 3 stars, 0 forks, Python, pushed 2026-11-02." src="./assets/generated/project-ranjithrosan17-vexar-autofix.light.svg?v=223bc8ec943f" /></picture></a>
