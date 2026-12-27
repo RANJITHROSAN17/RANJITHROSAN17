@@ -89,7 +89,7 @@ class TestVisualData(unittest.TestCase):
 
     def test_all_svgs_parse_have_alt_text_and_no_active_content(self):
         assets = pv.render_all(snapshot_fixture())
-        self.assertEqual(len(assets), 10)
+        self.assertEqual(len(assets), 12)
         for path, content in assets.items():
             root = ET.fromstring(content)
             self.assertTrue(path.endswith((".dark.svg", ".light.svg")))
@@ -98,6 +98,25 @@ class TestVisualData(unittest.TestCase):
             self.assertNotIn(b"<script", content)
             self.assertNotIn(b"foreignObject", content)
             self.assertNotIn(b"<image", content)
+
+    def test_status_line_reports_every_headline_metric(self):
+        data = snapshot_fixture()
+        data["metrics"].update(merged_prs=5, merged_projects=2, open_prs=4,
+                               contributions=1234, original_stars=48, original_repos=3)
+        data["contributions"]["total"] = 1234
+        data["upstream_repos"] = [{"repo": "upstream/project", "merged": 5, "open": 4}]
+        data["metrics"]["closed_unmerged_prs"] = 0
+        data["metrics"]["external_prs"] = 5 + 4
+        for theme in pv.THEMES:
+            svg = pv.status_line(data, theme)
+            self.assertIn("prefers-reduced-motion:no-preference", svg)
+            for value in ("5", "2", "4", "1,234", "48"):
+                self.assertIn(f">{value}</text>", svg)
+            self.assertIn("3 original repos", svg)
+            self.assertIn("merged_at is set", svg)
+            self.assertIn("data as of 2026-01-14", svg)
+            root = ET.fromstring(svg)
+            self.assertIn("merged upstream", root.find("{http://www.w3.org/2000/svg}desc").text)
 
     def test_api_text_is_xml_escaped(self):
         data = snapshot_fixture()
@@ -119,7 +138,7 @@ class TestVisualData(unittest.TestCase):
         data["languages"].update(total_bytes=0, items=[])
         data["upstream_repos"] = []
         data["merge_months"] = []
-        self.assertEqual(len(pv.render_all(data)), 10)
+        self.assertEqual(len(pv.render_all(data)), 12)
 
     def test_history_replaces_same_day_and_never_backfills(self):
         data = snapshot_fixture()

@@ -1,88 +1,80 @@
 <a id="profile-top"></a>
 
-<img src="./assets/banner.svg" width="100%" alt="Ranjith Rosan — Python developer working on developer tools, local AI and open source" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/banner.dark.svg" />
+  <img src="./assets/banner.light.svg" width="100%" alt="Ranjith Rosan — Python developer working on developer tools, local AI and open source" />
+</picture>
 
-**Python developer · Analyst at Accenture · Chennai, India**
+### I build the checks that catch a bug before your users do.
 
-I build Python tools for reviewing code, testing AI assistants and catching errors before release. My background is in computer vision, including workplace safety detection at SeeWise.AI.
+Python developer in Chennai, India. I write developer tools and applied computer vision: a scanner that
+finds dangerous patterns in an MCP server without executing it, an assistant that reasons on your own
+machine, an editor that treats your files as plain text. Most of what I run into, I fix upstream — the
+smallest defensible patch, with a test where the project has a harness, left on the thread until a
+maintainer merges it.
 
-[LinkedIn](https://www.linkedin.com/in/ranjithrosan17) · [Experience & skills](#experience) · [Projects](#projects) · [Contribute](#contribute) · [GitHub activity](#stats)
+Day job: machine learning and computer vision at **Accenture** · before that, a computer-vision intern at **SeeWise.AI**.
 
-### Two fixes I shipped upstream
+**[What I'm building](#building)** · **[Projects](#projects)** · **[Upstream receipts](#open-source)** · **[Live numbers](#stats)** · **[How I work](#method)** · **[LinkedIn](https://www.linkedin.com/in/ranjithrosan17)**
 
-- **[Kubeflow #479](https://github.com/kubeflow/mcp-server/pull/479)** — A training job could finish before the caller saw it running. I changed the wait loop to recognize completion immediately, avoiding a timeout and a misleading scheduling error.
-- **[CrossGL #3050](https://github.com/CrossGL/crosstl/pull/3050)** — A shader compiler copied a Direct3D-only operation into code for other platforms. I added a check that rejects the unsupported operation during translation.
+<!-- DYNAMIC:STATUS_LINE:START -->
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/status.dark.svg?v=72030bcd130a" /><img width="100%" alt="Live status at 2026-12-21: 24 merged upstream, 12 upstream projects, 2 in review, 1,538 public contributions in 365 days, 48 stars on 18 original repositories." src="./assets/generated/status.light.svg?v=298604839051" /></picture>
+<!-- DYNAMIC:STATUS_LINE:END -->
 
-[More merged contributions](#open-source)
+<a id="building"></a>
+
+## What I'm building
+
+<p align="center">
+  <a href="https://github.com/RANJITHROSAN17/Vexar-MCP"><img src="./assets/vexar-motion.svg" width="32%" alt="Vexar-MCP — shield with a check mark" /></a>
+  <a href="https://github.com/Quasynvo/Quasnooze"><img src="./assets/voice-motion.svg" width="32%" alt="Quasnooze — a voice waveform" /></a>
+  <a href="https://github.com/RANJITHROSAN17/Wrytrove"><img src="./assets/editor-motion.svg" width="32%" alt="Wrytrove — a window with text lines" /></a>
+</p>
+
+**Vexar-MCP** — finds the tool handler that pipes a model-chosen string into `shell=True`, the schema the
+model cannot route to, and the context-window tax of a fat tool catalogue. It reads code with `ast.parse`
+and never executes it, so auditing someone else's server is safe; gate the result in CI under a named
+policy, or export SARIF to the security tab. A file it could not read is reported as `n/a`, never as a pass.
+
+<sub>Python 3.10+ · no runtime dependencies on 3.11+ · SARIF 2.1.0 · [code](https://github.com/RANJITHROSAN17/Vexar-MCP) · [live demo](https://ranjithrosan17.github.io/Vexar-MCP/) · [quick start](https://github.com/RANJITHROSAN17/Vexar-MCP#quick-start)</sub>
+
+**Quasnooze** — ask a question, plan the day, search your notes, set a reminder, run a tool — through the
+web, Windows voice, Telegram, Discord, Slack, Matrix or WhatsApp. Ollama does the reasoning on your own
+machine. Every tool is risk-classified: read-only work runs, sensitive work asks first, and a result that
+claims success is read back and marked `verified`, `contradicted` or honestly `unverified`.
+
+<sub>Node.js 22+ · zero runtime dependencies · MIT · [code](https://github.com/Quasynvo/Quasnooze) · [live preview](https://quasynvo.github.io/Quasnooze/demo/) · [start in three steps](https://github.com/Quasynvo/Quasnooze#start-in-three-steps)</sub>
+
+**Wrytrove** — a Windows editor for code, Markdown and plain text that keeps everything as ordinary
+UTF-8 files: Rust/Tauri shell, CodeMirror 6, crash-safe draft journal, no telemetry. AI is
+capability-gated, shows the bytes before they leave the machine, and can be turned off completely.
+
+<sub>TypeScript · Rust · unsigned early preview — read the [signing notice](https://github.com/RANJITHROSAN17/Wrytrove#windows-installer-preview-exe) first · [code](https://github.com/RANJITHROSAN17/Wrytrove) · [live demo](https://ranjithrosan17.github.io/Wrytrove/) · [releases](https://github.com/RANJITHROSAN17/Wrytrove/releases)</sub>
+
+**Two commands, no accounts.** Both are copied from the projects' own quick starts, so they are the ones
+their maintainers test:
+
+```bash
+# Find unsafe patterns in an MCP server without running it (example server is in the repo)
+pip install vexar-mcp
+git clone --depth 1 https://github.com/RANJITHROSAN17/Vexar-MCP && cd Vexar-MCP
+vexar-mcp scan examples/vulnerable_server.py
+
+# The assistant's real panel with a canned brain — no model, no keys, about two seconds
+git clone https://github.com/Quasynvo/Quasnooze && cd Quasnooze
+npm run demo
+```
+
+---
 
 <a id="projects"></a><a id="start-here"></a>
 
-## Try a project
+## Projects, live
 
-<p align="center">
-  <a href="https://github.com/RANJITHROSAN17/Vexar-MCP"><img src="./assets/vexar-motion.svg" width="32%" alt="Vexar-MCP" /></a>
-  <a href="https://github.com/Quasynvo/Quasnooze"><img src="./assets/voice-motion.svg" width="32%" alt="Quasnooze" /></a>
-  <a href="https://github.com/RANJITHROSAN17/Wrytrove"><img src="./assets/editor-motion.svg" width="32%" alt="Wrytrove" /></a>
-</p>
-
-- **[Vexar-MCP](https://github.com/RANJITHROSAN17/Vexar-MCP)** — Check an MCP server before a release. [Which finding was hardest to act on?](https://github.com/RANJITHROSAN17/Vexar-MCP/issues)
-- **[Quasnooze](https://github.com/Quasynvo/Quasnooze)** — Run a local voice assistant with Ollama. [Where did setup slow you down?](https://github.com/Quasynvo/Quasnooze/issues)
-- **[Wrytrove](https://github.com/RANJITHROSAN17/Wrytrove)** — Edit a sample Markdown file on Windows. [Which editing task took too many steps?](https://github.com/RANJITHROSAN17/Wrytrove/issues)
-
-<details>
-<summary><strong>Vexar-MCP · Inspect a scan</strong></summary>
-
-Pick a finding in the [interactive demo](https://ranjithrosan17.github.io/Vexar-MCP/). Can you tell which file needs a change and why?
-
-![Vexar-MCP terminal walkthrough](https://raw.githubusercontent.com/RANJITHROSAN17/Vexar-MCP/main/assets/demo.svg)
-
-</details>
-
-<details>
-<summary><strong>Quasnooze · Follow a voice command</strong></summary>
-
-Watch how the interface reacts when speech is interrupted. [Open the voice preview](https://quasynvo.github.io/Quasnooze/demo/) to explore the states.
-
-![Scripted animation of listening, processing and speaking states](https://raw.githubusercontent.com/Quasynvo/Quasnooze/main/assets/quasnooze-showcase.gif)
-
-</details>
-
-<details>
-<summary><strong>Wrytrove · Try a Markdown edit</strong></summary>
-
-[Open the editor demo](https://ranjithrosan17.github.io/Wrytrove/). Try turning three lines of sample text into a checklist. Which step would you change?
-
-[Share feedback](https://github.com/RANJITHROSAN17/Wrytrove/issues) · [Windows setup](https://github.com/RANJITHROSAN17/Wrytrove#quick-start)
-
-</details>
-
-<a id="contribute"></a>
-
-## Contribute and follow releases
-
-[Try a small coding task in TypeScript, JavaScript or Python](./docs/FIRST_CONTRIBUTIONS.md) · Each example includes a test command and a link to related work.
-
-**Meet the contributors** · [Vexar-MCP](https://github.com/RANJITHROSAN17/Vexar-MCP/graphs/contributors) · [Quasnooze](https://github.com/Quasynvo/Quasnooze/graphs/contributors) · [Wrytrove](https://github.com/RANJITHROSAN17/Wrytrove/graphs/contributors)
-
-The links above credit code contributors. For reviews, testing and feedback, open a merged PR in the community column below to see the conversation behind a change.
-
-[Find unassigned good first issues across all three projects](https://github.com/search?type=issues&q=is%3Aissue+is%3Aopen+no%3Aassignee+label%3A%22good+first+issue%22+repo%3ARANJITHROSAN17%2FVexar-MCP+repo%3AQuasynvo%2FQuasnooze+repo%3ARANJITHROSAN17%2FWrytrove)
-
-**First contribution?** Try a demo above and check the project’s issues for a matching report. If you find something new, include the steps, expected result and actual result. Remove private code, credentials and personal details from examples.
-
-**Ready to send a patch?** Read the guide for [Vexar-MCP](https://github.com/RANJITHROSAN17/Vexar-MCP/blob/main/CONTRIBUTING.md), [Quasnooze](https://github.com/Quasynvo/Quasnooze/blob/main/CONTRIBUTING.md) or [Wrytrove](https://github.com/RANJITHROSAN17/Wrytrove/blob/main/CONTRIBUTING.md). Vexar-MCP asks for a **Quantifiable Impact** section in every pull request.
-
-To get release notifications, select **Watch → Custom → Releases** on the repository.
+Every card below is rendered by this repository from the GitHub API — stars, language and last push come
+straight from the repository, not from a screenshot.
 
 <!-- DYNAMIC:PROJECT_CARDS:START -->
-| Project | First issue | Stable release | Community |
-|---|---|---|---|
-| Vexar-MCP | [#88 Test mixed configuration lists](https://github.com/RANJITHROSAN17/Vexar-MCP/issues/88) | [Releases](https://github.com/RANJITHROSAN17/Vexar-MCP/releases) | [Merged PRs](https://github.com/RANJITHROSAN17/Vexar-MCP/pulls?q=is%3Apr+is%3Amerged+sort%3Aupdated-desc) |
-| Quasnooze | [Browse issues](https://github.com/Quasynvo/Quasnooze/issues) | [Releases](https://github.com/Quasynvo/Quasnooze/releases) | [Merged PRs](https://github.com/Quasynvo/Quasnooze/pulls?q=is%3Apr+is%3Amerged+sort%3Aupdated-desc) |
-| Wrytrove | [#154 Handle missing tabs in Close Others](https://github.com/RANJITHROSAN17/Wrytrove/issues/154) | [Releases](https://github.com/RANJITHROSAN17/Wrytrove/releases) | [Merged PRs](https://github.com/RANJITHROSAN17/Wrytrove/pulls?q=is%3Apr+is%3Amerged+sort%3Aupdated-desc) |
-
-### Project gallery
-
 <p align="center">
 <a href="https://github.com/RANJITHROSAN17/Vexar-MCP"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/project-ranjithrosan17-vexar-mcp.dark.svg?v=3950ba2c2170" /><img width="49%" alt="Vexar-MCP: 3 stars, 1 forks, Python, pushed 2026-11-14." src="./assets/generated/project-ranjithrosan17-vexar-mcp.light.svg?v=58faccf8df16" /></picture></a>
 <a href="https://github.com/RANJITHROSAN17/vexar-autofix"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/project-ranjithrosan17-vexar-autofix.dark.svg?v=e81ea4551adc" /><img width="49%" alt="vexar-autofix: 3 stars, 0 forks, Python, pushed 2026-11-02." src="./assets/generated/project-ranjithrosan17-vexar-autofix.light.svg?v=223bc8ec943f" /></picture></a>
@@ -94,31 +86,10 @@ To get release notifications, select **Watch → Custom → Releases** on the re
 <!-- DYNAMIC:PROJECT_CARDS:END -->
 
 <details>
-<summary><strong>Setup guides, demos and project limitations</strong></summary>
+<summary><strong>All twelve featured projects, with the scope each one claims</strong></summary>
 
-
-| If you want to… | Start here | Know first |
-|---|---|---|
-| Check an MCP server before shipping | **[Vexar-MCP](https://github.com/RANJITHROSAN17/Vexar-MCP)**<br />[Quick start](https://github.com/RANJITHROSAN17/Vexar-MCP#quick-start) · [Live demo](https://ranjithrosan17.github.io/Vexar-MCP/) | Static findings and coverage, not a security certification |
-| Review model-written security fixes | **[vexar-autofix](https://github.com/RANJITHROSAN17/vexar-autofix)**<br />[Quickstart](https://github.com/RANJITHROSAN17/vexar-autofix#quickstart) · [Recorded runs](https://ranjithrosan17.github.io/vexar-autofix/) | Start in mock mode, on a disposable clone |
-| Run an AI assistant on your own device | **[Quasnooze](https://github.com/Quasynvo/Quasnooze)**<br />[Three-step start](https://github.com/Quasynvo/Quasnooze#start-in-three-steps) · [Live preview](https://quasynvo.github.io/Quasnooze/demo/) | Local model by default; powerful tools need careful review |
-| Try a lightweight Windows code editor | **[Wrytrove](https://github.com/RANJITHROSAN17/Wrytrove)**<br />[Quick start](https://github.com/RANJITHROSAN17/Wrytrove#quick-start) · [Live demo](https://ranjithrosan17.github.io/Wrytrove/) | Unsigned early preview — read the signing notice, use non-critical files |
-| Explore a 3D coronary-artery visualisation | **[CardioLens 3D](https://github.com/RANJITHROSAN17/cardiolens-3d-risk)**<br />[Live demo](https://ranjithrosan17.github.io/cardiolens-3d-risk/) · [Model card](https://github.com/RANJITHROSAN17/cardiolens-3d-risk/blob/main/docs/model-card.md) | Research only — not a clinical tool |
-| Practise interview problem-solving | **[DSA Mastery Plan 2026](https://github.com/RANJITHROSAN17/dsa-mastery-plan-2026)**<br />[Open the tracker](https://ranjithrosan17.github.io/dsa-mastery-plan-2026/) | Progress lives in your browser — export a backup |
-
-### Hackathon builds and research prototypes
-
-| Build | What it does | Scope |
-|---|---|---|
-| **[PixelProof](https://github.com/RANJITHROSAN17/PixelProof)**<br />[Review workspace](https://ranjithrosan17.github.io/PixelProof/) · [Example review](https://github.com/RANJITHROSAN17/pixelproof-demo-app/pull/3) | Runs a pull request before reviewing it — tests, screenshots and a measured pixel diff back every comment | Nebius AI Builder Hackathon · live reviews need your own API keys |
-| **[ClinicLoop](https://github.com/RANJITHROSAN17/ClinicLoop)**<br />[Browser demo](https://ranjithrosan17.github.io/ClinicLoop/) | Phone scheduling for small clinics — a cancelled slot is offered by SMS to the next person on the waitlist | Twilio Voice AI Hackathon · simulated calls on a fictional timetable |
-| **[FleetMedic](https://github.com/RANJITHROSAN17/FleetMedic)**<br />[Workflow simulation](https://ranjithrosan17.github.io/FleetMedic/simulation.html) | Incident response for managed service providers — a model diagnoses, deterministic rules decide what may run and who approves | AWS MSP AI Hackathon · simulated recovery, synthetic telemetry |
-| **[AYASKANT / PARAKH](https://github.com/RANJITHROSAN17/ayaskant-kalpa-2026)**<br />[Project page](https://ranjithrosan17.github.io/ayaskant-kalpa-2026/) | Cross-checks GNSS against magnetic-anomaly navigation and names the channel it distrusts | Prototype · synthetic and exploratory results, not flight-validated |
-
-</details>
-
-<details>
-<summary><strong>📋 Compare every featured project — stack, stars and last push</strong></summary>
+The hackathon builds and research prototypes are included here rather than in a separate table, so the
+scope travels with the project: what it does, what it does not claim, and how recent it is.
 
 <!-- DYNAMIC:PROJECTS:START -->
 | Project | What it is | Stack | ★ | Language | Last push |
@@ -137,17 +108,21 @@ To get release notifications, select **Watch → Custom → Releases** on the re
 | **[YOLOv3 Custom Training](https://github.com/RANJITHROSAN17/yolov3)** | Step-by-step guide + notebook for training YOLOv3 on your own dataset with Darknet in Google Colab | Darknet · YOLOv3 · Colab | 6 | Jupyter Notebook | 2026-11-02 |
 <!-- DYNAMIC:PROJECTS:END -->
 
-</details>
-
 <!-- DYNAMIC:MORE_REPOS:START -->
 <sub>**Also public on this profile, just not featured above:** [linear-regression-machine-learning](https://github.com/RANJITHROSAN17/linear-regression-machine-learning) (Jupyter Notebook · ★5) · [rock-paper-scissors](https://github.com/RANJITHROSAN17/rock-paper-scissors) (HTML · ★5) · [musicgenre](https://github.com/RANJITHROSAN17/musicgenre) (Jupyter Notebook · ★4) · [career-forge](https://github.com/RANJITHROSAN17/career-forge) (Python · ★3) · [LiveBridge](https://github.com/RANJITHROSAN17/LiveBridge) (JavaScript · ★2) · [pixelproof-demo-app](https://github.com/RANJITHROSAN17/pixelproof-demo-app) (HTML) · [interactup-nexus-redesign](https://github.com/RANJITHROSAN17/interactup-nexus-redesign) (JavaScript)</sub>
 <!-- DYNAMIC:MORE_REPOS:END -->
+
+</details>
 
 ---
 
 <a id="open-source"></a>
 
-## 🌍 Open source — what landed upstream
+## Upstream receipts
+
+Opening a pull request is easy. The number that means something is what a maintainer merged — so this
+section counts only PRs with a real `merged_at`, links every one of them, and keeps unfinished work
+labelled **in review** instead of rounding it up. Every counter below is a GitHub search you can open.
 
 <!-- DYNAMIC:OSS_SUMMARY:START -->
 > **95 pull requests to 52 external projects** · [**24 merged upstream**](https://github.com/search?q=type%3Apr%20author%3ARANJITHROSAN17%20is%3Amerged%20-user%3ARANJITHROSAN17%20-org%3AQuasynvo%20-org%3Apinchfoundry&type=pullrequests) · [**2 in review**](https://github.com/search?q=type%3Apr%20author%3ARANJITHROSAN17%20is%3Aopen%20-user%3ARANJITHROSAN17%20-org%3AQuasynvo%20-org%3Apinchfoundry&type=pullrequests)
@@ -176,7 +151,7 @@ To get release notifications, select **Watch → Custom → Releases** on the re
 
 <!-- DYNAMIC:OSS_DETAILS:START -->
 <details>
-<summary><strong>📂 Every featured PR, grouped by project</strong></summary>
+<summary><strong>Every featured pull request, grouped by project</strong></summary>
 
 #### <img src="https://github.com/CrossGL.png?size=40" width="18" height="18" alt="CrossGL logo" /> CrossGL — [CrossGL/crosstl](https://github.com/CrossGL/crosstl) · 10 merged · 0 in review
 
@@ -218,7 +193,7 @@ To get release notifications, select **Watch → Custom → Releases** on the re
 <!-- DYNAMIC:OSS_DETAILS:END -->
 
 <details>
-<summary><strong>⚡ Latest merged and in-review pull requests</strong></summary>
+<summary><strong>Latest merged and in-review pull requests</strong></summary>
 
 <!-- DYNAMIC:RECENT_PRS:START -->
 - 🟢 In review · 2026-12-07 · [feat(augmentation): add extraction language hint for fact extraction](https://github.com/MemoriLabs/Memori/pull/666) in [MemoriLabs/Memori](https://github.com/MemoriLabs/Memori)
@@ -237,17 +212,13 @@ To get release notifications, select **Watch → Custom → Releases** on the re
 
 </details>
 
-**How I contribute: reproduce first, patch second.** Start from the failing case, make the smallest defensible change, add tests where the project has a harness, and stay on the PR thread through review. Shader lowering in a transpiler, a training-lifecycle fix in an MCP server, a lint workflow in a Go job board — the method is the same.
-
 ---
 
 <a id="stats"></a>
 
-## 📊 GitHub activity
+## Live numbers
 
-[![Profile refresh workflow](https://github.com/RANJITHROSAN17/RANJITHROSAN17/actions/workflows/update-profile.yml/badge.svg?branch=main)](https://github.com/RANJITHROSAN17/RANJITHROSAN17/actions/workflows/update-profile.yml) · [Last published snapshot](#last-refresh) · [How the charts work](./docs/AUTOMATION.md)
-
-The badge shows workflow status. The date on the first chart shows when the data was collected.
+[![Profile refresh workflow](https://github.com/RANJITHROSAN17/RANJITHROSAN17/actions/workflows/update-profile.yml/badge.svg?branch=main)](https://github.com/RANJITHROSAN17/RANJITHROSAN17/actions/workflows/update-profile.yml) · [How these charts are generated](./docs/AUTOMATION.md) · [The data behind them](./data/profile-snapshot.json)
 
 <!-- DYNAMIC:VISUAL_PULSE:START -->
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/pulse.dark.svg?v=b3fc7aef2b9d" /><img width="100%" alt="24 external PRs merged; 2 in review; 12 upstream projects landed; 48 stars on 18 original repositories; 11 followers. Snapshot 2026-12-21." src="./assets/generated/pulse.light.svg?v=0bcee3bda2a7" /></picture>
@@ -264,39 +235,92 @@ The badge shows workflow status. The date on the first chart shows when the data
 </p>
 <!-- DYNAMIC:INSIGHT_CHARTS:END -->
 
-<sub>**How to read these:** merged means accepted upstream; in review means still open. Language share is repository bytes, not skill. The calendar counts public activity only.</sub>
+<sub>**How to read these:** merged means accepted upstream; in review means still open. Language share is
+repository bytes, not skill. The calendar counts public activity only. The date on the first chart is when
+the data was collected — the badge shows whether the workflow that collects it is healthy.</sub>
 
-<p align="center">
-  <a href="./data/profile-snapshot.json">🔎 The data behind the charts</a> &nbsp;·&nbsp;
-  <a href="./data/profile-history.json">📈 Daily metric history</a> &nbsp;·&nbsp;
-  <a href="./docs/AUTOMATION.md">⚙️ How it is generated</a>
-</p>
+---
+
+<a id="method"></a>
+
+## How I work — and where the claims stop
+
+**Reproduce first, patch second.**
+
+1. Start from a failing case: a command, a link, an input that shows the bug.
+2. Make the smallest change that fixes it. No drive-by refactors in someone else's repository.
+3. Add a test where the project has a harness, and say what the fix does *not* cover.
+4. Stay on the thread — answer review, rebase, and don't disappear when CI turns red.
+
+That method has been the same in a shader transpiler (backend lowering and resource binding), a trainer
+lifecycle bug in an MCP server, a Go lint workflow and a YOLOv3 requirements pin. Different languages,
+same four steps.
+
+**Where the claims stop.** Half the work of a good README is saying what the thing is not:
+
+- **CardioLens 3D** is a research visualisation with a [documented model card](https://github.com/RANJITHROSAN17/cardiolens-3d-risk/blob/main/docs/model-card.md) — not a clinical tool.
+- **FleetMedic** recovery is simulated on synthetic telemetry; **ClinicLoop** runs on a fictional timetable.
+- **PixelProof** reviews need your own API keys ([example review](https://github.com/RANJITHROSAN17/pixelproof-demo-app/pull/3)); **AYASKANT / PARAKH** results are synthetic and not flight-validated.
+- **Wrytrove** is an unsigned early preview — verify the release before installing it.
+- **Vexar-MCP** findings and coverage are static analysis, not a security certification.
+
+---
+
+<a id="contribute"></a>
+
+## Contribute
+
+Each of these three projects has a small, well-scoped task with the file, the reproduction and the test
+command written down:
+
+<!-- DYNAMIC:COMMUNITY:START -->
+| Project | First issue | Stable release | Community |
+|---|---|---|---|
+| Vexar-MCP | [#88 Test mixed configuration lists](https://github.com/RANJITHROSAN17/Vexar-MCP/issues/88) | [Releases](https://github.com/RANJITHROSAN17/Vexar-MCP/releases) | [Merged PRs](https://github.com/RANJITHROSAN17/Vexar-MCP/pulls?q=is%3Apr+is%3Amerged+sort%3Aupdated-desc) |
+| Quasnooze | [Browse issues](https://github.com/Quasynvo/Quasnooze/issues) | [Releases](https://github.com/Quasynvo/Quasnooze/releases) | [Merged PRs](https://github.com/Quasynvo/Quasnooze/pulls?q=is%3Apr+is%3Amerged+sort%3Aupdated-desc) |
+| Wrytrove | [#154 Handle missing tabs in Close Others](https://github.com/RANJITHROSAN17/Wrytrove/issues/154) | [Releases](https://github.com/RANJITHROSAN17/Wrytrove/releases) | [Merged PRs](https://github.com/RANJITHROSAN17/Wrytrove/pulls?q=is%3Apr+is%3Amerged+sort%3Aupdated-desc) |
+<!-- DYNAMIC:COMMUNITY:END -->
+
+- **[Three starter tasks in TypeScript, JavaScript and Python](./docs/FIRST_CONTRIBUTIONS.md)** — read the
+  function, confirm the current behaviour, then propose the smallest patch.
+- **[Unassigned good first issues across all three projects](https://github.com/search?type=issues&q=is%3Aissue+is%3Aopen+no%3Aassignee+label%3A%22good+first+issue%22+repo%3ARANJITHROSAN17%2FVexar-MCP+repo%3AQuasynvo%2FQuasnooze+repo%3ARANJITHROSAN17%2FWrytrove)**
+- **Contributor graphs:** [Vexar-MCP](https://github.com/RANJITHROSAN17/Vexar-MCP/graphs/contributors) · [Quasnooze](https://github.com/Quasynvo/Quasnooze/graphs/contributors) · [Wrytrove](https://github.com/RANJITHROSAN17/Wrytrove/graphs/contributors)
+- Guides: [Vexar-MCP](https://github.com/RANJITHROSAN17/Vexar-MCP/blob/main/CONTRIBUTING.md) asks for a **Quantifiable Impact** section in every PR · [Quasnooze](https://github.com/Quasynvo/Quasnooze/blob/main/CONTRIBUTING.md) · [Wrytrove](https://github.com/RANJITHROSAN17/Wrytrove/blob/main/CONTRIBUTING.md)
+
+**First contribution?** Open a demo, find a mismatch with the docs, and report the steps, the expected
+result and the actual result. Remove private code, credentials and personal details from examples.
+Want release notes only? **Watch → Custom → Releases** on any repository.
 
 ---
 
 <a id="experience"></a>
 
-## 💼 Background
+## Background
 
 | Role | Organisation | Focus |
 |---|---|---|
-| **Analyst** | **Accenture** | Machine learning & computer vision |
-| **Computer Vision Intern** | **SeeWise.AI** | Computer vision for detecting protective equipment, people and machinery |
-| **Open-source contributor** | Independent | Bug fixes in shader backend lowering, MCP servers and CI pipelines, plus conformance-harness work — [what landed](#open-source) |
+| **Analyst** | **Accenture** | Machine learning and computer vision |
+| **Computer Vision Intern** | **SeeWise.AI** | Detecting protective equipment, people and machinery |
+| **Open-source contributor** | Independent | Backend lowering, MCP servers, CI pipelines and conformance harnesses — [what landed](#open-source) |
 
 <a id="stack"></a>
 
-### Tools I use
+### Tools I actually use
 
-- **Python and machine learning** — FastAPI, NumPy, pandas, PyTorch, OpenCV
+- **Python and ML** — FastAPI, NumPy, pandas, PyTorch, OpenCV
 - **Applications** — TypeScript, React, Vite, C++, SQL
-- **Testing and delivery** — GitHub Actions, Docker, Linux, Kubeflow
+- **Shipping and testing** — GitHub Actions, Docker, Linux, Kubeflow, pytest, SARIF
+
+---
 
 <a id="contact"></a>
 
-## Get in touch
+## Say hello
 
-[Message me on LinkedIn](https://www.linkedin.com/in/ranjithrosan17) about Python development, developer tools or applied computer vision.
+**[Message me on LinkedIn](https://www.linkedin.com/in/ranjithrosan17)** — it is the one inbox I check.
+Good reasons to write: a Python or developer-tooling problem, an MCP server you want reviewed, applied
+computer vision, or a bug in one of the projects above. If you opened an issue and did not hear back,
+ping me there with the link.
 
 <a id="last-refresh"></a>
 
@@ -305,4 +329,3 @@ The badge shows workflow status. The date on the first chart shows when the data
 <!-- DYNAMIC:UPDATED:END -->
 
 [![Back to top](./assets/footer.svg)](#profile-top)
-

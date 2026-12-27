@@ -7,6 +7,7 @@ standard library (no pip installs). It refreshes self-hosted SVG visualizations,
 a machine-readable snapshot, daily metric history and these README sections
 from the live GitHub REST + GraphQL APIs:
 
+  * DYNAMIC:STATUS_LINE    - one-line live status strip under the banner
   * DYNAMIC:VISUAL_PULSE   - verified impact counters and monthly merge rhythm
   * DYNAMIC:CONTRIBUTION_GRAPH - real public contribution calendar and streaks
   * DYNAMIC:INSIGHT_CHARTS - upstream outcomes and repository language bytes
@@ -14,6 +15,7 @@ from the live GitHub REST + GraphQL APIs:
   * DYNAMIC:OSS_TABLE      - contributions grouped by company / organisation
   * DYNAMIC:OSS_DETAILS    - every featured PR, grouped by organisation
   * DYNAMIC:RECENT_PRS     - latest merged & in-review pull requests
+  * DYNAMIC:COMMUNITY      - one unclaimed starter issue + latest release per project
   * DYNAMIC:PROJECTS       - featured own projects with live stars/language
   * DYNAMIC:MORE_REPOS     - every public repo not featured above, so no
                              project can fall off the profile unnoticed
@@ -122,9 +124,9 @@ CURATED_REPOS = {c["repo"].lower(): c for c in CURATED}
 # markers: a marker the updater no longer fills would otherwise keep its last
 # content forever, which is how a stale claim survives unnoticed.
 README_BLOCKS = (
-    "VISUAL_PULSE", "CONTRIBUTION_GRAPH", "INSIGHT_CHARTS", "PROJECT_CARDS",
-    "PROJECTS", "MORE_REPOS", "OSS_SUMMARY", "OSS_TABLE", "OSS_DETAILS",
-    "RECENT_PRS", "UPDATED",
+    "STATUS_LINE", "VISUAL_PULSE", "CONTRIBUTION_GRAPH", "INSIGHT_CHARTS",
+    "PROJECT_CARDS", "COMMUNITY", "PROJECTS", "MORE_REPOS", "OSS_SUMMARY",
+    "OSS_TABLE", "OSS_DETAILS", "RECENT_PRS", "UPDATED",
 )
 
 # Early (2023) one-file dependency bumps etc. They still count in the totals
@@ -489,6 +491,29 @@ def community_links(get):
     return "\n".join(rows)
 
 
+def asset_url(assets: dict[str, bytes], name: str, theme: str) -> str:
+    """Content-hashed asset URL so GitHub's image proxy refetches changed art."""
+    path = f"assets/generated/{name}.{theme}.svg"
+    digest = hashlib.sha256(assets[path]).hexdigest()[:12]
+    return f"./{path}?v={digest}"
+
+
+def picture(assets: dict[str, bytes], name: str, alt: str, width: str = "100%") -> str:
+    """Light/dark <picture> block for one generated chart."""
+    return (f'<picture><source media="(prefers-color-scheme: dark)" '
+            f'srcset="{asset_url(assets, name, "dark")}" />'
+            f'<img width="{width}" alt="{xml_attr(alt)}" src="{asset_url(assets, name, "light")}" /></picture>')
+
+
+def status_alt(snapshot: dict) -> str:
+    """Alt text for the hero status strip, shared with offline asset generation."""
+    m = snapshot["metrics"]
+    return (f'Live status at {snapshot["as_of"]}: {m["merged_prs"]} merged upstream, '
+            f'{m["merged_projects"]} upstream projects, {m["open_prs"]} in review, '
+            f'{m["contributions"]:,} public contributions in 365 days, '
+            f'{m["original_stars"]} stars on {m["original_repos"]} original repositories.')
+
+
 def build_profile() -> tuple[dict[str, str], dict[str, bytes], dict]:
     now = datetime.now(timezone.utc)
     today = now.date()
@@ -666,7 +691,7 @@ def build_profile() -> tuple[dict[str, str], dict[str, bytes], dict]:
         )
 
     oss_details = (
-        "<details>\n<summary><strong>📂 Every featured PR, "
+        "<details>\n<summary><strong>Every featured pull request, "
         "grouped by project</strong></summary>\n\n"
         + "\n\n".join(detail_sections)
         + "\n\n</details>"
@@ -734,36 +759,26 @@ def build_profile() -> tuple[dict[str, str], dict[str, bytes], dict]:
         next((fp["repo"].lower() for fp, meta in featured_meta if meta["full_name"] == p["repo"]), ""), 999))
     assets = visuals.render_all(snapshot)
 
-    def asset_url(name: str, theme: str) -> str:
-        path = f"assets/generated/{name}.{theme}.svg"
-        # Content-hashed URLs defeat GitHub's image proxy cache only when art changes.
-        digest = hashlib.sha256(assets[path]).hexdigest()[:12]
-        return f"./{path}?v={digest}"
-
-    def picture(name: str, alt: str, width: str = "100%") -> str:
-        return (f'<picture><source media="(prefers-color-scheme: dark)" '
-                f'srcset="{asset_url(name, "dark")}" />'
-                f'<img width="{width}" alt="{xml_attr(alt)}" src="{asset_url(name, "light")}" /></picture>')
-
     m = snapshot["metrics"]
-    visual_pulse = picture("pulse", (
+    status_line = picture(assets, "status", status_alt(snapshot))
+    visual_pulse = picture(assets, "pulse", (
         f'{m["merged_prs"]} external PRs merged; {m["open_prs"]} in review; '
         f'{m["merged_projects"]} upstream projects landed; {m["original_stars"]} stars '
         f'on {m["original_repos"]} original repositories; {m["followers"]} followers. '
         f'Snapshot {snapshot["as_of"]}.'))
-    contribution_graph = picture("contributions", (
+    contribution_graph = picture(assets, "contributions", (
         f'{m["contributions"]} public contributions in the last 365 days; '
         f'{m["active_days"]} active days; current streak {m["current_streak"]} days; '
         f'longest streak in this window {m["longest_streak"]} days.'))
     insight_charts = '<p align="center">\n' + "\n".join([
-        picture("upstream", f'Upstream PR outcomes: {m["merged_prs"]} merged, {m["open_prs"]} open, {m["closed_unmerged_prs"]} closed unmerged.', "49%"),
-        picture("languages", "GitHub language bytes across original public repositories; forks and archived repositories excluded. Byte share is not skill proficiency.", "49%"),
+        picture(assets, "upstream", f'Upstream PR outcomes: {m["merged_prs"]} merged, {m["open_prs"]} open, {m["closed_unmerged_prs"]} closed unmerged.', "49%"),
+        picture(assets, "languages", "GitHub language bytes across original public repositories; forks and archived repositories excluded. Byte share is not skill proficiency.", "49%"),
     ]) + "\n</p>"
     cards = []
     for project in snapshot["projects"]:
         name = f'project-{project["slug"]}'
         alt = f'{project["name"]}: {project["stars"]} stars, {project["forks"]} forks, {project["language"] or "mixed language"}, pushed {(project["pushed_at"] or "")[:10]}.'
-        cards.append(f'<a href="{project["url"]}">{picture(name, alt, "49%")}</a>')
+        cards.append(f'<a href="{project["url"]}">{picture(assets, name, alt, "49%")}</a>')
     project_cards = '<p align="center">\n' + "\n".join(cards) + "\n</p>"
 
     # --- everything else I own (so no project is silently missing) ---
@@ -790,11 +805,13 @@ def build_profile() -> tuple[dict[str, str], dict[str, bytes], dict]:
     )
 
     blocks = {
+        "STATUS_LINE": status_line,
         "VISUAL_PULSE": visual_pulse,
         "CONTRIBUTION_GRAPH": contribution_graph,
         "INSIGHT_CHARTS": insight_charts,
         "OSS_DETAILS": oss_details,
-        "PROJECT_CARDS": community_links(api_get) + "\n\n### Project gallery\n\n" + project_cards,
+        "PROJECT_CARDS": project_cards,
+        "COMMUNITY": community_links(api_get),
         "OSS_SUMMARY": summary + milestones(ext_merged),
         "OSS_TABLE": oss_table,
         "RECENT_PRS": recent,

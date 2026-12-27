@@ -1,0 +1,54 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="t d">
+<title id="t">Ranjith Rosan · Python developer</title>
+<desc id="d">Mint and violet signal paths converge around a pair of code brackets.</desc>
+<defs>
+ <radialGradient id="sky" cx="79%" cy="50%" r="65%"><stop stop-color="#dbe8ff"/><stop offset=".46" stop-color="#eff5ff"/><stop offset="1" stop-color="#fbfdff"/></radialGradient>
+ <linearGradient id="flow"><stop stop-color="#4f6ef7" stop-opacity="0"/><stop offset=".38" stop-color="#7c5cf5"/><stop offset=".72" stop-color="#0aa79a"/><stop offset="1" stop-color="#3b82f6"/></linearGradient>
+ <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="13" cy="13" r="1" fill="#6f8fc0" opacity=".34"/></pattern>
+ <clipPath id="frame"><rect width="1200" height="320" rx="24"/></clipPath>
+ <path id="route" pathLength="100" d="M690 160C760 160 741 12 871 76S1038 313 1230 146"/>
+ <g id="ribbon" fill="none">
+ <path d="M690 160C760 160 741 12 871 76S1038 313 1230 146"/>
+ <path d="M690 164C760 165 741 6 871 82S1038 303 1230 149"/>
+ <path d="M690 168C760 170 741 0 871 88S1038 293 1230 152"/>
+ <path d="M690 172C760 175 741 -6 871 94S1038 283 1230 155"/>
+ <path d="M690 176C760 180 741 -12 871 100S1038 273 1230 158"/>
+ <path d="M690 180C760 185 741 -18 871 106S1038 263 1230 161"/>
+ <path d="M690 184C760 190 741 -24 871 112S1038 253 1230 164"/>
+ <path d="M690 188C760 195 741 -30 871 118S1038 243 1230 167"/>
+ <path d="M690 192C760 200 741 -36 871 124S1038 233 1230 170"/>
+ <path d="M690 196C760 205 741 -42 871 130S1038 223 1230 173"/>
+ <path d="M690 200C760 210 741 -48 871 136S1038 213 1230 176"/>
+ <path d="M690 204C760 215 741 -54 871 142S1038 203 1230 179"/>
+ <path d="M690 208C760 220 741 -60 871 148S1038 193 1230 182"/>
+ <path d="M690 212C760 225 741 -66 871 154S1038 183 1230 185"/>
+ <path d="M690 216C760 230 741 -72 871 160S1038 173 1230 188"/>
+ </g>
+</defs>
+<style>
+@media (prefers-reduced-motion:no-preference){
+ .signal{animation:trace 4.8s ease-in-out both}
+ .echo{animation:expand 2.2s ease-out 2;transform-origin:950px 160px}
+}
+@keyframes trace{from{stroke-dashoffset:16}to{stroke-dashoffset:-100}}
+@keyframes expand{from{transform:scale(.8);opacity:.8}to{transform:scale(1.35);opacity:0}}
+</style>
+<g clip-path="url(#frame)">
+ <rect width="1200" height="320" fill="url(#sky)"/>
+ <rect x="690" width="510" height="320" fill="url(#dots)"/>
+ <g stroke="url(#flow)" opacity=".6"><use xlink:href="#ribbon"/><use xlink:href="#ribbon" transform="translate(0 320) scale(1 -1)"/></g>
+ <g fill="none" stroke="#0f8f80" stroke-width="3" stroke-linecap="round" stroke-dasharray="12 108" stroke-dashoffset="16" class="signal" opacity=".85">
+ <use xlink:href="#route"/><use xlink:href="#route" transform="translate(0 320) scale(1 -1)"/>
+ </g>
+ <circle cx="950" cy="160" r="118" fill="#7c5cf5" opacity=".07"/>
+ <circle class="echo" cx="950" cy="160" r="105" stroke="#0f8f80" fill="none" opacity=".18"/>
+ <circle cx="950" cy="160" r="81" fill="#f7fcff" stroke="#0f8f80" stroke-width="2"/>
+ <path d="M923 139l-23 21 23 21M977 139l23 21-23 21" fill="none" stroke="#0b2b4a" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+ <path d="M960 128l-20 64" stroke="#0f9f89" stroke-width="8" stroke-linecap="round"/>
+ <g font-family="DejaVu Sans,sans-serif">
+ <text x="56" y="80" font-family="monospace" font-size="24" letter-spacing="4" fill="#0f766e">PYTHON DEVELOPER</text>
+ <text x="50" y="181" font-size="86" font-weight="bold" letter-spacing="-4" fill="#0b1b33">Ranjith Rosan</text>
+ <text x="55" y="247" font-size="32" fill="#3b5675">Developer tools · Local AI · Open source</text>
+ </g>
+</g>
+</svg>
