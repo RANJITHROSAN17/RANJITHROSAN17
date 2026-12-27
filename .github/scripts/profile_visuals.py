@@ -108,6 +108,54 @@ def header(c: dict, eyebrow: str, title: str, subtitle: str, width: int = 580) -
             + text(24, 83, subtitle, c, 12, "muted"))
 
 
+def status_line(snapshot: dict, theme: str) -> str:
+    """A terminal-styled live status strip for the top of the profile.
+
+    This is the profile's answer to the usual third-party badge row: every
+    counter is one of the metrics defined in docs/AUTOMATION.md, rendered from
+    the same validated snapshot as the charts, so the strip cannot drift away
+    from the data it points at.
+    """
+    c, m = THEMES[theme], snapshot["metrics"]
+    counters = [
+        ("MERGED UPSTREAM", m["merged_prs"], "merged_at is set", "violet"),
+        ("PROJECTS LANDED", m["merged_projects"], "distinct repos", "blue"),
+        ("IN REVIEW", m["open_prs"], "open, not merged", "teal"),
+        ("CONTRIBUTIONS", m["contributions"], "last 365 days", "text"),
+        ("STARS", m["original_stars"], f'{m["original_repos"]} original repos', "amber"),
+    ]
+    description = (
+        f'Live GitHub status at {snapshot["as_of"]}: {m["merged_prs"]} merged upstream pull requests, '
+        f'{m["merged_projects"]} upstream projects with landed work, {m["open_prs"]} open and in review, '
+        f'{number(m["contributions"])} public contributions in the last 365 days, and {m["original_stars"]} stars '
+        f'across {m["original_repos"]} original repositories. Rendered from the repository snapshot.'
+    )
+    style = (
+        '<style>@media (prefers-reduced-motion:no-preference){'
+        '.live{animation:live 2.6s ease-in-out infinite}'
+        '.cursor{animation:cursor 1.1s steps(1,end) infinite}}'
+        '@keyframes live{0%,100%{opacity:1}50%{opacity:.35}}'
+        '@keyframes cursor{0%,49%{opacity:1}50%,100%{opacity:0}}</style>'
+    )
+    body = style
+    body += f'<circle cx="42" cy="26" r="4.5" fill="{c["teal"]}" class="live"/>'
+    body += text(56, 30, "LIVE", c, 10, "teal", 700, mono=True, spacing=2)
+    body += text(97, 30, f'· data as of {snapshot["as_of"]}', c, 10, "muted", mono=True)
+    body += text(42, 66, "ranjith@github", c, 15, "teal", 700, mono=True)
+    body += text(172, 66, ":~$", c, 15, "muted", mono=True)
+    body += text(206, 66, "status --verified", c, 15, "text", mono=True)
+    body += f'<rect x="368" y="53" width="9" height="16" rx="1.5" fill="{c["teal"]}" class="cursor"/>'
+    body += text(42, 92, "merged means merged_at is set · refreshed daily by GitHub Actions",
+                 c, 10, "faint", mono=True)
+    body += line(470, 20, 470, 102, c["border"])
+    for index, (label, value, detail, colour) in enumerate(counters):
+        x = 498 + index * 134
+        body += text(x, 62, number(value), c, 27, colour, 700, mono=True)
+        body += text(x, 80, label, c, 9, "muted", 700, mono=True, spacing=0.6)
+        body += text(x, 97, detail, c, 9, "faint", mono=True)
+    return document(1200, 124, "Ranjith Rosan — live GitHub status", description, body, theme)
+
+
 def pulse(snapshot: dict, theme: str) -> str:
     c, m = THEMES[theme], snapshot["metrics"]
     landed = snapshot.get("merge_months", [])
@@ -403,7 +451,7 @@ def render_all(snapshot: dict) -> dict[str, bytes]:
     validate_calendar(snapshot["contributions"], date.fromisoformat(snapshot["contributions"]["from"]), today)
     assets = {}
     for theme in THEMES:
-        for name, renderer in [("pulse", pulse), ("upstream", upstream),
+        for name, renderer in [("status", status_line), ("pulse", pulse), ("upstream", upstream),
                                ("languages", languages), ("contributions", contribution_calendar)]:
             svg = renderer(snapshot, theme)
             ET.fromstring(svg)

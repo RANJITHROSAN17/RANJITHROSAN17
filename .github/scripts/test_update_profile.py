@@ -6,7 +6,10 @@ CI runs these before every scheduled regeneration, so a broken helper can
 never publish a broken profile.
 """
 
+import re
 import unittest
+from collections import Counter
+from pathlib import Path
 
 import update_profile as up
 
@@ -74,6 +77,18 @@ class TestHelpers(unittest.TestCase):
         ]
         picked = up.select_more_repos(repos, ["featured"], "RANJITHROSAN17")
         self.assertEqual([r["name"] for r in picked], ["newer", "kept"])
+
+
+class TestReadmeContract(unittest.TestCase):
+    def test_dynamic_blocks_match_the_readme(self):
+        """Every declared block appears once, and the README invents none."""
+        readme = (Path(__file__).resolve().parents[2] / "README.md").read_text(encoding="utf-8")
+        markers = re.findall(r"<!-- DYNAMIC:(\w+):(START|END) -->", readme)
+        self.assertEqual(
+            Counter(name for name, _ in markers),
+            Counter({name: 2 for name in up.README_BLOCKS}),
+            "README markers and README_BLOCKS disagree",
+        )
 
 
 if __name__ == "__main__":
