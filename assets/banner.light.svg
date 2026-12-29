@@ -24,22 +24,31 @@
  <path d="M690 212C760 225 741 -66 871 154S1038 183 1230 185"/>
  <path d="M690 216C760 230 741 -72 871 160S1038 173 1230 188"/>
  </g>
+ <linearGradient id="sheen" x1="0" x2="1"><stop stop-color="#0f8f80" stop-opacity="0"/><stop offset=".5" stop-color="#0f8f80" stop-opacity=".14"/><stop offset="1" stop-color="#0f8f80" stop-opacity="0"/></linearGradient>
+ <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop stop-color="#0aa79a" stop-opacity=".14"/><stop offset="1" stop-color="#0aa79a" stop-opacity="0"/></radialGradient>
 </defs>
 <style>
 @media (prefers-reduced-motion:no-preference){
  .signal{animation:trace 4.8s ease-in-out both}
  .echo{animation:expand 2.2s ease-out 2;transform-origin:950px 160px}
+ .sheen{transform-box:view-box;transform-origin:0 0;animation:sheen 9s linear infinite}
+ .ring2{transform-box:fill-box;transform-origin:center;animation:ringPulse 3.6s ease-out infinite}
 }
 @keyframes trace{from{stroke-dashoffset:16}to{stroke-dashoffset:-100}}
 @keyframes expand{from{transform:scale(.8);opacity:.8}to{transform:scale(1.35);opacity:0}}
+@keyframes sheen{from{transform:translateX(-500px)}to{transform:translateX(1200px)}}
+@keyframes ringPulse{0%{transform:scale(.9);opacity:.5}70%{transform:scale(1.18);opacity:0}100%{opacity:0}}
 </style>
 <g clip-path="url(#frame)">
  <rect width="1200" height="320" fill="url(#sky)"/>
  <rect x="690" width="510" height="320" fill="url(#dots)"/>
+ <g class="sheen"><rect x="-500" y="0" width="500" height="320" fill="url(#sheen)"/><rect x="700" y="0" width="500" height="320" fill="url(#sheen)"/></g>
+ <circle cx="950" cy="160" r="170" fill="url(#glow)"/>
  <g stroke="url(#flow)" opacity=".6"><use xlink:href="#ribbon"/><use xlink:href="#ribbon" transform="translate(0 320) scale(1 -1)"/></g>
  <g fill="none" stroke="#0f8f80" stroke-width="3" stroke-linecap="round" stroke-dasharray="12 108" stroke-dashoffset="16" class="signal" opacity=".85">
  <use xlink:href="#route"/><use xlink:href="#route" transform="translate(0 320) scale(1 -1)"/>
  </g>
+ <circle class="ring2" cx="950" cy="160" r="140" stroke="#0f8f80" fill="none" opacity=".18"/>
  <circle cx="950" cy="160" r="118" fill="#7c5cf5" opacity=".07"/>
  <circle class="echo" cx="950" cy="160" r="105" stroke="#0f8f80" fill="none" opacity=".18"/>
  <circle cx="950" cy="160" r="81" fill="#f7fcff" stroke="#0f8f80" stroke-width="2"/>

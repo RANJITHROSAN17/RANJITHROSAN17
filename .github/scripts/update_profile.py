@@ -8,6 +8,9 @@ a machine-readable snapshot, daily metric history and these README sections
 from the live GitHub REST + GraphQL APIs:
 
   * DYNAMIC:STATUS_LINE    - one-line live status strip under the banner
+  * DYNAMIC:ABOUT_CARD     - animated about-me card with live headline metrics
+  * DYNAMIC:SKILL_STACK    - animated live repository language footprint
+  * DYNAMIC:WAVE           - animated gradient section divider
   * DYNAMIC:VISUAL_PULSE   - verified impact counters and monthly merge rhythm
   * DYNAMIC:CONTRIBUTION_GRAPH - real public contribution calendar and streaks
   * DYNAMIC:INSIGHT_CHARTS - upstream outcomes and repository language bytes
@@ -124,9 +127,10 @@ CURATED_REPOS = {c["repo"].lower(): c for c in CURATED}
 # markers: a marker the updater no longer fills would otherwise keep its last
 # content forever, which is how a stale claim survives unnoticed.
 README_BLOCKS = (
-    "STATUS_LINE", "VISUAL_PULSE", "CONTRIBUTION_GRAPH", "INSIGHT_CHARTS",
-    "PROJECT_CARDS", "COMMUNITY", "PROJECTS", "MORE_REPOS", "OSS_SUMMARY",
-    "OSS_TABLE", "OSS_DETAILS", "RECENT_PRS", "UPDATED",
+    "STATUS_LINE", "ABOUT_CARD", "SKILL_STACK", "WAVE", "VISUAL_PULSE",
+    "CONTRIBUTION_GRAPH", "INSIGHT_CHARTS", "PROJECT_CARDS", "COMMUNITY",
+    "PROJECTS", "MORE_REPOS", "OSS_SUMMARY", "OSS_TABLE", "OSS_DETAILS",
+    "RECENT_PRS", "UPDATED",
 )
 
 # Early (2023) one-file dependency bumps etc. They still count in the totals
@@ -564,6 +568,12 @@ def build_profile() -> tuple[dict[str, str], dict[str, bytes], dict]:
     snapshot = {
         "schema_version": 1, "generated_at": now.isoformat(timespec="seconds"),
         "as_of": today.isoformat(), "username": USER, "metrics": metrics,
+        "profile": {
+            "name": user.get("name") or USER,
+            "location": user.get("location") or "",
+            "joined": user.get("created_at", "")[:4],
+            "blog": user.get("blog") or "",
+        },
         "contributions": contributions,
         "languages": {"repositories": len(original_repos), "total_bytes": sum(language_bytes.values()),
                       "items": [{"name": name, "bytes": count} for name, count in
@@ -774,6 +784,18 @@ def build_profile() -> tuple[dict[str, str], dict[str, bytes], dict]:
         picture(assets, "upstream", f'Upstream PR outcomes: {m["merged_prs"]} merged, {m["open_prs"]} open, {m["closed_unmerged_prs"]} closed unmerged.', "49%"),
         picture(assets, "languages", "GitHub language bytes across original public repositories; forks and archived repositories excluded. Byte share is not skill proficiency.", "49%"),
     ]) + "\n</p>"
+
+    profile_name = user.get("name") or USER
+    about_card = picture(assets, "about", (
+        f'About {profile_name}: {m["original_stars"]} stars across '
+        f'{m["original_repos"]} original repositories, {m["merged_prs"]} merged upstream '
+        f'pull requests, {m["contributions"]} public contributions in 365 days, and a '
+        f'current streak of {m["current_streak"]} days. Snapshot {snapshot["as_of"]}.'))
+    skill_stack = picture(assets, "skills", (
+        f'Live repository language footprint across {snapshot["languages"]["repositories"]} '
+        f'original public repositories; refreshed with the same daily snapshot as every '
+        f'other chart here.'))
+    wave_divider = picture(assets, "wave", "Animated gradient section divider")
     cards = []
     for project in snapshot["projects"]:
         name = f'project-{project["slug"]}'
@@ -806,6 +828,9 @@ def build_profile() -> tuple[dict[str, str], dict[str, bytes], dict]:
 
     blocks = {
         "STATUS_LINE": status_line,
+        "ABOUT_CARD": about_card,
+        "SKILL_STACK": skill_stack,
+        "WAVE": wave_divider,
         "VISUAL_PULSE": visual_pulse,
         "CONTRIBUTION_GRAPH": contribution_graph,
         "INSIGHT_CHARTS": insight_charts,

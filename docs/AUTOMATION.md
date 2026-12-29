@@ -35,6 +35,8 @@ All charts have separate light/dark SVGs, descriptive alternative text, visible 
 ## Generated README sections
 
 - `STATUS_LINE` — the live terminal strip directly under the banner.
+- `ABOUT_CARD`, `SKILL_STACK` — the animated about-me card and the live repository language footprint.
+- `WAVE` — the animated gradient section divider.
 - `VISUAL_PULSE`, `CONTRIBUTION_GRAPH`, `INSIGHT_CHARTS` — the self-hosted dashboard.
 - `PROJECT_CARDS` — six linked, live repository cards.
 - `COMMUNITY` — one unclaimed starter issue and the latest stable release per project.
