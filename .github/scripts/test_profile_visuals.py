@@ -89,7 +89,7 @@ class TestVisualData(unittest.TestCase):
 
     def test_all_svgs_parse_have_alt_text_and_no_active_content(self):
         assets = pv.render_all(snapshot_fixture())
-        self.assertEqual(len(assets), 12)
+        self.assertEqual(len(assets), 18)
         for path, content in assets.items():
             root = ET.fromstring(content)
             self.assertTrue(path.endswith((".dark.svg", ".light.svg")))
@@ -98,6 +98,32 @@ class TestVisualData(unittest.TestCase):
             self.assertNotIn(b"<script", content)
             self.assertNotIn(b"foreignObject", content)
             self.assertNotIn(b"<image", content)
+
+    def test_new_visuals_animate_and_use_live_snapshot_values(self):
+        data = snapshot_fixture()
+        data["profile"] = {"name": "Test User", "location": "Chennai, India", "joined": "2021"}
+        for theme in pv.THEMES:
+            card = pv.about_card(data, theme)
+            self.assertIn("prefers-reduced-motion:no-preference", card)
+            self.assertIn("ringPulse", card)
+            self.assertIn("Chennai, India", card)
+            self.assertIn("on GitHub since 2021", card)
+            self.assertIn("7", card)  # live stars from the fixture
+            skills = pv.skill_stack(data, theme)
+            self.assertIn("prefers-reduced-motion: no-preference", skills)
+            self.assertIn("fillBar", skills)
+            self.assertIn("Python", skills)
+            wave = pv.wave(theme)
+            self.assertIn("drift", wave)
+            self.assertIn("<title", wave)
+            # zero metrics must still render without division errors
+            zero = copy.deepcopy(data)
+            for key in zero["metrics"]:
+                zero["metrics"][key] = 0
+            zero["contributions"]["total"] = 0
+            zero["languages"].update(total_bytes=0, items=[])
+            pv.about_card(zero, theme)
+            pv.skill_stack(zero, theme)
 
     def test_status_line_reports_every_headline_metric(self):
         data = snapshot_fixture()
@@ -138,7 +164,7 @@ class TestVisualData(unittest.TestCase):
         data["languages"].update(total_bytes=0, items=[])
         data["upstream_repos"] = []
         data["merge_months"] = []
-        self.assertEqual(len(pv.render_all(data)), 12)
+        self.assertEqual(len(pv.render_all(data)), 18)
 
     def test_history_replaces_same_day_and_never_backfills(self):
         data = snapshot_fixture()

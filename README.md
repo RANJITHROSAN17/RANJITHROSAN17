@@ -15,11 +15,48 @@ maintainer merges it.
 
 Day job: machine learning and computer vision at **Accenture** · before that, a computer-vision intern at **SeeWise.AI**.
 
-**[What I'm building](#building)** · **[Projects](#projects)** · **[Upstream receipts](#open-source)** · **[Live numbers](#stats)** · **[How I work](#method)** · **[LinkedIn](https://www.linkedin.com/in/ranjithrosan17)**
+**[About me](#about)** · **[What I'm building](#building)** · **[Projects](#projects)** · **[Upstream receipts](#open-source)** · **[Live numbers](#stats)** · **[How I work](#method)** · **[LinkedIn](https://www.linkedin.com/in/ranjithrosan17)**
 
 <!-- DYNAMIC:STATUS_LINE:START -->
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/status.dark.svg?v=72030bcd130a" /><img width="100%" alt="Live status at 2026-12-21: 24 merged upstream, 12 upstream projects, 2 in review, 1,538 public contributions in 365 days, 48 stars on 18 original repositories." src="./assets/generated/status.light.svg?v=298604839051" /></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/status.dark.svg?v=f93f935a0d43" /><img width="100%" alt="Live status at 2026-12-29: 24 merged upstream, 12 upstream projects, 4 in review, 2,135 public contributions in 365 days, 50 stars on 18 original repositories." src="./assets/generated/status.light.svg?v=9bbfbeec3fae" /></picture>
 <!-- DYNAMIC:STATUS_LINE:END -->
+
+<a id="about"></a>
+
+## About me
+
+I'm **Ranjith Rosan**, a Python developer in **Chennai, India**. My work sits at the seam between
+applied machine learning and the tooling that makes AI systems safe to run on your own machine:
+detection pipelines for real footage at work, and — in my own projects — scanners that audit
+model tooling without executing it, assistants that reason locally, and editors that treat your
+files as plain text. Where I can, I fix things upstream: the smallest defensible patch, with a test
+where the project has a harness, left on the thread until a maintainer merges it.
+
+Three things I care about in every line of code I write:
+
+- **Verifiable correctness** — a fix should start from a failing case and end with a test that
+  would have caught it.
+- **Tools that respect your machine** — local-first AI, no telemetry, no telemetry-by-another-name.
+- **Claims that stop where the evidence stops** — what a project is *not* is written down right
+  next to what it is.
+
+Everything on this profile is generated from the live GitHub API and refreshed daily, so the
+numbers you see are today's, not a screenshot from months ago. The card below is the live snapshot;
+the chart underneath it is the real language footprint of my public repositories.
+
+<!-- DYNAMIC:ABOUT_CARD:START -->
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/about.dark.svg?v=de36ac2abbc1" /><img width="100%" alt="About Ranjith Rosan: 50 stars across 18 original repositories, 24 merged upstream pull requests, 2135 public contributions in 365 days, and a current streak of 10 days. Snapshot 2026-12-29." src="./assets/generated/about.light.svg?v=c828cd3caf9b" /></picture>
+<!-- DYNAMIC:ABOUT_CARD:END -->
+
+### What I work with, live
+
+<!-- DYNAMIC:SKILL_STACK:START -->
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/skills.dark.svg?v=1a90d0cd8fc5" /><img width="100%" alt="Live repository language footprint across 18 original public repositories; refreshed with the same daily snapshot as every other chart here." src="./assets/generated/skills.light.svg?v=af5eec7008a0" /></picture>
+<!-- DYNAMIC:SKILL_STACK:END -->
+
+<!-- DYNAMIC:WAVE:START -->
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/wave.dark.svg?v=17290be78e01" /><img width="100%" alt="Animated gradient section divider" src="./assets/generated/wave.light.svg?v=47875e2a4c30" /></picture>
+<!-- DYNAMIC:WAVE:END -->
 
 <a id="building"></a>
 
@@ -76,12 +113,12 @@ straight from the repository, not from a screenshot.
 
 <!-- DYNAMIC:PROJECT_CARDS:START -->
 <p align="center">
-<a href="https://github.com/RANJITHROSAN17/Vexar-MCP"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/project-ranjithrosan17-vexar-mcp.dark.svg?v=3950ba2c2170" /><img width="49%" alt="Vexar-MCP: 3 stars, 1 forks, Python, pushed 2026-11-14." src="./assets/generated/project-ranjithrosan17-vexar-mcp.light.svg?v=58faccf8df16" /></picture></a>
-<a href="https://github.com/RANJITHROSAN17/vexar-autofix"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/project-ranjithrosan17-vexar-autofix.dark.svg?v=e81ea4551adc" /><img width="49%" alt="vexar-autofix: 3 stars, 0 forks, Python, pushed 2026-11-02." src="./assets/generated/project-ranjithrosan17-vexar-autofix.light.svg?v=223bc8ec943f" /></picture></a>
-<a href="https://github.com/Quasynvo/Quasnooze"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/project-quasynvo-quasnooze.dark.svg?v=e307c197564b" /><img width="49%" alt="Quasnooze: 12 stars, 6 forks, JavaScript, pushed 2026-12-21." src="./assets/generated/project-quasynvo-quasnooze.light.svg?v=63e681514bb1" /></picture></a>
-<a href="https://github.com/RANJITHROSAN17/Wrytrove"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/project-ranjithrosan17-wrytrove.dark.svg?v=a835915681ee" /><img width="49%" alt="Wrytrove: 3 stars, 2 forks, TypeScript, pushed 2026-12-21." src="./assets/generated/project-ranjithrosan17-wrytrove.light.svg?v=dea056b5c97d" /></picture></a>
-<a href="https://github.com/RANJITHROSAN17/dsa-mastery-plan-2026"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/project-ranjithrosan17-dsa-mastery-plan-2026.dark.svg?v=879cc611f2aa" /><img width="49%" alt="DSA Mastery Plan 2026: 4 stars, 0 forks, JavaScript, pushed 2026-11-13." src="./assets/generated/project-ranjithrosan17-dsa-mastery-plan-2026.light.svg?v=ff34bca4169e" /></picture></a>
-<a href="https://github.com/RANJITHROSAN17/cardiolens-3d-risk"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/project-ranjithrosan17-cardiolens-3d-risk.dark.svg?v=e5a1a74a9957" /><img width="49%" alt="CardioLens 3D: 3 stars, 0 forks, JavaScript, pushed 2026-12-07." src="./assets/generated/project-ranjithrosan17-cardiolens-3d-risk.light.svg?v=58c01c983f98" /></picture></a>
+<a href="https://github.com/RANJITHROSAN17/Vexar-MCP"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/project-ranjithrosan17-vexar-mcp.dark.svg?v=69279ab292a2" /><img width="49%" alt="Vexar-MCP: 3 stars, 1 forks, Python, pushed 2026-12-26." src="./assets/generated/project-ranjithrosan17-vexar-mcp.light.svg?v=18bc1d53bd36" /></picture></a>
+<a href="https://github.com/RANJITHROSAN17/vexar-autofix"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/project-ranjithrosan17-vexar-autofix.dark.svg?v=cdddeda8b9e7" /><img width="49%" alt="vexar-autofix: 3 stars, 0 forks, Python, pushed 2026-11-02." src="./assets/generated/project-ranjithrosan17-vexar-autofix.light.svg?v=a45c451b4fc9" /></picture></a>
+<a href="https://github.com/Quasynvo/Quasnooze"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/project-quasynvo-quasnooze.dark.svg?v=23bdf0078c22" /><img width="49%" alt="Quasnooze: 12 stars, 20 forks, JavaScript, pushed 2026-12-29." src="./assets/generated/project-quasynvo-quasnooze.light.svg?v=94f580e97026" /></picture></a>
+<a href="https://github.com/RANJITHROSAN17/Wrytrove"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/project-ranjithrosan17-wrytrove.dark.svg?v=0dc5568545e1" /><img width="49%" alt="Wrytrove: 3 stars, 6 forks, TypeScript, pushed 2026-12-28." src="./assets/generated/project-ranjithrosan17-wrytrove.light.svg?v=1e38cae8ad96" /></picture></a>
+<a href="https://github.com/RANJITHROSAN17/dsa-mastery-plan-2026"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/project-ranjithrosan17-dsa-mastery-plan-2026.dark.svg?v=2da528ce4ef9" /><img width="49%" alt="DSA Mastery Plan 2026: 4 stars, 0 forks, JavaScript, pushed 2026-11-13." src="./assets/generated/project-ranjithrosan17-dsa-mastery-plan-2026.light.svg?v=930ce4d1e6d6" /></picture></a>
+<a href="https://github.com/RANJITHROSAN17/cardiolens-3d-risk"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/project-ranjithrosan17-cardiolens-3d-risk.dark.svg?v=3ed33e98fe7d" /><img width="49%" alt="CardioLens 3D: 3 stars, 0 forks, JavaScript, pushed 2026-12-28." src="./assets/generated/project-ranjithrosan17-cardiolens-3d-risk.light.svg?v=e16aebfd89dd" /></picture></a>
 </p>
 <!-- DYNAMIC:PROJECT_CARDS:END -->
 
@@ -94,17 +131,17 @@ scope travels with the project: what it does, what it does not claim, and how re
 <!-- DYNAMIC:PROJECTS:START -->
 | Project | What it is | Stack | ★ | Language | Last push |
 |---|---|---|---:|---|---|
-| **[Vexar-MCP](https://github.com/RANJITHROSAN17/Vexar-MCP)** · [live demo](https://ranjithrosan17.github.io/Vexar-MCP/) | Security, schema and token-cost scanner for MCP servers — static analysis that never runs your code, CI policy gates, SARIF output, and an explicit 'n/a' when a scan could not read a file | Python · MCP · SARIF · GitHub Actions | 3 | Python | 2026-11-14 |
+| **[Vexar-MCP](https://github.com/RANJITHROSAN17/Vexar-MCP)** · [live demo](https://ranjithrosan17.github.io/Vexar-MCP/) | Security, schema and token-cost scanner for MCP servers — static analysis that never runs your code, CI policy gates, SARIF output, and an explicit 'n/a' when a scan could not read a file | Python · MCP · SARIF · GitHub Actions | 3 | Python | 2026-12-26 |
 | **[vexar-autofix](https://github.com/RANJITHROSAN17/vexar-autofix)** · [live demo](https://ranjithrosan17.github.io/vexar-autofix/) | An MCP security agent that has to prove its own patches: the finding must drop, nothing else may break, the target's pytest suite must still pass (Nebius x NVIDIA hackathon build) | Python · NVIDIA Nemotron · Nebius Token Factory · MCP | 3 | Python | 2026-11-02 |
-| **[Quasnooze](https://github.com/Quasynvo/Quasnooze)** · [live demo](https://quasynvo.github.io/Quasnooze/demo/) | A private, local-first personal AI assistant for Telegram, Discord, Slack, WhatsApp and the phone browser — permission-gated tools, reminders and token streaming | Node.js · Ollama · MCP · PWA · no mandatory runtime deps | 12 | JavaScript | 2026-12-21 |
-| **[Wrytrove](https://github.com/RANJITHROSAN17/Wrytrove)** · [live demo](https://ranjithrosan17.github.io/Wrytrove/) | A calm, open-source Windows text and code editor with optional local AI suggestions; unsigned early preview | TypeScript · Rust · local AI | 3 | TypeScript | 2026-12-21 |
+| **[Quasnooze](https://github.com/Quasynvo/Quasnooze)** · [live demo](https://quasynvo.github.io/Quasnooze/demo/) | A private, local-first personal AI assistant for Telegram, Discord, Slack, WhatsApp and the phone browser — permission-gated tools, reminders and token streaming | Node.js · Ollama · MCP · PWA · no mandatory runtime deps | 12 | JavaScript | 2026-12-29 |
+| **[Wrytrove](https://github.com/RANJITHROSAN17/Wrytrove)** · [live demo](https://ranjithrosan17.github.io/Wrytrove/) | A calm, open-source Windows text and code editor with optional local AI suggestions; unsigned early preview | TypeScript · Rust · local AI | 3 | TypeScript | 2026-12-28 |
 | **[DSA Mastery Plan 2026](https://github.com/RANJITHROSAN17/dsa-mastery-plan-2026)** · [live demo](https://ranjithrosan17.github.io/dsa-mastery-plan-2026/) | Pattern-first DSA roadmap — verified free LeetCode problems, pattern playbooks and a browser-only progress tracker | vanilla JS · GitHub Pages | 4 | JavaScript | 2026-11-13 |
-| **[CardioLens 3D](https://github.com/RANJITHROSAN17/cardiolens-3d-risk)** · [live demo](https://ranjithrosan17.github.io/cardiolens-3d-risk/) | Research-only coronary-artery visualisation — interactive three.js schematic + scikit-learn baseline served from FastAPI, with a model card and documented limits (not for clinical use) | React · three.js · FastAPI · scikit-learn | 3 | JavaScript | 2026-12-07 |
-| **[PixelProof](https://github.com/RANJITHROSAN17/PixelProof)** · [live demo](https://ranjithrosan17.github.io/PixelProof/) | A pull-request reviewer that installs, tests and screenshots the change, measures the pixel difference, then posts a review citing that evidence (Nebius AI Builder Hackathon build) | Python · NVIDIA Nemotron VL · Nebius Token Factory · GitHub Actions | 0 | Python | 2026-12-21 |
-| **[ClinicLoop](https://github.com/RANJITHROSAN17/ClinicLoop)** · [live demo](https://ranjithrosan17.github.io/ClinicLoop/) | Voice scheduling and SMS waitlist recovery for small clinics — a cancelled slot is offered by text to the next eligible caller; demonstration on a fictional timetable (Twilio Voice AI Hackathon build) | TypeScript · Twilio ConversationRelay · Gemini · SQLite | 1 | TypeScript | 2026-12-12 |
+| **[CardioLens 3D](https://github.com/RANJITHROSAN17/cardiolens-3d-risk)** · [live demo](https://ranjithrosan17.github.io/cardiolens-3d-risk/) | Research-only coronary-artery visualisation — interactive three.js schematic + scikit-learn baseline served from FastAPI, with a model card and documented limits (not for clinical use) | React · three.js · FastAPI · scikit-learn | 3 | JavaScript | 2026-12-28 |
+| **[PixelProof](https://github.com/RANJITHROSAN17/PixelProof)** · [live demo](https://ranjithrosan17.github.io/PixelProof/) | A pull-request reviewer that installs, tests and screenshots the change, measures the pixel difference, then posts a review citing that evidence (Nebius AI Builder Hackathon build) | Python · NVIDIA Nemotron VL · Nebius Token Factory · GitHub Actions | 1 | Python | 2026-12-22 |
+| **[ClinicLoop](https://github.com/RANJITHROSAN17/ClinicLoop)** · [live demo](https://ranjithrosan17.github.io/ClinicLoop/) | Voice scheduling and SMS waitlist recovery for small clinics — a cancelled slot is offered by text to the next eligible caller; demonstration on a fictional timetable (Twilio Voice AI Hackathon build) | TypeScript · Twilio ConversationRelay · Gemini · SQLite | 1 | TypeScript | 2026-12-24 |
 | **[FleetMedic](https://github.com/RANJITHROSAN17/FleetMedic)** · [live demo](https://ranjithrosan17.github.io/FleetMedic/simulation.html) | Incident response for managed service providers — a model diagnoses, a deterministic control plane decides what is allowed and who approves; recovery is simulated (AWS MSP AI Hackathon build) | Python · Amazon Bedrock | 0 | Python | 2026-12-10 |
 | **[AYASKANT / PARAKH](https://github.com/RANJITHROSAN17/ayaskant-kalpa-2026)** · [live demo](https://ranjithrosan17.github.io/ayaskant-kalpa-2026/) | Integrity monitoring between GNSS and magnetic-anomaly navigation — when the two disagree it names the channel it distrusts; synthetic and exploratory results, not flight-validated | Python | 1 | Python | 2026-12-20 |
-| **[Grounding DINO Auto-Labelling](https://github.com/RANJITHROSAN17/GroundingDino)** | Zero-shot labelling for object-detection datasets — describe classes in English, review detections, export Pascal VOC | PyTorch · Grounding DINO · supervision | 5 | Python | 2026-11-01 |
+| **[Grounding DINO Auto-Labelling](https://github.com/RANJITHROSAN17/GroundingDino)** | Zero-shot labelling for object-detection datasets — describe classes in English, review detections, export Pascal VOC | PyTorch · Grounding DINO · supervision | 6 | Jupyter Notebook | 2026-12-25 |
 | **[YOLOv3 Custom Training](https://github.com/RANJITHROSAN17/yolov3)** | Step-by-step guide + notebook for training YOLOv3 on your own dataset with Darknet in Google Colab | Darknet · YOLOv3 · Colab | 6 | Jupyter Notebook | 2026-11-02 |
 <!-- DYNAMIC:PROJECTS:END -->
 
@@ -125,9 +162,9 @@ section counts only PRs with a real `merged_at`, links every one of them, and ke
 labelled **in review** instead of rounding it up. Every counter below is a GitHub search you can open.
 
 <!-- DYNAMIC:OSS_SUMMARY:START -->
-> **95 pull requests to 52 external projects** · [**24 merged upstream**](https://github.com/search?q=type%3Apr%20author%3ARANJITHROSAN17%20is%3Amerged%20-user%3ARANJITHROSAN17%20-org%3AQuasynvo%20-org%3Apinchfoundry&type=pullrequests) · [**2 in review**](https://github.com/search?q=type%3Apr%20author%3ARANJITHROSAN17%20is%3Aopen%20-user%3ARANJITHROSAN17%20-org%3AQuasynvo%20-org%3Apinchfoundry&type=pullrequests)
+> **98 pull requests to 53 external projects** · [**24 merged upstream**](https://github.com/search?q=type%3Apr%20author%3ARANJITHROSAN17%20is%3Amerged%20-user%3ARANJITHROSAN17%20-org%3AQuasynvo%20-org%3Apinchfoundry&type=pullrequests) · [**4 in review**](https://github.com/search?q=type%3Apr%20author%3ARANJITHROSAN17%20is%3Aopen%20-user%3ARANJITHROSAN17%20-org%3AQuasynvo%20-org%3Apinchfoundry&type=pullrequests)
 >
-> <sub>Counted on 21 Dec 2026; the linked numbers open the live GitHub search behind them. 🟣 merged upstream &nbsp;·&nbsp; 🟢 open and in review, not counted as landed.</sub>
+> <sub>Counted on 29 Dec 2026; the linked numbers open the live GitHub search behind them. 🟣 merged upstream &nbsp;·&nbsp; 🟢 open and in review, not counted as landed.</sub>
 
 ### Recent upstream milestones
 
@@ -140,10 +177,10 @@ labelled **in review** instead of rounding it up. Every counter below is a GitHu
 | Project | What my PRs touch | 🟣 Merged | 🟢 In review | Latest |
 |---|---|---:|---:|---|
 | <img src="https://github.com/CrossGL.png?size=40" width="18" height="18" alt="CrossGL logo" /> **CrossGL**<br /><sub>[CrossGL/crosstl](https://github.com/CrossGL/crosstl) · ★2.6k</sub> | Shader transpiler (GLSL/HLSL/Metal/SPIR-V/Slang/WGSL) — backend lowering, resource binding & provenance, conformance harness | 10 | · | 🟣&nbsp;[#3050](https://github.com/CrossGL/crosstl/pull/3050) |
-| <img src="https://github.com/kubeflow.png?size=40" width="18" height="18" alt="kubeflow logo" /> **Kubeflow**<br /><sub>[kubeflow/mcp-server](https://github.com/kubeflow/mcp-server) · ★69</sub> | MCP server for Kubeflow Trainer — training-lifecycle fix (wait_for_training), E2E CI cache isolation | 2 | · | 🟣&nbsp;[#440](https://github.com/kubeflow/mcp-server/pull/440) |
+| <img src="https://github.com/kubeflow.png?size=40" width="18" height="18" alt="kubeflow logo" /> **Kubeflow**<br /><sub>[kubeflow/mcp-server](https://github.com/kubeflow/mcp-server) · ★73</sub> | MCP server for Kubeflow Trainer — training-lifecycle fix (wait_for_training), E2E CI cache isolation | 2 | · | 🟣&nbsp;[#440](https://github.com/kubeflow/mcp-server/pull/440) |
 | <img src="https://github.com/ultralytics.png?size=40" width="18" height="18" alt="ultralytics logo" /> **Ultralytics**<br /><sub>[ultralytics/yolov3](https://github.com/ultralytics/yolov3) · ★11k</sub> | YOLOv3 object detection — requirements fix | 1 | · | 🟣&nbsp;[#2333](https://github.com/ultralytics/yolov3/pull/2333) |
 | <img src="https://github.com/aws-samples.png?size=40" width="18" height="18" alt="aws-samples logo" /> **Amazon Web Services**<br /><sub>[aws-samples/step-functions-workflows-collection](https://github.com/aws-samples/step-functions-workflows-collection) · ★281</sub> | AWS Step Functions workflow collection — template update | 1 | · | 🟣&nbsp;[#283](https://github.com/aws-samples/step-functions-workflows-collection/pull/283) |
-| <img src="https://github.com/prakhar1605.png?size=40" width="18" height="18" alt="prakhar1605 logo" /> **Opencollab MCP**<br /><sub>[prakhar1605/Opencollab-mcp](https://github.com/prakhar1605/Opencollab-mcp) · ★47</sub> | Contribution-matchmaking MCP — shared GitHub paginator, closing-PR vs. plain-mention detection | 2 | · | 🟣&nbsp;[#216](https://github.com/prakhar1605/Opencollab-mcp/pull/216) |
+| <img src="https://github.com/prakhar1605.png?size=40" width="18" height="18" alt="prakhar1605 logo" /> **Opencollab MCP**<br /><sub>[prakhar1605/Opencollab-mcp](https://github.com/prakhar1605/Opencollab-mcp) · ★49</sub> | Contribution-matchmaking MCP — shared GitHub paginator, closing-PR vs. plain-mention detection | 2 | · | 🟣&nbsp;[#216](https://github.com/prakhar1605/Opencollab-mcp/pull/216) |
 | <img src="https://github.com/golang-cafe.png?size=40" width="18" height="18" alt="golang-cafe logo" /> **Golang Cafe**<br /><sub>[golang-cafe/job-board](https://github.com/golang-cafe/job-board) · ★228</sub> | Go job board — golangci-lint workflow updates | 2 | · | 🟣&nbsp;[#121](https://github.com/golang-cafe/job-board/pull/121) |
 
 <sub>Plus 6 earlier merged PRs in smaller projects — [see every upstream-merged PR](https://github.com/search?q=type%3Apr%20author%3ARANJITHROSAN17%20is%3Amerged%20-user%3ARANJITHROSAN17%20-org%3AQuasynvo%20-org%3Apinchfoundry&type=pullrequests).</sub>
@@ -196,6 +233,8 @@ labelled **in review** instead of rounding it up. Every counter below is a GitHu
 <summary><strong>Latest merged and in-review pull requests</strong></summary>
 
 <!-- DYNAMIC:RECENT_PRS:START -->
+- 🟢 In review · 2026-12-28 · [gh-164579: Declare perf trampoline markers as arrays, not pointers](https://github.com/python/cpython/pull/164588) in [python/cpython](https://github.com/python/cpython)
+- 🟢 In review · 2026-12-25 · [gh-164572: Handle IDLE subprocess restart timeout](https://github.com/python/cpython/pull/164590) in [python/cpython](https://github.com/python/cpython)
 - 🟢 In review · 2026-12-07 · [feat(augmentation): add extraction language hint for fact extraction](https://github.com/MemoriLabs/Memori/pull/666) in [MemoriLabs/Memori](https://github.com/MemoriLabs/Memori)
 - 🟢 In review · 2026-12-07 · [feat(search): optional exponential recency decay for recall ranking](https://github.com/MemoriLabs/Memori/pull/665) in [MemoriLabs/Memori](https://github.com/MemoriLabs/Memori)
 - 🟣 Merged · 2026-11-23 · [fix(ci): harden E2E dependency cache isolation](https://github.com/kubeflow/mcp-server/pull/440) in [kubeflow/mcp-server](https://github.com/kubeflow/mcp-server)
@@ -206,8 +245,6 @@ labelled **in review** instead of rounding it up. Every counter below is a GitHu
 - 🟣 Merged · 2026-10-21 · [fix(client): add shared github_get_all paginator and paginate issue timelines](https://github.com/prakhar1605/Opencollab-mcp/pull/216) in [prakhar1605/Opencollab-mcp](https://github.com/prakhar1605/Opencollab-mcp)
 - 🟣 Merged · 2026-10-20 · [fix(issues): distinguish closing PRs from plain mentions in check_issue_availability](https://github.com/prakhar1605/Opencollab-mcp/pull/215) in [prakhar1605/Opencollab-mcp](https://github.com/prakhar1605/Opencollab-mcp)
 - 🟣 Merged · 2025-06-06 · [Update requirements.txt](https://github.com/ultralytics/yolov3/pull/2333) in [ultralytics/yolov3](https://github.com/ultralytics/yolov3)
-- 🟣 Merged · 2023-09-05 · [update on icpp.toml](https://github.com/icppWorld/icpp-pro/pull/10) in [icppWorld/icpp-pro](https://github.com/icppWorld/icpp-pro)
-- 🟣 Merged · 2023-09-04 · [Update template.yaml](https://github.com/aws-samples/step-functions-workflows-collection/pull/283) in [aws-samples/step-functions-workflows-collection](https://github.com/aws-samples/step-functions-workflows-collection)
 <!-- DYNAMIC:RECENT_PRS:END -->
 
 </details>
@@ -221,17 +258,17 @@ labelled **in review** instead of rounding it up. Every counter below is a GitHu
 [![Profile refresh workflow](https://github.com/RANJITHROSAN17/RANJITHROSAN17/actions/workflows/update-profile.yml/badge.svg?branch=main)](https://github.com/RANJITHROSAN17/RANJITHROSAN17/actions/workflows/update-profile.yml) · [How these charts are generated](./docs/AUTOMATION.md) · [The data behind them](./data/profile-snapshot.json)
 
 <!-- DYNAMIC:VISUAL_PULSE:START -->
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/pulse.dark.svg?v=b3fc7aef2b9d" /><img width="100%" alt="24 external PRs merged; 2 in review; 12 upstream projects landed; 48 stars on 18 original repositories; 11 followers. Snapshot 2026-12-21." src="./assets/generated/pulse.light.svg?v=0bcee3bda2a7" /></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/pulse.dark.svg?v=47e8f1b50844" /><img width="100%" alt="24 external PRs merged; 4 in review; 12 upstream projects landed; 50 stars on 18 original repositories; 11 followers. Snapshot 2026-12-29." src="./assets/generated/pulse.light.svg?v=8e005251311f" /></picture>
 <!-- DYNAMIC:VISUAL_PULSE:END -->
 
 <!-- DYNAMIC:CONTRIBUTION_GRAPH:START -->
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/contributions.dark.svg?v=35cc20d5cf55" /><img width="100%" alt="1538 public contributions in the last 365 days; 58 active days; current streak 2 days; longest streak in this window 27 days." src="./assets/generated/contributions.light.svg?v=d05465d87e70" /></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/contributions.dark.svg?v=dcae12d4ca21" /><img width="100%" alt="2135 public contributions in the last 365 days; 66 active days; current streak 10 days; longest streak in this window 27 days." src="./assets/generated/contributions.light.svg?v=940d8464572a" /></picture>
 <!-- DYNAMIC:CONTRIBUTION_GRAPH:END -->
 
 <!-- DYNAMIC:INSIGHT_CHARTS:START -->
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/upstream.dark.svg?v=8186c7fbb5eb" /><img width="49%" alt="Upstream PR outcomes: 24 merged, 2 open, 69 closed unmerged." src="./assets/generated/upstream.light.svg?v=414134ff9e46" /></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/languages.dark.svg?v=a5043c6e0928" /><img width="49%" alt="GitHub language bytes across original public repositories; forks and archived repositories excluded. Byte share is not skill proficiency." src="./assets/generated/languages.light.svg?v=8715adef5316" /></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/upstream.dark.svg?v=9759d401d6f2" /><img width="49%" alt="Upstream PR outcomes: 24 merged, 4 open, 70 closed unmerged." src="./assets/generated/upstream.light.svg?v=a2d678f8697e" /></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/languages.dark.svg?v=0762870d81e9" /><img width="49%" alt="GitHub language bytes across original public repositories; forks and archived repositories excluded. Byte share is not skill proficiency." src="./assets/generated/languages.light.svg?v=e7826dee42c0" /></picture>
 </p>
 <!-- DYNAMIC:INSIGHT_CHARTS:END -->
 
@@ -276,9 +313,9 @@ command written down:
 <!-- DYNAMIC:COMMUNITY:START -->
 | Project | First issue | Stable release | Community |
 |---|---|---|---|
-| Vexar-MCP | [#88 Test mixed configuration lists](https://github.com/RANJITHROSAN17/Vexar-MCP/issues/88) | [Releases](https://github.com/RANJITHROSAN17/Vexar-MCP/releases) | [Merged PRs](https://github.com/RANJITHROSAN17/Vexar-MCP/pulls?q=is%3Apr+is%3Amerged+sort%3Aupdated-desc) |
-| Quasnooze | [Browse issues](https://github.com/Quasynvo/Quasnooze/issues) | [Releases](https://github.com/Quasynvo/Quasnooze/releases) | [Merged PRs](https://github.com/Quasynvo/Quasnooze/pulls?q=is%3Apr+is%3Amerged+sort%3Aupdated-desc) |
-| Wrytrove | [#154 Handle missing tabs in Close Others](https://github.com/RANJITHROSAN17/Wrytrove/issues/154) | [Releases](https://github.com/RANJITHROSAN17/Wrytrove/releases) | [Merged PRs](https://github.com/RANJITHROSAN17/Wrytrove/pulls?q=is%3Apr+is%3Amerged+sort%3Aupdated-desc) |
+| Vexar-MCP | [#88 test config : document mixed-type ignore lists before changi](https://github.com/RANJITHROSAN17/Vexar-MCP/issues/88) | [v0.3.0 · 2026-11-01](https://github.com/RANJITHROSAN17/Vexar-MCP/releases/latest) | [Merged PRs](https://github.com/RANJITHROSAN17/Vexar-MCP/pulls?q=is%3Apr+is%3Amerged+sort%3Aupdated-desc) |
+| Quasnooze | [#440 feat desktop : high-contrast Signal Ribbon palette following](https://github.com/Quasynvo/Quasnooze/issues/440) | [v1.0.0 · 2026-12-28](https://github.com/Quasynvo/Quasnooze/releases/latest) | [Merged PRs](https://github.com/Quasynvo/Quasnooze/pulls?q=is%3Apr+is%3Amerged+sort%3Aupdated-desc) |
+| Wrytrove | [#162 feat i18n : complete the command. catalog so the 13 shortcut](https://github.com/RANJITHROSAN17/Wrytrove/issues/162) | [Releases](https://github.com/RANJITHROSAN17/Wrytrove/releases) | [Merged PRs](https://github.com/RANJITHROSAN17/Wrytrove/pulls?q=is%3Apr+is%3Amerged+sort%3Aupdated-desc) |
 <!-- DYNAMIC:COMMUNITY:END -->
 
 - **[Three starter tasks in TypeScript, JavaScript and Python](./docs/FIRST_CONTRIBUTIONS.md)** — read the
@@ -325,7 +362,7 @@ ping me there with the link.
 <a id="last-refresh"></a>
 
 <!-- DYNAMIC:UPDATED:START -->
-<sub>Scheduled to refresh **daily at 00:17 UTC** by [GitHub Actions](https://github.com/RANJITHROSAN17/RANJITHROSAN17/actions/workflows/update-profile.yml). Last successful data snapshot: **21 Dec 2026, 18:15 UTC**. On GitHub since 2021 · 22 public repositories (including forks and this profile). Charts use GitHub REST + GraphQL; no third-party chart service.</sub>
+<sub>Scheduled to refresh **daily at 00:17 UTC** by [GitHub Actions](https://github.com/RANJITHROSAN17/RANJITHROSAN17/actions/workflows/update-profile.yml). Last successful data snapshot: **29 Dec 2026, 16:01 UTC**. On GitHub since 2021 · 23 public repositories (including forks and this profile). Charts use GitHub REST + GraphQL; no third-party chart service.</sub>
 <!-- DYNAMIC:UPDATED:END -->
 
 [![Back to top](./assets/footer.svg)](#profile-top)

@@ -133,11 +133,22 @@ def status_line(snapshot: dict, theme: str) -> str:
     style = (
         '<style>@media (prefers-reduced-motion:no-preference){'
         '.live{animation:live 2.6s ease-in-out infinite}'
-        '.cursor{animation:cursor 1.1s steps(1,end) infinite}}'
+        '.cursor{animation:cursor 1.1s steps(1,end) infinite}'
+        '.fade{animation:fadeUp .6s ease-out backwards}'
+        '.sheen{transform-box:view-box;transform-origin:0 0;animation:sheen 8s linear infinite}}'
         '@keyframes live{0%,100%{opacity:1}50%{opacity:.35}}'
-        '@keyframes cursor{0%,49%{opacity:1}50%,100%{opacity:0}}</style>'
+        '@keyframes cursor{0%,49%{opacity:1}50%,100%{opacity:0}}'
+        '@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}'
+        '@keyframes sheen{from{transform:translateX(-420px)}to{transform:translateX(840px)}}</style>'
     )
     body = style
+    body += ('<defs><linearGradient id="slineSheen" x1="0" x2="1">'
+             f'<stop stop-color="{c["teal"]}" stop-opacity="0"/>'
+             f'<stop offset=".5" stop-color="{c["teal"]}" stop-opacity=".5"/>'
+             f'<stop offset="1" stop-color="{c["teal"]}" stop-opacity="0"/>'
+             '</linearGradient></defs>')
+    body += ('<g class="sheen"><rect x="-420" y="0" width="420" height="2.5" fill="url(#slineSheen)"/>'
+             '<rect x="420" y="0" width="420" height="2.5" fill="url(#slineSheen)"/></g>')
     body += f'<circle cx="42" cy="26" r="4.5" fill="{c["teal"]}" class="live"/>'
     body += text(56, 30, "LIVE", c, 10, "teal", 700, mono=True, spacing=2)
     body += text(97, 30, f'· data as of {snapshot["as_of"]}', c, 10, "muted", mono=True)
@@ -150,9 +161,16 @@ def status_line(snapshot: dict, theme: str) -> str:
     body += line(470, 20, 470, 102, c["border"])
     for index, (label, value, detail, colour) in enumerate(counters):
         x = 498 + index * 134
-        body += text(x, 62, number(value), c, 27, colour, 700, mono=True)
-        body += text(x, 80, label, c, 9, "muted", 700, mono=True, spacing=0.6)
-        body += text(x, 97, detail, c, 9, "faint", mono=True)
+        delay = index * 90
+        body += (f'<text x="{x}" y="62" fill="{c[colour]}" font-size="27" '
+                 f'font-family="{MONO}" font-weight="700" text-anchor="start" '
+                 f'class="fade" style="animation-delay:{delay}ms">{xml(number(value))}</text>')
+        body += (f'<text x="{x}" y="80" fill="{c["muted"]}" font-size="9" '
+                 f'font-family="{MONO}" font-weight="700" text-anchor="start" letter-spacing="0.6" '
+                 f'class="fade" style="animation-delay:{delay + 40}ms">{xml(label)}</text>')
+        body += (f'<text x="{x}" y="97" fill="{c["faint"]}" font-size="9" '
+                 f'font-family="{MONO}" text-anchor="start" '
+                 f'class="fade" style="animation-delay:{delay + 80}ms">{xml(detail)}</text>')
     return document(1200, 124, "Ranjith Rosan — live GitHub status", description, body, theme)
 
 
@@ -291,8 +309,13 @@ def contribution_calendar(snapshot: dict, theme: str) -> str:
     body += """<style>
 @media (prefers-reduced-motion: no-preference) {
   .active { animation: ripple 640ms ease-out 1; transform-box: fill-box; transform-origin: center; }
+  .ringP { transform-box: fill-box; transform-origin: center; animation: ringPulse 3s ease-out infinite; }
+  .ringP2 { transform-box: fill-box; transform-origin: center; animation: ringPulse 3s ease-out 1s infinite; }
+  .fade { animation: fadeUp .6s ease-out backwards; }
 }
 @keyframes ripple { 50% { transform: scale(1.22); } }
+@keyframes ringPulse { 0% { transform: scale(.85); opacity: .45; } 70% { transform: scale(1.3); opacity: 0; } 100% { opacity: 0; } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 </style>"""
     month_seen = set()
     for day in data["days"]:
@@ -313,6 +336,13 @@ def contribution_calendar(snapshot: dict, theme: str) -> str:
         motion = f' class="active" style="animation-delay:{col * 65}ms"' if day["count"] else ""
         body += (f'<g{motion}><title>{xml(day["date"])}: {day["count"]} contributions</title>'
                  + rect(x, y, 13, 13, c["heat"][level], 2.5) + '</g>')
+    last_active = next((day for day in reversed(data["days"]) if day["count"] > 0), None)
+    if last_active:
+        d = date.fromisoformat(last_active["date"])
+        index = (d - first).days + offset
+        x, y = 64 + (index // 7) * 17 + 6.5, 114 + (index % 7) * 17 + 6.5
+        body += f'<circle cx="{x}" cy="{y}" r="11" fill="none" stroke="{c["teal"]}" stroke-width="2" opacity=".35" class="ringP"/>'
+        body += f'<circle cx="{x}" cy="{y}" r="18" fill="none" stroke="{c["teal"]}" stroke-width="2" opacity=".15" class="ringP2"/>'
     body += text(64, 254, "Less", c, 10, "muted")
     for i, color in enumerate(c["heat"]):
         body += rect(97 + i * 17, 244, 12, 12, color, 2)
@@ -320,13 +350,14 @@ def contribution_calendar(snapshot: dict, theme: str) -> str:
     body += text(245, 254, "Intensity uses GitHub's contribution quartiles.", c, 10, "faint")
     body += text(32, 280, "Commits, pull requests, issues and reviews · private activity is not included with the Actions token.", c, 10, "faint")
     body += f'<line x1="974" y1="105" x2="974" y2="258" stroke="{c["border"]}"/>'
-    body += text(1000, 132, number(data["total"]), c, 34, weight=750)
-    body += text(1000, 153, "public contributions", c, 11, "muted")
-    body += text(1000, 188, str(m["active_days"]), c, 23, weight=700)
-    body += text(1000, 207, "active days", c, 11, "muted")
-    body += text(1000, 240, str(m["current_streak"]), c, 23, weight=700)
-    body += text(1000, 259, "current streak · days", c, 11, "muted")
-    body += text(1000, 280, f'Longest: {m["longest_streak"]} days', c, 10, "faint")
+    body += f'<text x="1000" y="132" fill="{c["text"]}" font-size="34" font-family="{FONT}" font-weight="750" text-anchor="start" class="fade" style="animation-delay:60ms">{xml(number(data["total"]))}</text>'
+    body += f'<text x="1000" y="153" fill="{c["muted"]}" font-size="11" font-family="{FONT}" text-anchor="start" class="fade" style="animation-delay:90ms">{xml("public contributions")}</text>'
+    body += f'<text x="1000" y="188" fill="{c["text"]}" font-size="23" font-family="{FONT}" font-weight="700" text-anchor="start" class="fade" style="animation-delay:120ms">{xml(str(m["active_days"]))}</text>'
+    body += f'<text x="1000" y="207" fill="{c["muted"]}" font-size="11" font-family="{FONT}" text-anchor="start" class="fade" style="animation-delay:150ms">{xml("active days")}</text>'
+    body += f'<text x="1000" y="240" fill="{c["text"]}" font-size="23" font-family="{FONT}" font-weight="700" text-anchor="start" class="fade" style="animation-delay:180ms">{xml(str(m["current_streak"]))}</text>'
+    body += f'<text x="1000" y="259" fill="{c["muted"]}" font-size="11" font-family="{FONT}" text-anchor="start" class="fade" style="animation-delay:210ms">{xml("current streak · days")}</text>'
+    longest_txt = f'Longest: {m["longest_streak"]} days'
+    body += f'<text x="1000" y="280" fill="{c["faint"]}" font-size="10" font-family="{FONT}" text-anchor="start" class="fade" style="animation-delay:240ms">{xml(longest_txt)}</text>'
     desc = (f'{data["total"]} public GitHub contributions over {len(data["days"])} days, '
             f'{m["active_days"]} active days, current streak {m["current_streak"]} days, '
             f'longest streak {m["longest_streak"]} days. A current streak may end yesterday if today has no activity yet.')
@@ -336,7 +367,13 @@ def contribution_calendar(snapshot: dict, theme: str) -> str:
 def project_card(project: dict, theme: str) -> str:
     c = THEMES[theme]
     accent = c[project.get("accent", "teal")]
-    body = rect(20, 22, 3, 24, accent, 1.5)
+    body = ('<style>@media (prefers-reduced-motion:no-preference){'
+            '.glowbar{animation:glow 2.8s ease-in-out infinite}'
+            '.spark{transform-box:fill-box;transform-origin:center;animation:spark 2.2s ease-in-out infinite}}'
+            '@keyframes glow{0%,100%{opacity:.55}50%{opacity:1}}'
+            '@keyframes spark{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}'
+            '</style>')
+    body += f'<rect x="20" y="22" width="3" height="24" rx="1.5" fill="{accent}" class="glowbar"/>'
     body += text(34, 42, short(project["name"], 38), c, 22, weight=700)
     body += text(24, 66, project["repo"], c, 10.5, "muted", mono=True)
     lines = textwrap.wrap(project["tagline"], width=73, break_long_words=False)[:2]
@@ -347,6 +384,8 @@ def project_card(project: dict, theme: str) -> str:
     body += dot(28, 151, LANGUAGE_COLORS.get(language, LANGUAGE_COLORS["Other"]))
     body += text(40, 155, short(language, 17), c, 11, "muted")
     body += text(213, 155, f'★ {number(project["stars"])}', c, 12, "amber", 600)
+    body += (f'<path class="spark" d="M198 140l2.4 6.6 6.6 2.4-6.6 2.4-2.4 6.6-2.4-6.6-6.6-2.4 6.6-2.4z" '
+             f'fill="{c["amber"]}"/>')
     body += (f'<path d="M288 145v5c0 3 8 3 8 0v-5M292 152v5" fill="none" '
              f'stroke="{c["muted"]}" stroke-width="1.4"/>'
              + ''.join(dot(x, y, c["muted"], 1.8) for x, y in [(288, 144), (296, 144), (292, 158)]))
@@ -356,6 +395,202 @@ def project_card(project: dict, theme: str) -> str:
     desc = (f'{project["name"]} ({project["repo"]}). {project["tagline"]} '
             f'{project["stars"]} stars, {project["forks"]} forks, primary language {language}, last push {pushed}.')
     return document(580, 176, f'{project["name"]} — live repository card', desc, body, theme)
+
+
+def about_card(snapshot: dict, theme: str) -> str:
+    """Animated 'about me' identity card driven by the live snapshot.
+
+    Live metrics only: stars, merged upstream PRs, contributions and the
+    current streak all come from the same validated snapshot as every other
+    chart, so the card cannot drift from the numbers it shows.
+    """
+    c, m = THEMES[theme], snapshot["metrics"]
+    profile = snapshot.get("profile") or {}
+    name = short(profile.get("name") or snapshot.get("username", "developer"), 24)
+    location = profile.get("location") or ""
+    joined = profile.get("joined") or ""
+    parts = [p for p in (location, f"on GitHub since {joined}" if joined else "") if p]
+    chip_txt = " · ".join(parts) or "Developer · open source"
+    tags = [("Python", "teal"), ("Machine learning", "violet"),
+            ("Computer vision", "blue"), ("MCP servers", "amber"),
+            ("Open source", "rose")]
+    tiles = [
+        ("REPOSITORY STARS", number(m["original_stars"]),
+         f'across {m["original_repos"]} original repos', "amber"),
+        ("MERGED UPSTREAM", number(m["merged_prs"]),
+         "PRs with merged_at set", "violet"),
+        ("CONTRIBUTIONS / 365D", number(m["contributions"]),
+         "public activity", "teal"),
+        ("CURRENT STREAK", number(m["current_streak"]),
+         "active days in a row", "blue"),
+    ]
+    description = (
+        f'About {name}: {m["original_stars"]} stars across {m["original_repos"]} original '
+        f'repositories, {m["merged_prs"]} merged upstream pull requests, '
+        f'{m["contributions"]} public contributions in 365 days, and a current streak of '
+        f'{m["current_streak"]} days. Data as of {snapshot["as_of"]}, refreshed daily.'
+    )
+    style = (
+        '<style>@media (prefers-reduced-motion:no-preference){'
+        '.ring{transform-box:fill-box;transform-origin:center;animation:ringPulse 3.4s ease-out infinite}'
+        '.ring2{transform-box:fill-box;transform-origin:center;animation:ringPulse 3.4s ease-out 1.15s infinite}'
+        '.chip,.tile{transform-box:fill-box;transform-origin:center;animation:fadeUp .7s ease-out backwards}'
+        '.sheen{transform-box:view-box;transform-origin:0 0;animation:sheen 7s linear infinite}'
+        '.glow{animation:glow 5.5s ease-in-out infinite}}'
+        '@keyframes ringPulse{0%{transform:scale(.9);opacity:.5}70%{transform:scale(1.18);opacity:0}100%{opacity:0}}'
+        '@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}'
+        '@keyframes sheen{from{transform:translateX(-420px)}to{transform:translateX(840px)}}'
+        '@keyframes glow{0%,100%{opacity:.55}50%{opacity:1}}</style>'
+    )
+    defs = (
+        '<defs>'
+        '<radialGradient id="glowA" cx="50%" cy="50%" r="50%">'
+        f'<stop stop-color="{c["teal"]}" stop-opacity=".12"/>'
+        f'<stop offset="1" stop-color="{c["teal"]}" stop-opacity="0"/></radialGradient>'
+        '<radialGradient id="glowB" cx="50%" cy="50%" r="50%">'
+        f'<stop offset="1" stop-color="{c["violet"]}" stop-opacity="0"/>'
+        f'<stop stop-color="{c["violet"]}" stop-opacity=".10"/></radialGradient>'
+        '<linearGradient id="sheenGrad" x1="0" x2="1">'
+        f'<stop stop-color="{c["teal"]}" stop-opacity="0"/>'
+        f'<stop offset=".5" stop-color="{c["teal"]}" stop-opacity=".55"/>'
+        f'<stop offset="1" stop-color="{c["teal"]}" stop-opacity="0"/></linearGradient>'
+        '</defs>'
+    )
+    body = style + defs
+    body += rect(0, 0, 1200, 2.5, c["border"], 0, opacity=.5)
+    body += ('<g class="sheen"><rect x="-420" y="0" width="420" height="3" fill="url(#sheenGrad)"/>'
+             '<rect x="420" y="0" width="420" height="3" fill="url(#sheenGrad)"/></g>')
+    body += f'<circle cx="252" cy="86" r="268" fill="url(#glowA)" class="glow"/>'
+    body += f'<circle cx="1006" cy="330" r="300" fill="url(#glowB)" class="glow"/>'
+    # avatar with pulsing rings
+    body += dot(110, 116, c["teal"], 66)
+    body += f'<circle cx="110" cy="116" r="66" fill="{c["panel"]}" stroke="{c["teal"]}" stroke-width="2"/>'
+    body += f'<circle cx="110" cy="116" r="86" fill="none" stroke="{c["teal"]}" stroke-width="2" opacity=".4" class="ring"/>'
+    body += f'<circle cx="110" cy="116" r="106" fill="none" stroke="{c["teal"]}" stroke-width="2" opacity=".25" class="ring2"/>'
+    body += text(110, 127, "RR", c, 32, "teal", 800, anchor="middle")
+    body += text(212, 98, name, c, 25, weight=700)
+    body += text(212, 126, "Python developer · machine learning & computer vision", c, 13, "muted")
+    chip_w = 24 + len(chip_txt) * 6.1
+    body += rect(212, 142, chip_w, 30, c["panel"], 15, c["border"])
+    body += dot(228, 157, c["teal"], 4)
+    body += text(241, 162, chip_txt, c, 11, "muted")
+    # animated skill chips
+    x = 212.0
+    for i, (label, colour) in enumerate(tags):
+        w = 26 + len(label) * 6.6
+        body += f'<g class="chip" style="animation-delay:{120 + i * 90}ms">'
+        body += rect(x, 196, w, 32, c["panel"], 16, c["border"])
+        body += dot(x + 14, 212, c[colour], 4)
+        body += text(x + w / 2 + 5, 217, label, c, 11.5, weight=600, anchor="middle")
+        body += '</g>'
+        x += w + 10
+    # live metric tiles
+    for i, (label, value, detail, colour) in enumerate(tiles):
+        tx = 776 + (i % 2) * 208
+        ty = 58 + (i // 2) * 128
+        body += f'<g class="tile" style="animation-delay:{180 + i * 110}ms">'
+        body += rect(tx, ty, 192, 112, c["panel"], 14, c["border"])
+        body += rect(tx + 18, ty + 20, 30, 3, c[colour], 2)
+        body += text(tx + 18, ty + 46, label, c, 8.5, "muted", 700, spacing=.4)
+        body += text(tx + 18, ty + 84, value, c, 26, weight=750)
+        body += text(tx + 18, ty + 100, detail, c, 9, "faint")
+        body += '</g>'
+    body += text(24, 384,
+                 "Every number on this card is fetched live from the GitHub API and refreshed daily — no stale screenshots.",
+                 c, 10, "faint")
+    return document(1200, 400, f"About {name}", description, body, theme)
+
+
+def skill_stack(snapshot: dict, theme: str) -> str:
+    """Animated language-footprint bars from live GitHub Linguist bytes.
+
+    The bars are the repository footprint the GitHub API reports (bytes per
+    language), not a claim of skill proficiency — the caption says so.
+    """
+    c, data = THEMES[theme], snapshot["languages"]
+    items, total = data["items"], data["total_bytes"]
+    rows = items[:6]
+    if len(items) > 6:
+        rows = rows + [{"name": "Other", "bytes": sum(i["bytes"] for i in items[6:])}]
+    body = text(24, 30, "CODE FOOTPRINT", c, 10, "teal", 700, mono=True, spacing=1.5)
+    body += text(24, 60, "The languages in my code, live", c, 23, weight=700)
+    body += text(24, 83, f'{data["repositories"]} original public repositories · {human_bytes(total)} detected by GitHub Linguist',
+                 c, 12, "muted")
+    body += """<style>
+@media (prefers-reduced-motion: no-preference) {
+  .fill { transform-box: fill-box; transform-origin: left center;
+          animation: fillBar .9s ease-out backwards; }
+  .panel { animation: fadeUp .7s ease-out backwards; transform-box: fill-box;
+           transform-origin: center; }
+}
+@keyframes fillBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+</style>"""
+    # right-side summary panels
+    panel_rows = []
+    if rows:
+        top = rows[0]
+        panel_rows.append(("TOP LANGUAGE", short(top["name"], 20),
+                           f'{100 * top["bytes"] / total:.1f}% of bytes' if total else "—"))
+    panel_rows.append(("TOTAL BYTES", human_bytes(total), "across original repos"))
+    panel_rows.append(("REPOSITORIES", str(data["repositories"]), "original public"))
+    for i, (label, value, sub) in enumerate(panel_rows):
+        y = 112 + i * 88
+        body += f'<g class="panel" style="animation-delay:{80 + i * 110}ms">'
+        body += rect(880, y, 292, 74, c["panel"], 14, c["border"])
+        body += rect(880, y, 4, 74, c["teal"], 2)
+        body += text(904, y + 27, label, c, 9, "muted", 700, spacing=.5)
+        body += text(904, y + 58, value, c, 17, weight=700)
+        body += text(904, y + 71, sub, c, 8.5, "faint")
+        body += '</g>'
+    if not rows:
+        body += text(24, 190, "No language data in this snapshot.", c, 14, "muted")
+    for i, item in enumerate(rows):
+        y = 128 + i * 46
+        percent = 100 * item["bytes"] / total if total else 0
+        color = LANGUAGE_COLORS.get(item["name"], LANGUAGE_COLORS["Other"])
+        body += text(24, y, str(i + 1), c, 11, "faint", mono=True)
+        body += dot(44, y - 4, color, 5)
+        body += text(62, y, item["name"], c, 13.5, weight=600)
+        body += rect(300, y - 11, 470, 13, c["track"], 4)
+        if percent:
+            body += f'<g class="fill" style="animation-delay:{100 + i * 110}ms">'
+            body += rect(300, y - 11, 470 * percent / 100, 13, color, 4)
+            body += '</g>'
+        body += text(782, y, f"{percent:.1f}%", c, 12.5, weight=700, mono=True)
+        body += text(844, y, human_bytes(item["bytes"]), c, 10.5, "muted", anchor="end")
+    body += text(24, 432,
+                 "Byte share is a repository footprint — how much code is in each language, not a skill rating.",
+                 c, 10, "faint")
+    desc = (f'Language footprint across {data["repositories"]} original public repositories: '
+            + ", ".join(f'{item["name"]} {human_bytes(item["bytes"])}' for item in rows)
+            + f'. Snapshot {snapshot["as_of"]}, refreshed daily.')
+    return document(1200, 460, "Live repository language footprint", desc, body, theme)
+
+
+def wave(theme: str) -> str:
+    """A gentle animated gradient divider (transparent background)."""
+    c = THEMES[theme]
+    path = "M0 46 C 150 16 300 76 450 46 S 750 16 900 46 S 1150 76 1200 46"
+    body = (
+        '<style>@media (prefers-reduced-motion:no-preference)'
+        '{.wave{transform-box:view-box;transform-origin:0 0;animation:drift 24s linear infinite}}'
+        '@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-1200px)}}</style>'
+        '<defs><linearGradient id="waveGrad" x1="0" x2="1">'
+        f'<stop stop-color="{c["teal"]}"/><stop offset=".5" stop-color="{c["violet"]}"/>'
+        f'<stop offset="1" stop-color="{c["blue"]}"/></linearGradient></defs>'
+        '<g class="wave">'
+        f'<path d="{path}" fill="none" stroke="url(#waveGrad)" stroke-width="3" stroke-linecap="round" opacity=".65"/>'
+        f'<path d="{path}" transform="translate(0 14)" fill="none" stroke="url(#waveGrad)" stroke-width="2" stroke-linecap="round" opacity=".35"/>'
+        f'<path d="{path}" transform="translate(1200 0)" fill="none" stroke="url(#waveGrad)" stroke-width="3" stroke-linecap="round" opacity=".65"/>'
+        f'<path d="{path}" transform="translate(1200 14)" fill="none" stroke="url(#waveGrad)" stroke-width="2" stroke-linecap="round" opacity=".35"/>'
+        '</g>'
+    )
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="90" '
+            f'viewBox="0 0 1200 90" role="img" aria-labelledby="wt wd">'
+            f'<title id="wt">Animated section divider</title>'
+            f'<desc id="wd">A teal-to-violet gradient wave that drifts slowly across the divider.</desc>'
+            f'{body}</svg>\n')
 
 
 def merge_month_buckets(prs: list[dict], today: date, months: int = 12) -> list[dict]:
@@ -452,10 +687,14 @@ def render_all(snapshot: dict) -> dict[str, bytes]:
     assets = {}
     for theme in THEMES:
         for name, renderer in [("status", status_line), ("pulse", pulse), ("upstream", upstream),
-                               ("languages", languages), ("contributions", contribution_calendar)]:
+                              ("languages", languages), ("contributions", contribution_calendar),
+                              ("about", about_card), ("skills", skill_stack)]:
             svg = renderer(snapshot, theme)
             ET.fromstring(svg)
             assets[f"assets/generated/{name}.{theme}.svg"] = svg.encode("utf-8")
+        wave_svg = wave(theme)
+        ET.fromstring(wave_svg)
+        assets[f"assets/generated/wave.{theme}.svg"] = wave_svg.encode("utf-8")
         for project in snapshot["projects"]:
             svg = project_card(project, theme)
             ET.fromstring(svg)
